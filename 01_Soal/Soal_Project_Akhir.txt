@@ -1,0 +1,16 @@
+Project Akhir Sistem Pakar Lanjut
+(diterima 18 November 2026; tanggal presentasi kosong di teks asli)
+
+Project akhir kuliah ini adalah membangun pada domain tertentu. Tugas dikerjakan oleh kelompok beranggotakan 3-4 orang dan dipresentasikan pada .
+
+Komponen wajib sistem:
+- Knowledge representation: ontologi dan KG domain (RDF/OWL atau property graph seperti Neo4j).
+- Rules dari pakar: aturan IF-THEN dari pakar atau sumber pengetahuan lain (silakan dicantumkan referensinya).
+- Reasoning/inferensi: menghasilkan kesimpulan baru fakta dan aturan, disertai penjelasan alasan di balik kesimpulan tersebut.
+
+Sistem boleh digabungkan dengan metode lain, misalnya machine learning, LLM, NLP dsb. Namun, sistem pakar tetap menjadi inti topiknya.
+
+Yang dikumpulkan:
+- Laporan (Pdf)
+- Presentasi (.PPT)
+- Repository kode (GitHub/GitLab) yang berisi README berisi cara menjalankan sistem tersebut.
