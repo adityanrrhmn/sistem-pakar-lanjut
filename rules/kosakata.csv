@@ -1,0 +1,121 @@
+istilah,jenis,kelompok,arti,asal_fakta,sumber,dipakai_di
+Pengamatan,kelas,struktur,Satu kunjungan pengamatan pada satu petak; pusat semua fakta kasus,ontologi,,
+SampelRumpun,kelas,struktur,Satu rumpun sampel dalam pengamatan,ontologi,,
+Lesi,kelas,struktur,Satu lesi yang diukur pada daun,ontologi,,
+PenyakitBakteri,kelas,struktur,"Subkelas Penyakit: HawarDaunBakteri, BakteriDaunBergaris",ontologi,,R-L5-03
+PenyakitVirus,kelas,struktur,"Subkelas Penyakit: Tungro, KerdilRumput, KerdilHampa",ontologi,,R-L4-08
+TindakanKimia,kelas,struktur,"Subkelas Tindakan: FungisidaSistemikTriazolAtauStrobilurin, SemprotPropikonazol, FungisidaTembaga",ontologi,,R-L5-05
+Alert,kelas,struktur,Peringatan yang dibuat rule L5,ontologi,,R-L5-01 R-L5-02 R-L5-03 R-L5-04 R-L5-05 R-L5-06
+padaFase,properti,masukan,Fase pertumbuhan saat pengamatan,masukan pengguna,,R-L1-03 R-L4-09 R-L4-10 R-L4-11 R-L5-06
+mencatatGejala,properti,masukan,Gejala yang terlihat,masukan pengguna,,R-L1-02 R-L1-03 R-L2-01 R-L2-02 R-L2-03 R-L2-04 R-L2-05 R-L2-06 R-L2-07 R-L2-08 R-L2-09 R-L2-10 R-L2-11
+mencatatLesi,properti,masukan,Lesi yang diukur,masukan pengguna,,R-L1-02
+bentukLesi,properti,masukan,Bentuk lesi,masukan pengguna,,R-L1-02
+arahLesi,properti,masukan,Arah lesi terhadap tulang daun,masukan pengguna,,R-L1-02
+warnaLesi,properti,masukan,Warna lesi,masukan pengguna,,R-L1-02
+panjangMm,properti,masukan,"Panjang lesi, milimeter",masukan pengguna,,R-L1-02
+lebarMm,properti,masukan,"Lebar lesi, milimeter",masukan pengguna,,R-L1-02
+punyaSampel,properti,masukan,Rumpun sampel milik pengamatan,masukan pengguna,,R-L1-01 R-L3-01 R-L3-02
+persenLuasDaunSakit,properti,masukan,"Persen luas daun sakit pada satu rumpun sampel, 0-100",masukan pengguna,,R-L1-01 R-L3-01
+hasilUjiLendir,properti,masukan,Hasil uji potong lesi di air jernih: Keruh atau Jernih,masukan pengguna,,R-L1-04 R-L2-04 R-L5-03
+hasilUjiSerologi,properti,masukan,Hasil uji serologi tungro: Positif atau Negatif,masukan pengguna,,R-L5-02
+suhuUdara,properti,masukan,"Suhu udara, derajat C",masukan pengguna,,R-L1-05 R-L1-06
+kelembapanRelatif,properti,masukan,"Kelembapan relatif, persen",masukan pengguna,,R-L1-05 R-L1-06
+lamaDaunBasahJam,properti,masukan,"Lama daun basah, jam",masukan pengguna,,R-L1-06
+pemupukanN,properti,masukan,"Tingkat pemupukan nitrogen: Rendah, Sesuai, atau Tinggi",masukan pengguna,,R-L4-02
+statusKaliumTanah,properti,masukan,Status kalium tanah: Kahat atau Cukup,masukan pengguna,,R-L4-07
+menanamVarietas,properti,masukan,Varietas yang ditanam,masukan pengguna,,R-L4-01 R-L5-04
+tahanTerhadap,properti,basis pengetahuan,Varietas tahan terhadap suatu penyakit,KB,,R-L4-01 R-L5-04
+rataLuasDaunSakit,properti,turunan,Rata-rata persen luas daun sakit (R-L1-01),hasil rule,,R-L1-01 R-L3-06
+indikasiPatogen,properti,turunan,Golongan patogen yang terindikasi (R-L1-04),hasil rule,,R-L1-04 R-L2-03 R-L2-05
+kondisiMendukung,properti,turunan,"Penyakit yang didukung kondisi lingkungan saat ini (R-L1-05, R-L1-06)",hasil rule,,R-L1-05 R-L1-06 R-L3-05
+didugaTerserang,properti,turunan,Penyakit yang diduga (L2),hasil rule,,R-L2-01 R-L2-02 R-L2-03 R-L2-04 R-L2-05 R-L2-06 R-L2-07 R-L2-08 R-L2-09 R-L2-10 R-L2-11 R-L3-01 R-L3-02 R-L3-05 R-L4-01 R-L4-02 R-L4-03 R-L4-04 R-L4-05 R-L4-06 R-L4-07 R-L4-08 R-L4-09 R-L4-10 R-L4-11 R-L5-01 R-L5-02 R-L5-03 R-L5-06
+skorHDB,properti,turunan,"Skor HDB satu rumpun sampel: 0, 1, 3, 5, 7, 9 (R-L3-01)",hasil rule,,R-L3-01 R-L3-02
+keparahanHDB,properti,turunan,"Keparahan penyakit HDB, persen (R-L3-02)",hasil rule,,R-L3-02 R-L3-03 R-L3-04
+status,properti,turunan,Status pengamatan (R-L3-03),hasil rule,,R-L3-03
+tambahanKehilanganHasilMin,properti,turunan,"Batas bawah tambahan kehilangan hasil di atas ambang, persen (R-L3-03)",hasil rule,,R-L3-03
+tambahanKehilanganHasilMax,properti,turunan,"Batas atas tambahan kehilangan hasil di atas ambang, persen (R-L3-03)",hasil rule,,R-L3-03
+reaksiLapanganHDB,properti,turunan,Kategori reaksi varietas di lapangan (R-L3-04),hasil rule,,R-L3-04 R-L5-04
+berisikoBerkembangCepat,properti,turunan,Penyakit yang berisiko berkembang cepat (R-L3-05),hasil rule,,R-L3-05
+tingkatSerangan,properti,turunan,Tingkat serangan (R-L3-06),hasil rule,,R-L3-06 R-L4-11
+punyaRekomendasi,properti,turunan,Tindakan yang dianjurkan (L4),hasil rule,,R-L4-01 R-L4-02 R-L4-03 R-L4-04 R-L4-05 R-L4-06 R-L4-07 R-L4-08 R-L4-09 R-L4-10 R-L4-11 R-L5-05
+jenisAlert,properti,turunan,Jenis peringatan (L5),hasil rule,,R-L5-01 R-L5-02 R-L5-03 R-L5-04 R-L5-05 R-L5-06
+tentang,properti,turunan,Pengamatan yang diperingatkan (L5),hasil rule,,R-L5-01 R-L5-02 R-L5-03 R-L5-04 R-L5-05 R-L5-06
+Bibit,individu,fase,Fase bibit,masukan pengguna,[SES] kode fase tumbuh,R-L1-03 R-L5-06
+Anakan,individu,fase,Fase anakan,masukan pengguna,[SES] kode fase tumbuh,R-L1-03 R-L5-06
+AnakanMaksimum,individu,fase,Fase anakan maksimum (belum dipakai rule),masukan pengguna,[SES] kode fase tumbuh,
+InisiasiMalai,individu,fase,Fase inisiasi malai (belum dipakai rule),masukan pengguna,[SES] kode fase tumbuh,
+Bunting,individu,fase,Fase bunting,masukan pengguna,[SES] kode fase tumbuh,R-L4-10
+KeluarMalai,individu,fase,Fase keluar malai (heading),masukan pengguna,[SES] kode fase tumbuh,R-L4-09 R-L4-10 R-L4-11
+MasakSusu,individu,fase,Fase masak susu (belum dipakai rule),masukan pengguna,[SES] kode fase tumbuh,
+Pemasakan,individu,fase,Fase pemasakan (belum dipakai rule),masukan pengguna,[SES] kode fase tumbuh,
+Linear,individu,nilai masukan,Bentuk lesi memanjang seperti garis,masukan pengguna,,R-L1-02
+SejajarTulangDaun,individu,nilai masukan,Lesi searah tulang daun,masukan pengguna,,R-L1-02
+Coklat,individu,nilai masukan,Warna lesi coklat muda sampai tua,masukan pengguna,,R-L1-02
+Keruh,individu,nilai masukan,Air menjadi keruh atau lendir keluar pada uji potong lesi,masukan pengguna,,R-L1-04
+Jernih,individu,nilai masukan,Air tetap jernih pada uji potong lesi,masukan pengguna,,R-L2-04
+Positif,individu,nilai masukan,Hasil uji positif,masukan pengguna,,R-L5-02
+Tinggi,individu,nilai masukan,Tingkat tinggi,masukan pengguna,,R-L4-02
+Kahat,individu,nilai masukan,Kekurangan hara,masukan pengguna,,R-L4-07
+Bakteri,individu,nilai turunan,Golongan patogen bakteri,hasil rule,,R-L1-04 R-L2-03 R-L2-05
+MencapaiAmbangKerusakan,individu,nilai turunan,KP HDB 20% atau lebih,hasil rule,,R-L3-03
+Berat,individu,nilai turunan,Rata-rata luas daun sakit di atas 25% (usulan),hasil rule,,R-L3-06 R-L4-11
+Tahan,individu,nilai turunan,KP sampai 5%,hasil rule,,R-L3-04
+AgakTahan,individu,nilai turunan,KP di atas 5 sampai 12%,hasil rule,,R-L3-04
+AgakRentan,individu,nilai turunan,KP di atas 12 sampai 25%,hasil rule,,R-L3-04
+Rentan,individu,nilai turunan,KP di atas 25 sampai 50%,hasil rule,,R-L3-04 R-L5-04
+SangatRentan,individu,nilai turunan,KP di atas 50%,hasil rule,,R-L3-04 R-L5-04
+BercakRuncingDuaUjung,individu,gejala,"Bercak elips, gelendong, atau belah ketupat yang runcing di kedua ujung",masukan pengguna,[I-BL]; [B21],R-L2-01
+PusatBercakAbuKeputihan,individu,gejala,Pusat bercak keputihan sampai abu-abu,masukan pengguna,[I-BL]; [B21],R-L2-01
+BercakBulatOval,individu,gejala,Bercak bulat sampai oval,masukan pengguna,[I-BS],R-L2-02
+TepiBercakCoklatKemerahan,individu,gejala,Tepi bercak coklat kemerahan,masukan pengguna,[I-BS],R-L2-02
+HaloKuning,individu,gejala,Halo kuning di sekeliling bercak,masukan pengguna,[I-BL]; [SES],R-L2-02
+GarisCoklatSempitSejajarTulangDaun,individu,gejala,"Garis coklat pendek dan sempit, 2-10 mm x 1-1,5 mm, sejajar tulang daun",masukan pengguna,[I-NBS]; [B21],R-L1-02 R-L2-03
+LesiTembusCahaya,individu,gejala,Lesi tembus cahaya bila diterawang,masukan pengguna,[I-BLS],R-L2-03 R-L2-07
+LesiBerzonaDariUjungAtauTepi,individu,gejala,"Lesi berpita coklat muda dan coklat tua berselang, mulai dari ujung atau tepi daun",masukan pengguna,[I-LS],R-L2-04
+DaunTampakTersiram,individu,gejala,Bagian daun mengering seperti tersiram air panas,masukan pengguna,[I-LS],R-L2-04
+HawarDariUjungAtauTepi,individu,gejala,"Lesi kebasahan, kuning-jingga, atau keabu-abuan mengering yang mulai dari ujung atau tepi daun",masukan pengguna,[I-HDB]; [A15]; [B21],R-L2-04 R-L2-05
+TepiLesiBergelombang,individu,gejala,Tepi lesi bergelombang,masukan pengguna,[I-HDB],R-L2-05
+LendirSepertiEmbunSusu,individu,gejala,"Lendir bakteri seperti tetes embun susu pada lesi muda, terlihat pagi hari",masukan pengguna,[I-HDB],R-L2-05
+DaunMenggulungHijauKeabuan,individu,gejala,Daun hijau keabu-abuan dan menggulung,masukan pengguna,[I-HDB],R-L1-03
+BibitLayuMengering,individu,gejala,"Tanaman muda menguning, layu, lalu mengering",masukan pengguna,[I-HDB],R-L1-03
+Kresek,individu,gejala,"Layu dan mengeringnya tanaman muda akibat HDB; gejala turunan dari R-L1-03, boleh juga dicatat langsung",masukan pengguna,[I-HDB]; [A15],R-L1-03 R-L2-06
+LendirKuningSaatPangkalDipencet,individu,gejala,Lendir kekuningan keluar saat pangkal bibit dipencet,masukan pengguna,[I-HDB],R-L2-06
+TanamanTidakMudahDicabut,individu,gejala,Tanaman tidak mudah dicabut dari tanah,masukan pengguna,[I-HDB],R-L2-06
+GarisTipisAntarTulangDaun,individu,gejala,"Garis tipis kebasahan di antara tulang daun, hijau tua lalu coklat muda sampai abu-abu kekuningan",masukan pengguna,[I-BLS],R-L2-07
+BercakJinggaBergarisKeUjungDaun,individu,gejala,Bercak jingga dengan garis yang memanjang ke arah ujung daun,masukan pengguna,[I-RS]; [S96],R-L2-08
+DaunKuningJinggaDariUjung,individu,gejala,"Daun kuning sampai kuning-jingga, mulai dari ujung lalu turun ke bawah",masukan pengguna,[I-TG]; [P09],R-L2-09
+TanamanKerdil,individu,gejala,Tanaman kerdil,masukan pengguna,[I-TG]; [I-GS]; [I-RSV],R-L2-09 R-L2-10 R-L2-11
+AnakanBerkurang,individu,gejala,Jumlah anakan berkurang,masukan pengguna,[I-TG]; [P09],R-L2-09
+AnakanBerlebihan,individu,gejala,"Anakan berlebihan, tanaman tampak seperti rumput atau roset",masukan pengguna,[I-GS],R-L2-10
+BintikKaratPadaDaun,individu,gejala,Banyak bintik kecil berwarna karat pada daun,masukan pengguna,[I-GS],R-L2-10
+TulangDaunBengkak,individu,gejala,Tulang daun membengkak atau berpuru,masukan pengguna,[I-RSV],R-L2-11
+DaunHijauTua,individu,gejala,Daun hijau lebih tua dari normal,masukan pengguna,[I-RSV],R-L2-11
+BlasDaun,individu,penyakit,Blas daun (leaf blast),KB,,R-L2-01 R-L4-02 R-L4-05 R-L4-09 R-L5-06
+BercakCoklat,individu,penyakit,Bercak coklat (brown spot),KB,,R-L1-06 R-L2-02 R-L4-06
+BercakCoklatSempit,individu,penyakit,Bercak coklat sempit (narrow brown spot),KB,,R-L2-03 R-L4-03 R-L4-07 R-L4-10
+LeafScald,individu,penyakit,Leaf scald; nama Indonesia belum ada di sumber,KB,,R-L2-04 R-L4-02 R-L4-03
+HawarDaunBakteri,individu,penyakit,"Hawar daun bakteri, termasuk kresek (bacterial blight)",KB,,R-L1-05 R-L2-05 R-L2-06 R-L3-01 R-L3-02 R-L4-02 R-L4-03 R-L4-04 R-L5-01 R-L5-04
+BakteriDaunBergaris,individu,penyakit,Bakteri daun bergaris (bacterial leaf streak),KB,,R-L2-07 R-L4-02 R-L4-03 R-L4-04 R-L4-11 R-L5-01
+HawarDaunJingga,individu,penyakit,Hawar daun jingga (red stripe),KB,,R-L2-08 R-L4-02
+Tungro,individu,penyakit,Tungro,KB,,R-L2-09 R-L4-03 R-L5-02
+KerdilRumput,individu,penyakit,Kerdil rumput (grassy stunt),KB,,R-L2-10 R-L4-03
+KerdilHampa,individu,penyakit,Kerdil hampa (ragged stunt),KB,,R-L2-11 R-L4-03
+TanamVarietasTahan,individu,tindakan,Tanam varietas tahan pada musim berikutnya,KB,How to manage IRRI,R-L4-01
+PupukNSesuaiKebutuhanDanDipecah,individu,tindakan,"Pupuk N sesuai kebutuhan tanaman, dipecah menjadi dua aplikasi atau lebih",KB,[I-BL]; [I-LS]; [I-RS],R-L4-02
+SanitasiLahan,individu,tindakan,Buang gulma inang; benamkan tunggul dan jerami; buang ratun dan padi liar,KB,[I-HDB]; [I-BLS]; [I-TG],R-L4-03
+PerbaikiDrainase,individu,tindakan,Pastikan drainase sawah dan persemaian baik,KB,[I-HDB]; [I-BLS],R-L4-04
+KeringkanLahanSaatBera,individu,tindakan,Keringkan lahan selama bera,KB,[I-HDB]; [I-BLS],R-L4-04
+GenangiSawah,individu,tindakan,Genangi sawah sesering mungkin,KB,[I-BL],R-L4-05
+PerbaikiKesuburanTanah,individu,tindakan,Pantau hara tanah dan pupuk sesuai kebutuhan,KB,[I-BS],R-L4-06
+PerlakuanBenihAirPanas,individu,tindakan,"Rendam benih 8 jam di air dingin, lalu air panas 53-54 C selama 10-12 menit",KB,[I-BS],R-L4-06
+PupukKaliumCukup,individu,tindakan,Pastikan pemupukan kalium cukup,KB,[I-NBS],R-L4-07
+TanamSerempak,individu,tindakan,Tanam serempak dengan sawah sekitar,KB,[I-TG]; [I-GS]; [I-RSV],R-L4-08
+FungisidaSistemikTriazolAtauStrobilurin,individu,tindakan,"Fungisida sistemik golongan triazol atau strobilurin, dipakai secara bijak",KB,[I-BL],R-L4-09
+SemprotPropikonazol,individu,tindakan,Semprot propikonazol pada fase bunting sampai keluar malai,KB,[I-NBS],R-L4-10
+FungisidaTembaga,individu,tindakan,Fungisida berbahan tembaga saat keluar malai,KB,[I-BLS],R-L4-11
+PerluUjiLaboratorium,individu,jenis alert,Dua penyakit bakteri diduga bersamaan; pastikan lewat uji laboratorium,hasil rule,,R-L5-01
+KonfirmasiSerologi,individu,jenis alert,Dugaan tungro perlu uji serologi,hasil rule,,R-L5-02
+LakukanUjiLendir,individu,jenis alert,Dugaan penyakit bakteri perlu uji lendir,hasil rule,,R-L5-03
+KetahananVarietasDidugaPatah,individu,jenis alert,Varietas berlabel tahan bereaksi rentan di lapangan,hasil rule,,R-L5-04
+CekIzinBahanAktif,individu,jenis alert,Periksa status izin bahan aktif di Indonesia sebelum dipakai,hasil rule,,R-L5-05
+RisikoKematianTanaman,individu,jenis alert,Blas pada tanaman muda dapat mematikan tanaman,hasil rule,,R-L5-06

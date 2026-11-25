@@ -12,6 +12,9 @@ Masih tahap perencanaan. Domain yang diusulkan adalah diagnosis hama dan penyaki
 |---|---|
 | `01_Soal/` | teks soal project akhir |
 | `02_Perencanaan/` | rencana pembagian tugas kelompok (docx dan pdf) beserta gambarnya |
+| `docs/` | ringkasan pengetahuan penyakit daun padi, bahan untuk tabel rules |
+| `rules/` | tabel rules v1 (40 rules, L1 sampai L5) dan kosakatanya; belum divalidasi pakar |
+| `data/sumber/` | sumber mentah: literatur, data terstruktur, statistik Kementan, dataset gambar (lihat README di dalamnya) |
 
 Rencana pembagian tugas membagi pekerjaan ke tiga peran: Knowledge Engineer, Ontology & KG Engineer, dan Reasoning & Application Engineer. Dokumen itu juga memuat usulan arsitektur, format tabel rules, format skenario uji, struktur repo, dan jadwal empat minggu.
 
