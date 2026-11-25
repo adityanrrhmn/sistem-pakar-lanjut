@@ -1,0 +1,11 @@
+istilah,golongan,nama_ilmiah,alt_label,agrovoc_exact,agrovoc_close,wikidata,sumber
+PyriculariaOryzae,Jamur,Pyricularia oryzae,Magnaporthe oryzae | Magnaporthe grisea,c_16025,,Q80973031,[I-BL]; [SES]; [B21]
+CochliobolusMiyabeanus,Jamur,Cochliobolus miyabeanus,Bipolaris oryzae | Helminthosporium oryzae | Drechslera oryzae,c_34512,,Q3767784,[SES]; [B21]
+SphaerulinaOryzina,Jamur,Sphaerulina oryzina,Cercospora janseana | Cercospora oryzae,,c_33654,Q7576583,[I-NBS]; [B21]
+MicrodochiumOryzae,Jamur,Microdochium oryzae,Monographella albescens,,,Q108055955,[I-LS]; [SES]
+XanthomonasOryzaePvOryzae,Bakteri,Xanthomonas oryzae pv. oryzae,Xoo,,c_24383,Q16993531,[I-HDB]
+XanthomonasOryzaePvOryzicola,Bakteri,Xanthomonas oryzae pv. oryzicola,,c_330601,,Q113841542,[I-BLS]
+RiceTungroBacilliformVirus,Virus,Rice tungro bacilliform virus,RTBV,c_f6940eb3,,Q7323112,[P09]; [SES]
+RiceTungroSphericalVirus,Virus,Rice tungro spherical virus,RTSV,c_f48899c1,,Q7323113,[P09]; [SES]
+RiceGrassyStuntVirus,Virus,Rice grassy stunt virus,RGSV,c_ce4b70ea,,Q7323080,[I-GS]; [SES]
+RiceRaggedStuntVirus,Virus,Rice ragged stunt virus,RRSV,c_16031,,Q7323106,[I-RSV]

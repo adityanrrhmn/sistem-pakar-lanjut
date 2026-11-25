@@ -1,0 +1,552 @@
+@prefix padi:    <http://example.org/padi#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix agrovoc: <http://aims.fao.org/aos/agrovoc/> .
+
+# TBox sistem pakar penyakit daun padi, v0.
+#
+# Konvensi (rencana tugas 5.1): kelas dan individu PascalCase, properti camelCase,
+# setiap istilah punya rdfs:label berbahasa Indonesia, sinonim di skos:altLabel.
+#
+# Berkas ini memuat kelas, properti, dan individu himpunan nilai tertutup (fase,
+# hasil uji, tingkat, jenis alert). Individu penyakit, patogen, gejala, dan
+# tindakan ada di data/kb.ttl, dibangun dari data/kb/*.csv.
+#
+# padi:asalFakta menandai dari mana nilai sebuah properti boleh datang:
+#   "masukan"  diisi dari kasus pengguna (lewat form atau parser LLM)
+#   "turunan"  hanya boleh dihasilkan rule atau closure OWL
+#   "kb"       fakta tetap di basis pengetahuan
+# Pemeriksa ABox (engine/cek_abox.py) menolak properti "turunan" dan "kb" di ABox
+# kasus, supaya LLM tidak pernah menulis kesimpulan.
+
+<http://example.org/padi> a owl:Ontology ;
+    dcterms:title "Ontologi penyakit daun padi"@id ;
+    owl:versionInfo "0.1" ;
+    rdfs:comment "TBox untuk diagnosis penyakit daun padi dan rekomendasi pengendaliannya."@id .
+
+padi:asalFakta a owl:AnnotationProperty ;
+    rdfs:label "asal fakta"@id ;
+    rdfs:comment "Dari mana nilai properti boleh datang: masukan, turunan, atau kb."@id .
+
+
+#################################################################
+# Kelas
+#################################################################
+
+padi:Pengamatan a owl:Class ;
+    rdfs:label "pengamatan"@id ;
+    rdfs:comment "Satu kunjungan pengamatan pada satu petak. Pusat semua fakta kasus."@id .
+
+padi:SampelRumpun a owl:Class ;
+    rdfs:label "sampel rumpun"@id ;
+    rdfs:comment "Satu rumpun sampel dalam sebuah pengamatan."@id .
+
+padi:Lesi a owl:Class ;
+    rdfs:label "lesi"@id ;
+    rdfs:comment "Satu lesi yang diukur pada daun."@id .
+
+padi:Penyakit a owl:Class ;
+    rdfs:label "penyakit"@id ;
+    rdfs:comment "Penyakit padi dengan gejala pada daun."@id ;
+    skos:closeMatch agrovoc:c_5962 .
+
+padi:PenyakitJamur a owl:Class ;
+    rdfs:subClassOf padi:Penyakit ;
+    rdfs:label "penyakit jamur"@id ;
+    rdfs:comment "Penyakit yang disebabkan jamur."@id ;
+    skos:closeMatch agrovoc:c_11042 .
+
+padi:PenyakitBakteri a owl:Class ;
+    rdfs:subClassOf padi:Penyakit ;
+    rdfs:label "penyakit bakteri"@id ;
+    rdfs:comment "Penyakit yang disebabkan bakteri."@id ;
+    skos:closeMatch agrovoc:c_770 .
+
+padi:PenyakitVirus a owl:Class ;
+    rdfs:subClassOf padi:Penyakit ;
+    rdfs:label "penyakit virus"@id ;
+    rdfs:comment "Penyakit yang disebabkan virus. Serangga vektornya tidak dimodelkan."@id ;
+    skos:closeMatch agrovoc:c_8260 .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( padi:PenyakitJamur padi:PenyakitBakteri padi:PenyakitVirus ) .
+
+padi:Patogen a owl:Class ;
+    rdfs:label "patogen"@id ;
+    rdfs:comment "Organisme atau virus penyebab penyakit."@id .
+
+padi:GolonganPatogen a owl:Class ;
+    rdfs:label "golongan patogen"@id ;
+    rdfs:comment "Golongan besar patogen: jamur, bakteri, atau virus."@id .
+
+padi:Gejala a owl:Class ;
+    rdfs:label "gejala"@id ;
+    rdfs:comment "Hal yang terlihat pada tanaman saat pengamatan."@id .
+
+padi:GejalaDaun a owl:Class ;
+    rdfs:subClassOf padi:Gejala ;
+    rdfs:label "gejala daun"@id ;
+    rdfs:comment "Gejala pada helai daun: bercak, garis, hawar, atau perubahan warna dan bentuk daun."@id .
+
+padi:GejalaTanaman a owl:Class ;
+    rdfs:subClassOf padi:Gejala ;
+    rdfs:label "gejala tanaman"@id ;
+    rdfs:comment "Gejala pada tanaman atau rumpun secara keseluruhan: kerdil, jumlah anakan, layu."@id .
+
+padi:TandaPatogen a owl:Class ;
+    rdfs:subClassOf padi:Gejala ;
+    rdfs:label "tanda patogen"@id ;
+    rdfs:comment "Bagian patogen yang terlihat langsung, misalnya lendir bakteri."@id .
+
+padi:FasePertumbuhan a owl:Class ;
+    rdfs:label "fase pertumbuhan"@id ;
+    rdfs:comment "Fase pertumbuhan tanaman padi saat pengamatan."@id .
+
+padi:Varietas a owl:Class ;
+    rdfs:label "varietas"@id ;
+    rdfs:comment "Varietas padi."@id .
+
+padi:Tindakan a owl:Class ;
+    rdfs:label "tindakan"@id ;
+    rdfs:comment "Tindakan pengendalian yang bisa dianjurkan."@id .
+
+padi:TindakanKulturTeknis a owl:Class ;
+    rdfs:subClassOf padi:Tindakan ;
+    rdfs:label "tindakan kultur teknis"@id ;
+    rdfs:comment "Tindakan budi daya: varietas, pemupukan, pengairan, sanitasi, waktu tanam, perlakuan benih tanpa bahan kimia."@id .
+
+padi:TindakanKimia a owl:Class ;
+    rdfs:subClassOf padi:Tindakan ;
+    rdfs:label "tindakan kimia"@id ;
+    rdfs:comment "Tindakan yang memakai bahan kimia. Setiap anjurannya memicu alert cek izin bahan aktif."@id .
+
+padi:FaktorPemicu a owl:Class ;
+    rdfs:label "faktor pemicu"@id ;
+    rdfs:comment "Kondisi lingkungan atau budi daya yang memicu penyakit."@id .
+
+padi:Alert a owl:Class ;
+    rdfs:label "alert"@id ;
+    rdfs:comment "Peringatan yang dibuat rule strata L5."@id .
+
+padi:JenisAlert a owl:Class ;
+    rdfs:label "jenis alert"@id ;
+    rdfs:comment "Jenis peringatan."@id .
+
+# Himpunan nilai tertutup
+
+padi:HasilUjiLendir a owl:Class ;
+    rdfs:label "hasil uji lendir"@id ;
+    rdfs:comment "Hasil uji potong lesi di air jernih."@id .
+
+padi:HasilUjiSerologi a owl:Class ;
+    rdfs:label "hasil uji serologi"@id ;
+    rdfs:comment "Hasil uji serologi untuk virus tungro."@id .
+
+padi:TingkatPemupukan a owl:Class ;
+    rdfs:label "tingkat pemupukan"@id ;
+    rdfs:comment "Tingkat pemupukan secara kualitatif."@id .
+
+padi:StatusHara a owl:Class ;
+    rdfs:label "status hara"@id ;
+    rdfs:comment "Status ketersediaan suatu hara di tanah."@id .
+
+padi:BentukLesi a owl:Class ;
+    rdfs:label "bentuk lesi"@id ;
+    rdfs:comment "Bentuk lesi."@id .
+
+padi:ArahLesi a owl:Class ;
+    rdfs:label "arah lesi"@id ;
+    rdfs:comment "Arah lesi terhadap tulang daun."@id .
+
+padi:WarnaLesi a owl:Class ;
+    rdfs:label "warna lesi"@id ;
+    rdfs:comment "Warna lesi."@id .
+
+padi:StatusPengamatan a owl:Class ;
+    rdfs:label "status pengamatan"@id ;
+    rdfs:comment "Status pengamatan hasil rule strata L3."@id .
+
+padi:TingkatSerangan a owl:Class ;
+    rdfs:label "tingkat serangan"@id ;
+    rdfs:comment "Tingkat serangan hasil rule strata L3."@id .
+
+padi:ReaksiVarietas a owl:Class ;
+    rdfs:label "reaksi varietas"@id ;
+    rdfs:comment "Kategori reaksi varietas terhadap penyakit di lapangan."@id .
+
+
+#################################################################
+# Properti masukan: diisi dari kasus pengguna
+#################################################################
+
+padi:padaFase a owl:ObjectProperty ;
+    rdfs:domain padi:Pengamatan ; rdfs:range padi:FasePertumbuhan ;
+    rdfs:label "pada fase"@id ;
+    rdfs:comment "Fase pertumbuhan tanaman saat pengamatan."@id ;
+    padi:asalFakta "masukan" .
+
+padi:mencatatGejala a owl:ObjectProperty ;
+    rdfs:domain padi:Pengamatan ; rdfs:range padi:Gejala ;
+    rdfs:label "mencatat gejala"@id ;
+    rdfs:comment "Gejala yang terlihat pada pengamatan. Gejala Kresek dan GarisCoklatSempitSejajarTulangDaun juga bisa dihasilkan rule L1."@id ;
+    padi:asalFakta "masukan" .
+
+padi:mencatatLesi a owl:ObjectProperty ;
+    rdfs:domain padi:Pengamatan ; rdfs:range padi:Lesi ;
+    rdfs:label "mencatat lesi"@id ;
+    rdfs:comment "Lesi yang diukur pada pengamatan."@id ;
+    padi:asalFakta "masukan" .
+
+padi:bentukLesi a owl:ObjectProperty ;
+    rdfs:domain padi:Lesi ; rdfs:range padi:BentukLesi ;
+    rdfs:label "bentuk lesi"@id ;
+    rdfs:comment "Bentuk lesi."@id ;
+    padi:asalFakta "masukan" .
+
+padi:arahLesi a owl:ObjectProperty ;
+    rdfs:domain padi:Lesi ; rdfs:range padi:ArahLesi ;
+    rdfs:label "arah lesi"@id ;
+    rdfs:comment "Arah lesi terhadap tulang daun."@id ;
+    padi:asalFakta "masukan" .
+
+padi:warnaLesi a owl:ObjectProperty ;
+    rdfs:domain padi:Lesi ; rdfs:range padi:WarnaLesi ;
+    rdfs:label "warna lesi"@id ;
+    rdfs:comment "Warna lesi."@id ;
+    padi:asalFakta "masukan" .
+
+padi:panjangMm a owl:DatatypeProperty ;
+    rdfs:domain padi:Lesi ; rdfs:range xsd:decimal ;
+    rdfs:label "panjang (mm)"@id ;
+    rdfs:comment "Panjang lesi dalam milimeter."@id ;
+    padi:asalFakta "masukan" .
+
+padi:lebarMm a owl:DatatypeProperty ;
+    rdfs:domain padi:Lesi ; rdfs:range xsd:decimal ;
+    rdfs:label "lebar (mm)"@id ;
+    rdfs:comment "Lebar lesi dalam milimeter."@id ;
+    padi:asalFakta "masukan" .
+
+padi:punyaSampel a owl:ObjectProperty ;
+    rdfs:domain padi:Pengamatan ; rdfs:range padi:SampelRumpun ;
+    rdfs:label "punya sampel"@id ;
+    rdfs:comment "Rumpun sampel milik pengamatan."@id ;
+    padi:asalFakta "masukan" .
+
+padi:persenLuasDaunSakit a owl:DatatypeProperty ;
+    rdfs:domain padi:SampelRumpun ; rdfs:range xsd:decimal ;
+    rdfs:label "persen luas daun sakit"@id ;
+    rdfs:comment "Persen luas daun sakit pada satu rumpun sampel, 0 sampai 100."@id ;
+    padi:asalFakta "masukan" .
+
+padi:hasilUjiLendir a owl:ObjectProperty ;
+    rdfs:domain padi:Pengamatan ; rdfs:range padi:HasilUjiLendir ;
+    rdfs:label "hasil uji lendir"@id ;
+    rdfs:comment "Hasil uji potong lesi di air jernih: Keruh atau Jernih."@id ;
+    padi:asalFakta "masukan" .
+
+padi:hasilUjiSerologi a owl:ObjectProperty ;
+    rdfs:domain padi:Pengamatan ; rdfs:range padi:HasilUjiSerologi ;
+    rdfs:label "hasil uji serologi"@id ;
+    rdfs:comment "Hasil uji serologi tungro: Positif atau Negatif."@id ;
+    padi:asalFakta "masukan" .
+
+padi:suhuUdara a owl:DatatypeProperty ;
+    rdfs:domain padi:Pengamatan ; rdfs:range xsd:decimal ;
+    rdfs:label "suhu udara"@id ;
+    rdfs:comment "Suhu udara dalam derajat Celsius."@id ;
+    padi:asalFakta "masukan" .
+
+padi:kelembapanRelatif a owl:DatatypeProperty ;
+    rdfs:domain padi:Pengamatan ; rdfs:range xsd:decimal ;
+    rdfs:label "kelembapan relatif"@id ;
+    rdfs:comment "Kelembapan relatif udara dalam persen."@id ;
+    padi:asalFakta "masukan" .
+
+padi:lamaDaunBasahJam a owl:DatatypeProperty ;
+    rdfs:domain padi:Pengamatan ; rdfs:range xsd:decimal ;
+    rdfs:label "lama daun basah (jam)"@id ;
+    rdfs:comment "Lama daun dalam keadaan basah, dalam jam."@id ;
+    padi:asalFakta "masukan" .
+
+padi:pemupukanN a owl:ObjectProperty ;
+    rdfs:domain padi:Pengamatan ; rdfs:range padi:TingkatPemupukan ;
+    rdfs:label "pemupukan N"@id ;
+    rdfs:comment "Tingkat pemupukan nitrogen: Rendah, Sesuai, atau Tinggi."@id ;
+    padi:asalFakta "masukan" .
+
+padi:statusKaliumTanah a owl:ObjectProperty ;
+    rdfs:domain padi:Pengamatan ; rdfs:range padi:StatusHara ;
+    rdfs:label "status kalium tanah"@id ;
+    rdfs:comment "Status kalium tanah: Kahat atau Cukup."@id ;
+    padi:asalFakta "masukan" .
+
+padi:menanamVarietas a owl:ObjectProperty ;
+    rdfs:domain padi:Pengamatan ; rdfs:range padi:Varietas ;
+    rdfs:label "menanam varietas"@id ;
+    rdfs:comment "Varietas yang ditanam di petak yang diamati."@id ;
+    padi:asalFakta "masukan" .
+
+
+#################################################################
+# Properti basis pengetahuan: fakta tetap
+#################################################################
+
+padi:disebabkanOleh a owl:ObjectProperty ;
+    rdfs:domain padi:Penyakit ; rdfs:range padi:Patogen ;
+    owl:inverseOf padi:menyebabkan ;
+    rdfs:label "disebabkan oleh"@id ;
+    rdfs:comment "Patogen penyebab penyakit."@id ;
+    padi:asalFakta "kb" .
+
+padi:menyebabkan a owl:ObjectProperty ;
+    rdfs:domain padi:Patogen ; rdfs:range padi:Penyakit ;
+    rdfs:label "menyebabkan"@id ;
+    rdfs:comment "Penyakit yang disebabkan patogen. Kebalikan disebabkanOleh."@id ;
+    padi:asalFakta "kb" .
+
+padi:golonganPatogen a owl:ObjectProperty ;
+    rdfs:domain padi:Patogen ; rdfs:range padi:GolonganPatogen ;
+    rdfs:label "golongan patogen"@id ;
+    rdfs:comment "Golongan patogen: Jamur, Bakteri, atau Virus."@id ;
+    padi:asalFakta "kb" .
+
+padi:namaIlmiah a owl:DatatypeProperty ;
+    rdfs:domain padi:Patogen ; rdfs:range xsd:string ;
+    rdfs:label "nama ilmiah"@id ;
+    rdfs:comment "Nama ilmiah patogen."@id ;
+    padi:asalFakta "kb" .
+
+padi:menimbulkanGejala a owl:ObjectProperty ;
+    rdfs:domain padi:Penyakit ; rdfs:range padi:Gejala ;
+    owl:inverseOf padi:gejalaDari ;
+    rdfs:label "menimbulkan gejala"@id ;
+    rdfs:comment "Gejala yang ditimbulkan penyakit."@id ;
+    padi:asalFakta "kb" .
+
+padi:gejalaDari a owl:ObjectProperty ;
+    rdfs:domain padi:Gejala ; rdfs:range padi:Penyakit ;
+    rdfs:label "gejala dari"@id ;
+    rdfs:comment "Penyakit yang menimbulkan gejala ini. Kebalikan menimbulkanGejala."@id ;
+    padi:asalFakta "kb" .
+
+padi:mengendalikan a owl:ObjectProperty ;
+    rdfs:domain padi:Tindakan ; rdfs:range padi:Penyakit ;
+    owl:inverseOf padi:dikendalikanOleh ;
+    rdfs:label "mengendalikan"@id ;
+    rdfs:comment "Penyakit yang dikendalikan tindakan ini."@id ;
+    padi:asalFakta "kb" .
+
+padi:dikendalikanOleh a owl:ObjectProperty ;
+    rdfs:domain padi:Penyakit ; rdfs:range padi:Tindakan ;
+    rdfs:label "dikendalikan oleh"@id ;
+    rdfs:comment "Tindakan yang mengendalikan penyakit ini. Kebalikan mengendalikan."@id ;
+    padi:asalFakta "kb" .
+
+padi:dipicuOleh a owl:ObjectProperty ;
+    rdfs:domain padi:Penyakit ; rdfs:range padi:FaktorPemicu ;
+    rdfs:label "dipicu oleh"@id ;
+    rdfs:comment "Faktor lingkungan atau budi daya yang memicu penyakit."@id ;
+    padi:asalFakta "kb" .
+
+padi:tahanTerhadap a owl:ObjectProperty ;
+    rdfs:domain padi:Varietas ; rdfs:range padi:Penyakit ;
+    rdfs:label "tahan terhadap"@id ;
+    rdfs:comment "Penyakit yang varietas ini tercatat tahan."@id ;
+    padi:asalFakta "kb" .
+
+
+#################################################################
+# Properti turunan: hanya dihasilkan rule atau closure OWL
+#################################################################
+
+padi:rataLuasDaunSakit a owl:DatatypeProperty ;
+    rdfs:domain padi:Pengamatan ; rdfs:range xsd:decimal ;
+    rdfs:label "rata-rata luas daun sakit"@id ;
+    rdfs:comment "Rata-rata persen luas daun sakit dari semua rumpun sampel (R-L1-01)."@id ;
+    padi:asalFakta "turunan" .
+
+padi:indikasiPatogen a owl:ObjectProperty ;
+    rdfs:domain padi:Pengamatan ; rdfs:range padi:GolonganPatogen ;
+    rdfs:label "indikasi patogen"@id ;
+    rdfs:comment "Golongan patogen yang terindikasi dari uji lapangan (R-L1-04)."@id ;
+    padi:asalFakta "turunan" .
+
+padi:kondisiMendukung a owl:ObjectProperty ;
+    rdfs:domain padi:Pengamatan ; rdfs:range padi:Penyakit ;
+    rdfs:label "kondisi mendukung"@id ;
+    rdfs:comment "Penyakit yang didukung kondisi lingkungan saat pengamatan (R-L1-05, R-L1-06)."@id ;
+    padi:asalFakta "turunan" .
+
+padi:didugaTerserang a owl:ObjectProperty ;
+    rdfs:domain padi:Pengamatan ; rdfs:range padi:Penyakit ;
+    rdfs:label "diduga terserang"@id ;
+    rdfs:comment "Penyakit yang diduga menyerang (rule strata L2)."@id ;
+    padi:asalFakta "turunan" .
+
+padi:didugaTerinfeksi a owl:ObjectProperty ;
+    rdfs:domain padi:Pengamatan ; rdfs:range padi:Patogen ;
+    owl:propertyChainAxiom ( padi:didugaTerserang padi:disebabkanOleh ) ;
+    rdfs:label "diduga terinfeksi"@id ;
+    rdfs:comment "Patogen yang diduga menginfeksi. Diturunkan closure OWL: didugaTerserang lalu disebabkanOleh."@id ;
+    padi:asalFakta "turunan" .
+
+padi:skorHDB a owl:DatatypeProperty ;
+    rdfs:domain padi:SampelRumpun ; rdfs:range xsd:integer ;
+    rdfs:label "skor HDB"@id ;
+    rdfs:comment "Skor hawar daun bakteri satu rumpun sampel: 0, 1, 3, 5, 7, atau 9 (R-L3-01)."@id ;
+    padi:asalFakta "turunan" .
+
+padi:keparahanHDB a owl:DatatypeProperty ;
+    rdfs:domain padi:Pengamatan ; rdfs:range xsd:decimal ;
+    rdfs:label "keparahan HDB"@id ;
+    rdfs:comment "Keparahan penyakit hawar daun bakteri dalam persen (R-L3-02)."@id ;
+    padi:asalFakta "turunan" .
+
+padi:status a owl:ObjectProperty ;
+    rdfs:domain padi:Pengamatan ; rdfs:range padi:StatusPengamatan ;
+    rdfs:label "status"@id ;
+    rdfs:comment "Status pengamatan (R-L3-03)."@id ;
+    padi:asalFakta "turunan" .
+
+padi:tambahanKehilanganHasilMin a owl:DatatypeProperty ;
+    rdfs:domain padi:Pengamatan ; rdfs:range xsd:decimal ;
+    rdfs:label "tambahan kehilangan hasil minimum"@id ;
+    rdfs:comment "Batas bawah tambahan kehilangan hasil di atas ambang, dalam persen (R-L3-03)."@id ;
+    padi:asalFakta "turunan" .
+
+padi:tambahanKehilanganHasilMax a owl:DatatypeProperty ;
+    rdfs:domain padi:Pengamatan ; rdfs:range xsd:decimal ;
+    rdfs:label "tambahan kehilangan hasil maksimum"@id ;
+    rdfs:comment "Batas atas tambahan kehilangan hasil di atas ambang, dalam persen (R-L3-03)."@id ;
+    padi:asalFakta "turunan" .
+
+padi:reaksiLapanganHDB a owl:ObjectProperty ;
+    rdfs:domain padi:Pengamatan ; rdfs:range padi:ReaksiVarietas ;
+    rdfs:label "reaksi lapangan HDB"@id ;
+    rdfs:comment "Kategori reaksi varietas terhadap hawar daun bakteri di lapangan (R-L3-04)."@id ;
+    padi:asalFakta "turunan" .
+
+padi:berisikoBerkembangCepat a owl:ObjectProperty ;
+    rdfs:domain padi:Pengamatan ; rdfs:range padi:Penyakit ;
+    rdfs:label "berisiko berkembang cepat"@id ;
+    rdfs:comment "Penyakit yang diduga dan sekaligus didukung kondisi lingkungan (R-L3-05)."@id ;
+    padi:asalFakta "turunan" .
+
+padi:tingkatSerangan a owl:ObjectProperty ;
+    rdfs:domain padi:Pengamatan ; rdfs:range padi:TingkatSerangan ;
+    rdfs:label "tingkat serangan"@id ;
+    rdfs:comment "Tingkat serangan (R-L3-06)."@id ;
+    padi:asalFakta "turunan" .
+
+padi:punyaRekomendasi a owl:ObjectProperty ;
+    rdfs:domain padi:Pengamatan ; rdfs:range padi:Tindakan ;
+    rdfs:label "punya rekomendasi"@id ;
+    rdfs:comment "Tindakan yang dianjurkan (rule strata L4)."@id ;
+    padi:asalFakta "turunan" .
+
+padi:jenisAlert a owl:ObjectProperty ;
+    rdfs:domain padi:Alert ; rdfs:range padi:JenisAlert ;
+    rdfs:label "jenis alert"@id ;
+    rdfs:comment "Jenis peringatan (rule strata L5)."@id ;
+    padi:asalFakta "turunan" .
+
+padi:tentang a owl:ObjectProperty ;
+    rdfs:domain padi:Alert ; rdfs:range padi:Pengamatan ;
+    owl:inverseOf padi:punyaAlert ;
+    rdfs:label "tentang"@id ;
+    rdfs:comment "Pengamatan yang diperingatkan (rule strata L5)."@id ;
+    padi:asalFakta "turunan" .
+
+padi:punyaAlert a owl:ObjectProperty ;
+    rdfs:domain padi:Pengamatan ; rdfs:range padi:Alert ;
+    rdfs:label "punya alert"@id ;
+    rdfs:comment "Peringatan untuk pengamatan ini. Kebalikan tentang."@id ;
+    padi:asalFakta "turunan" .
+
+
+#################################################################
+# Individu himpunan nilai tertutup
+#################################################################
+
+# Fase pertumbuhan
+padi:Bibit a padi:FasePertumbuhan ;
+    rdfs:label "bibit"@id ; skos:altLabel "semai"@id, "persemaian"@id, "seedling"@en .
+padi:Anakan a padi:FasePertumbuhan ;
+    rdfs:label "anakan"@id ; skos:altLabel "tillering"@en .
+padi:AnakanMaksimum a padi:FasePertumbuhan ;
+    rdfs:label "anakan maksimum"@id ; skos:altLabel "maximum tillering"@en .
+padi:InisiasiMalai a padi:FasePertumbuhan ;
+    rdfs:label "inisiasi malai"@id ; skos:altLabel "primordia"@id, "panicle initiation"@en .
+padi:Bunting a padi:FasePertumbuhan ;
+    rdfs:label "bunting"@id ; skos:altLabel "booting"@en .
+padi:KeluarMalai a padi:FasePertumbuhan ;
+    rdfs:label "keluar malai"@id ; skos:altLabel "heading"@en .
+padi:MasakSusu a padi:FasePertumbuhan ;
+    rdfs:label "masak susu"@id ; skos:altLabel "milk stage"@en .
+padi:Pemasakan a padi:FasePertumbuhan ;
+    rdfs:label "pemasakan"@id ; skos:altLabel "ripening"@en .
+
+# Hasil uji
+padi:Keruh a padi:HasilUjiLendir ;
+    rdfs:label "keruh"@id ;
+    rdfs:comment "Air menjadi keruh atau lendir keluar dari potongan lesi."@id .
+padi:Jernih a padi:HasilUjiLendir ;
+    rdfs:label "jernih"@id ;
+    rdfs:comment "Air tetap jernih; tidak ada lendir keluar."@id .
+padi:Positif a padi:HasilUjiSerologi ; rdfs:label "positif"@id .
+padi:Negatif a padi:HasilUjiSerologi ; rdfs:label "negatif"@id .
+
+# Tingkat dan status
+padi:Rendah a padi:TingkatPemupukan ; rdfs:label "rendah"@id .
+padi:Sesuai a padi:TingkatPemupukan ; rdfs:label "sesuai"@id ; skos:altLabel "sesuai anjuran"@id .
+padi:Tinggi a padi:TingkatPemupukan ; rdfs:label "tinggi"@id ; skos:altLabel "berlebih"@id .
+padi:Kahat a padi:StatusHara ; rdfs:label "kahat"@id ; skos:altLabel "kekurangan"@id, "defisiensi"@id .
+padi:Cukup a padi:StatusHara ; rdfs:label "cukup"@id .
+
+# Ciri lesi
+padi:Linear a padi:BentukLesi ; rdfs:label "linear"@id ; skos:altLabel "garis"@id, "memanjang"@id .
+padi:SejajarTulangDaun a padi:ArahLesi ; rdfs:label "sejajar tulang daun"@id .
+padi:Coklat a padi:WarnaLesi ; rdfs:label "coklat"@id ; skos:altLabel "cokelat"@id .
+
+# Golongan patogen
+padi:Jamur a padi:GolonganPatogen ; rdfs:label "jamur"@id ; skos:altLabel "cendawan"@id .
+padi:Bakteri a padi:GolonganPatogen ; rdfs:label "bakteri"@id .
+padi:Virus a padi:GolonganPatogen ; rdfs:label "virus"@id .
+
+# Nilai hasil rule
+padi:MencapaiAmbangKerusakan a padi:StatusPengamatan ;
+    rdfs:label "mencapai ambang kerusakan"@id ;
+    rdfs:comment "Keparahan hawar daun bakteri 20% atau lebih."@id .
+padi:Berat a padi:TingkatSerangan ;
+    rdfs:label "berat"@id ;
+    rdfs:comment "Rata-rata luas daun sakit di atas 25%. Batas ini masih usulan."@id .
+padi:Tahan a padi:ReaksiVarietas ; rdfs:label "tahan"@id .
+padi:AgakTahan a padi:ReaksiVarietas ; rdfs:label "agak tahan"@id .
+padi:AgakRentan a padi:ReaksiVarietas ; rdfs:label "agak rentan"@id .
+padi:Rentan a padi:ReaksiVarietas ; rdfs:label "rentan"@id .
+padi:SangatRentan a padi:ReaksiVarietas ; rdfs:label "sangat rentan"@id .
+
+# Jenis alert
+padi:PerluUjiLaboratorium a padi:JenisAlert ;
+    rdfs:label "perlu uji laboratorium"@id ;
+    rdfs:comment "Dua penyakit bakteri diduga bersamaan; pastikan lewat uji laboratorium."@id .
+padi:KonfirmasiSerologi a padi:JenisAlert ;
+    rdfs:label "konfirmasi serologi"@id ;
+    rdfs:comment "Dugaan tungro perlu dikonfirmasi dengan uji serologi."@id .
+padi:LakukanUjiLendir a padi:JenisAlert ;
+    rdfs:label "lakukan uji lendir"@id ;
+    rdfs:comment "Dugaan penyakit bakteri perlu dipastikan dengan uji lendir."@id .
+padi:KetahananVarietasDidugaPatah a padi:JenisAlert ;
+    rdfs:label "ketahanan varietas diduga patah"@id ;
+    rdfs:comment "Varietas yang tercatat tahan bereaksi rentan di lapangan."@id .
+padi:CekIzinBahanAktif a padi:JenisAlert ;
+    rdfs:label "cek izin bahan aktif"@id ;
+    rdfs:comment "Periksa status izin bahan aktif di Indonesia sebelum dipakai."@id .
+padi:RisikoKematianTanaman a padi:JenisAlert ;
+    rdfs:label "risiko kematian tanaman"@id ;
+    rdfs:comment "Blas pada tanaman muda dapat mematikan tanaman."@id .

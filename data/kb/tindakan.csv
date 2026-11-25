@@ -1,0 +1,14 @@
+istilah,kelas,label_id,definisi,sumber
+TanamVarietasTahan,TindakanKulturTeknis,tanam varietas tahan,Tanam varietas tahan pada musim berikutnya,How to manage IRRI
+PupukNSesuaiKebutuhanDanDipecah,TindakanKulturTeknis,pupuk N sesuai kebutuhan dan dipecah,"Pupuk N sesuai kebutuhan tanaman, dipecah menjadi dua aplikasi atau lebih",[I-BL]; [I-LS]; [I-RS]
+SanitasiLahan,TindakanKulturTeknis,sanitasi lahan,Buang gulma inang; benamkan tunggul dan jerami; buang ratun dan padi liar,[I-HDB]; [I-BLS]; [I-TG]
+PerbaikiDrainase,TindakanKulturTeknis,perbaiki drainase,Pastikan drainase sawah dan persemaian baik,[I-HDB]; [I-BLS]
+KeringkanLahanSaatBera,TindakanKulturTeknis,keringkan lahan saat bera,Keringkan lahan selama bera,[I-HDB]; [I-BLS]
+GenangiSawah,TindakanKulturTeknis,genangi sawah,Genangi sawah sesering mungkin,[I-BL]
+PerbaikiKesuburanTanah,TindakanKulturTeknis,perbaiki kesuburan tanah,Pantau hara tanah dan pupuk sesuai kebutuhan,[I-BS]
+PerlakuanBenihAirPanas,TindakanKulturTeknis,perlakuan benih air panas,"Rendam benih 8 jam di air dingin, lalu air panas 53-54 C selama 10-12 menit",[I-BS]
+PupukKaliumCukup,TindakanKulturTeknis,pupuk kalium cukup,Pastikan pemupukan kalium cukup,[I-NBS]
+TanamSerempak,TindakanKulturTeknis,tanam serempak,Tanam serempak dengan sawah sekitar,[I-TG]; [I-GS]; [I-RSV]
+FungisidaSistemikTriazolAtauStrobilurin,TindakanKimia,fungisida sistemik triazol atau strobilurin,"Fungisida sistemik golongan triazol atau strobilurin, dipakai secara bijak",[I-BL]
+SemprotPropikonazol,TindakanKimia,semprot propikonazol,Semprot propikonazol pada fase bunting sampai keluar malai,[I-NBS]
+FungisidaTembaga,TindakanKimia,fungisida tembaga,Fungisida berbahan tembaga saat keluar malai,[I-BLS]

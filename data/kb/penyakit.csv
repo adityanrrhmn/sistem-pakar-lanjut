@@ -1,0 +1,11 @@
+istilah,kelas,label_id,alt_label,disebabkan_oleh,agrovoc_exact,agrovoc_close,wikidata,sumber
+BlasDaun,PenyakitJamur,blas daun,blas | leaf blast | rice blast,PyriculariaOryzae,,c_152ac092,,[I-BL]; [B21]
+BercakCoklat,PenyakitJamur,bercak coklat,bercak daun coklat | brown spot,CochliobolusMiyabeanus,,,,[I-BS]; [SES]
+BercakCoklatSempit,PenyakitJamur,bercak coklat sempit,narrow brown spot | narrow brown leaf spot,SphaerulinaOryzina,,,,[I-NBS]; [B21]
+LeafScald,PenyakitJamur,leaf scald,,MicrodochiumOryzae,,,,[I-LS]
+HawarDaunBakteri,PenyakitBakteri,hawar daun bakteri,HDB | kresek | BLB | bacterial blight | bacterial leaf blight,XanthomonasOryzaePvOryzae,,,,[I-HDB]; [A15]; [B21]
+BakteriDaunBergaris,PenyakitBakteri,bakteri daun bergaris,BLS | bacterial leaf streak,XanthomonasOryzaePvOryzicola,,,,[I-BLS]; [B21]
+HawarDaunJingga,Penyakit,hawar daun jingga,HDJ | red stripe | BRS | bacterial red stripe | orange leaf blight,,,,,[I-RS]; [S96]
+Tungro,PenyakitVirus,tungro,rice tungro disease,RiceTungroBacilliformVirus | RiceTungroSphericalVirus,c_34137,,Q109046167,[I-TG]; [P09]
+KerdilRumput,PenyakitVirus,kerdil rumput,grassy stunt | rice grassy stunt,RiceGrassyStuntVirus,,,,[I-GS]
+KerdilHampa,PenyakitVirus,kerdil hampa,ragged stunt | rice ragged stunt,RiceRaggedStuntVirus,,,,[I-RSV]

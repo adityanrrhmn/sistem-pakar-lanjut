@@ -1,0 +1,25 @@
+@prefix padi:  <http://example.org/padi#> .
+@prefix kasus: <http://example.org/kasus#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# Contoh ABox kasus yang valid: bentuk yang diharapkan dari parser LLM.
+# Hanya berisi fakta pengamatan. Dugaan, status, dan rekomendasi tidak ditulis
+# di sini; itu tugas rule.
+#
+# Kasus: petak pada fase anakan maksimum, hawar dari tepi daun, uji lendir
+# keruh, lima rumpun sampel, cuaca hangat dan lembap, pupuk N tinggi.
+
+kasus:obs1 a padi:Pengamatan ;
+    padi:padaFase padi:AnakanMaksimum ;
+    padi:mencatatGejala padi:HawarDariUjungAtauTepi, padi:TepiLesiBergelombang ;
+    padi:hasilUjiLendir padi:Keruh ;
+    padi:suhuUdara 29.0 ;
+    padi:kelembapanRelatif 85.0 ;
+    padi:pemupukanN padi:Tinggi ;
+    padi:punyaSampel kasus:obs1-s1, kasus:obs1-s2, kasus:obs1-s3, kasus:obs1-s4, kasus:obs1-s5 .
+
+kasus:obs1-s1 a padi:SampelRumpun ; padi:persenLuasDaunSakit 10.0 .
+kasus:obs1-s2 a padi:SampelRumpun ; padi:persenLuasDaunSakit 20.0 .
+kasus:obs1-s3 a padi:SampelRumpun ; padi:persenLuasDaunSakit 30.0 .
+kasus:obs1-s4 a padi:SampelRumpun ; padi:persenLuasDaunSakit 40.0 .
+kasus:obs1-s5 a padi:SampelRumpun ; padi:persenLuasDaunSakit 50.0 .

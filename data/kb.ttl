@@ -1,0 +1,619 @@
+@prefix agrovoc: <http://aims.fao.org/aos/agrovoc/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix padi: <http://example.org/padi#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+padi:Cibogo a padi:Varietas ;
+    rdfs:label "Cibogo"@id ;
+    dcterms:source "[A15]" ;
+    rdfs:comment "Agak tahan; di lapangan Jember 2015 menjadi agak rentan pada fase generatif. Tidak dicatat sebagai tahan."@id .
+
+padi:Cisantana a padi:Varietas ;
+    rdfs:label "Cisantana"@id ;
+    padi:tahanTerhadap padi:HawarDaunBakteri ;
+    dcterms:source "BPTP 2011 via [A15]" ;
+    rdfs:comment "Tahan galur III saja. Galur dominan di Indonesia adalah IV dan VIII."@id .
+
+padi:FungisidaSistemikTriazolAtauStrobilurin a padi:TindakanKimia ;
+    rdfs:label "fungisida sistemik triazol atau strobilurin"@id ;
+    padi:mengendalikan padi:BlasDaun ;
+    dcterms:source "[I-BL]" ;
+    rdfs:comment "Fungisida sistemik golongan triazol atau strobilurin, dipakai secara bijak"@id .
+
+padi:FungisidaTembaga a padi:TindakanKimia ;
+    rdfs:label "fungisida tembaga"@id ;
+    padi:mengendalikan padi:BakteriDaunBergaris ;
+    dcterms:source "[I-BLS]" ;
+    rdfs:comment "Fungisida berbahan tembaga saat keluar malai"@id .
+
+padi:GenangiSawah a padi:TindakanKulturTeknis ;
+    rdfs:label "genangi sawah"@id ;
+    padi:mengendalikan padi:BlasDaun ;
+    dcterms:source "[I-BL]" ;
+    rdfs:comment "Genangi sawah sesering mungkin"@id .
+
+padi:Inpari30 a padi:Varietas ;
+    rdfs:label "Inpari 30"@id ;
+    dcterms:source "BPPP 2014 via [A15]" ;
+    rdfs:comment "Agak rentan terhadap hawar daun bakteri. Tidak dicatat sebagai tahan."@id .
+
+padi:KeringkanLahanSaatBera a padi:TindakanKulturTeknis ;
+    rdfs:label "keringkan lahan saat bera"@id ;
+    padi:mengendalikan padi:BakteriDaunBergaris,
+        padi:HawarDaunBakteri ;
+    dcterms:source "[I-HDB]; [I-BLS]" ;
+    rdfs:comment "Keringkan lahan selama bera"@id .
+
+padi:Ketonggo a padi:Varietas ;
+    rdfs:label "Ketonggo"@id ;
+    padi:tahanTerhadap padi:HawarDaunBakteri ;
+    dcterms:source "BPTP 2011 via [A15]" ;
+    rdfs:comment "Tahan galur III saja. Galur dominan di Indonesia adalah IV dan VIII."@id .
+
+padi:LukUlo a padi:Varietas ;
+    rdfs:label "Luk-ulo"@id ;
+    padi:tahanTerhadap padi:HawarDaunBakteri ;
+    dcterms:source "[A15]" ;
+    rdfs:comment "Tercatat tahan; di lapangan Jember 2015 menjadi agak rentan pada fase vegetatif dan rentan pada fase generatif."@id .
+
+padi:PerbaikiDrainase a padi:TindakanKulturTeknis ;
+    rdfs:label "perbaiki drainase"@id ;
+    padi:mengendalikan padi:BakteriDaunBergaris,
+        padi:HawarDaunBakteri ;
+    dcterms:source "[I-HDB]; [I-BLS]" ;
+    rdfs:comment "Pastikan drainase sawah dan persemaian baik"@id .
+
+padi:PerbaikiKesuburanTanah a padi:TindakanKulturTeknis ;
+    rdfs:label "perbaiki kesuburan tanah"@id ;
+    padi:mengendalikan padi:BercakCoklat ;
+    dcterms:source "[I-BS]" ;
+    rdfs:comment "Pantau hara tanah dan pupuk sesuai kebutuhan"@id .
+
+padi:PerlakuanBenihAirPanas a padi:TindakanKulturTeknis ;
+    rdfs:label "perlakuan benih air panas"@id ;
+    padi:mengendalikan padi:BercakCoklat ;
+    dcterms:source "[I-BS]" ;
+    rdfs:comment "Rendam benih 8 jam di air dingin, lalu air panas 53-54 C selama 10-12 menit"@id .
+
+padi:PupukKaliumCukup a padi:TindakanKulturTeknis ;
+    rdfs:label "pupuk kalium cukup"@id ;
+    padi:mengendalikan padi:BercakCoklatSempit ;
+    dcterms:source "[I-NBS]" ;
+    rdfs:comment "Pastikan pemupukan kalium cukup"@id .
+
+padi:PupukNSesuaiKebutuhanDanDipecah a padi:TindakanKulturTeknis ;
+    rdfs:label "pupuk N sesuai kebutuhan dan dipecah"@id ;
+    padi:mengendalikan padi:BakteriDaunBergaris,
+        padi:BlasDaun,
+        padi:HawarDaunBakteri,
+        padi:HawarDaunJingga,
+        padi:LeafScald ;
+    dcterms:source "[I-BL]; [I-LS]; [I-RS]" ;
+    rdfs:comment "Pupuk N sesuai kebutuhan tanaman, dipecah menjadi dua aplikasi atau lebih"@id .
+
+padi:SanitasiLahan a padi:TindakanKulturTeknis ;
+    rdfs:label "sanitasi lahan"@id ;
+    padi:mengendalikan padi:BakteriDaunBergaris,
+        padi:BercakCoklatSempit,
+        padi:HawarDaunBakteri,
+        padi:KerdilHampa,
+        padi:KerdilRumput,
+        padi:LeafScald,
+        padi:Tungro ;
+    dcterms:source "[I-HDB]; [I-BLS]; [I-TG]" ;
+    rdfs:comment "Buang gulma inang; benamkan tunggul dan jerami; buang ratun dan padi liar"@id .
+
+padi:SemprotPropikonazol a padi:TindakanKimia ;
+    rdfs:label "semprot propikonazol"@id ;
+    padi:mengendalikan padi:BercakCoklatSempit ;
+    dcterms:source "[I-NBS]" ;
+    rdfs:comment "Semprot propikonazol pada fase bunting sampai keluar malai"@id .
+
+padi:Sintanur a padi:Varietas ;
+    rdfs:label "Sintanur"@id ;
+    padi:tahanTerhadap padi:HawarDaunBakteri ;
+    dcterms:source "BPTP 2011 via [A15]" ;
+    rdfs:comment "Tahan galur III saja. Galur dominan di Indonesia adalah IV dan VIII."@id .
+
+padi:Situbagendit a padi:Varietas ;
+    rdfs:label "Situbagendit"@id ;
+    dcterms:source "BPTP 2011 via [A15]; [A15]" ;
+    rdfs:comment "Agak tahan galur III dan IV; di lapangan Jember 2015 menjadi rentan pada fase generatif. Tidak dicatat sebagai tahan."@id .
+
+padi:TanamSerempak a padi:TindakanKulturTeknis ;
+    rdfs:label "tanam serempak"@id ;
+    padi:mengendalikan padi:KerdilHampa,
+        padi:KerdilRumput,
+        padi:Tungro ;
+    dcterms:source "[I-TG]; [I-GS]; [I-RSV]" ;
+    rdfs:comment "Tanam serempak dengan sawah sekitar"@id .
+
+padi:TanamVarietasTahan a padi:TindakanKulturTeknis ;
+    rdfs:label "tanam varietas tahan"@id ;
+    padi:mengendalikan padi:BakteriDaunBergaris,
+        padi:BercakCoklat,
+        padi:BercakCoklatSempit,
+        padi:BlasDaun,
+        padi:HawarDaunBakteri,
+        padi:HawarDaunJingga,
+        padi:KerdilHampa,
+        padi:KerdilRumput,
+        padi:LeafScald,
+        padi:Tungro ;
+    dcterms:source "How to manage IRRI" ;
+    rdfs:comment "Tanam varietas tahan pada musim berikutnya"@id .
+
+padi:TukadBalian a padi:Varietas ;
+    rdfs:label "Tukad Balian"@id ;
+    padi:tahanTerhadap padi:Tungro ;
+    dcterms:source "Widiarta et al. 2003 via [P09]" ;
+    rdfs:comment "Ketahanan spesifik lokasi: Bali dan Sulawesi Selatan."@id .
+
+padi:TukadPetanu a padi:Varietas ;
+    rdfs:label "Tukad Petanu"@id ;
+    padi:tahanTerhadap padi:Tungro ;
+    dcterms:source "Choi 2004 via [P09]" ;
+    rdfs:comment "Ketahanan spesifik lokasi: Bali, Jawa Barat, dan Nusa Tenggara Barat."@id .
+
+padi:TukadUnda a padi:Varietas ;
+    rdfs:label "Tukad Unda"@id ;
+    padi:tahanTerhadap padi:Tungro ;
+    dcterms:source "Widiarta et al. 2003 via [P09]" ;
+    rdfs:comment "Ketahanan spesifik lokasi: Nusa Tenggara Barat dan Sulawesi Selatan."@id .
+
+padi:Wera a padi:Varietas ;
+    rdfs:label "Wera"@id ;
+    padi:tahanTerhadap padi:HawarDaunBakteri ;
+    dcterms:source "BPTP 2011 via [A15]" ;
+    rdfs:comment "Tahan galur III saja. Galur dominan di Indonesia adalah IV dan VIII."@id .
+
+padi:AnakanBerkurang a padi:GejalaTanaman ;
+    rdfs:label "anakan berkurang"@id ;
+    dcterms:source "[I-TG]; [P09]" ;
+    rdfs:comment "Jumlah anakan berkurang"@id .
+
+padi:AnakanBerlebihan a padi:GejalaTanaman ;
+    rdfs:label "anakan berlebihan"@id ;
+    dcterms:source "[I-GS]" ;
+    rdfs:comment "Anakan berlebihan, tanaman tampak seperti rumput atau roset"@id .
+
+padi:BercakBulatOval a padi:GejalaDaun ;
+    rdfs:label "bercak bulat oval"@id ;
+    dcterms:source "[I-BS]" ;
+    rdfs:comment "Bercak bulat sampai oval"@id .
+
+padi:BercakJinggaBergarisKeUjungDaun a padi:GejalaDaun ;
+    rdfs:label "bercak jingga bergaris ke ujung daun"@id ;
+    dcterms:source "[I-RS]; [S96]" ;
+    rdfs:comment "Bercak jingga dengan garis yang memanjang ke arah ujung daun"@id .
+
+padi:BercakRuncingDuaUjung a padi:GejalaDaun ;
+    rdfs:label "bercak runcing dua ujung"@id ;
+    dcterms:source "[I-BL]; [B21]" ;
+    rdfs:comment "Bercak elips, gelendong, atau belah ketupat yang runcing di kedua ujung"@id ;
+    skos:altLabel "bercak belah ketupat",
+        "bercak gelendong",
+        "diamond-shaped lesion",
+        "spindle-shaped lesion" .
+
+padi:BibitLayuMengering a padi:GejalaTanaman ;
+    rdfs:label "bibit layu mengering"@id ;
+    dcterms:source "[I-HDB]" ;
+    rdfs:comment "Tanaman muda menguning, layu, lalu mengering"@id .
+
+padi:CochliobolusMiyabeanus a padi:Patogen ;
+    rdfs:label "Cochliobolus miyabeanus"@id ;
+    padi:golonganPatogen padi:Jamur ;
+    padi:namaIlmiah "Cochliobolus miyabeanus"^^xsd:string ;
+    dcterms:source "[SES]; [B21]" ;
+    skos:altLabel "Bipolaris oryzae",
+        "Drechslera oryzae",
+        "Helminthosporium oryzae" ;
+    skos:exactMatch agrovoc:c_34512,
+        wd:Q3767784 .
+
+padi:CuacaBasah a padi:FaktorPemicu ;
+    rdfs:label "cuaca basah"@id ;
+    dcterms:source "[I-LS]" ;
+    rdfs:comment "Cuaca basah"@id .
+
+padi:DaunHijauTua a padi:GejalaDaun ;
+    rdfs:label "daun hijau tua"@id ;
+    dcterms:source "[I-RSV]" ;
+    rdfs:comment "Daun hijau lebih tua dari normal"@id .
+
+padi:DaunKuningJinggaDariUjung a padi:GejalaDaun ;
+    rdfs:label "daun kuning jingga dari ujung"@id ;
+    dcterms:source "[I-TG]; [P09]" ;
+    rdfs:comment "Daun kuning sampai kuning-jingga, mulai dari ujung lalu turun ke bawah"@id ;
+    skos:altLabel "daun kuning oranye" .
+
+padi:DaunMenggulungHijauKeabuan a padi:GejalaDaun ;
+    rdfs:label "daun menggulung hijau keabuan"@id ;
+    dcterms:source "[I-HDB]" ;
+    rdfs:comment "Daun hijau keabu-abuan dan menggulung"@id .
+
+padi:DaunTampakTersiram a padi:GejalaDaun ;
+    rdfs:label "daun tampak tersiram"@id ;
+    dcterms:source "[I-LS]" ;
+    rdfs:comment "Bagian daun mengering seperti tersiram air panas"@id .
+
+padi:GarisCoklatSempitSejajarTulangDaun a padi:GejalaDaun ;
+    rdfs:label "garis coklat sempit sejajar tulang daun"@id ;
+    dcterms:source "[I-NBS]; [B21]" ;
+    rdfs:comment "Garis coklat pendek dan sempit, 2-10 mm x 1-1,5 mm, sejajar tulang daun"@id .
+
+padi:GarisTipisAntarTulangDaun a padi:GejalaDaun ;
+    rdfs:label "garis tipis antar tulang daun"@id ;
+    dcterms:source "[I-BLS]" ;
+    rdfs:comment "Garis tipis kebasahan di antara tulang daun, hijau tua lalu coklat muda sampai abu-abu kekuningan"@id ;
+    skos:altLabel "garis bakteri",
+        "streak" .
+
+padi:HaloKuning a padi:GejalaDaun ;
+    rdfs:label "halo kuning"@id ;
+    dcterms:source "[I-BL]; [SES]" ;
+    rdfs:comment "Halo kuning di sekeliling bercak"@id .
+
+padi:HujanDanAnginKencang a padi:FaktorPemicu ;
+    rdfs:label "hujan dan angin kencang"@id ;
+    dcterms:source "[I-HDB]" ;
+    rdfs:comment "Angin kencang dan hujan lebat terus-menerus"@id .
+
+padi:KahatKalium a padi:FaktorPemicu ;
+    rdfs:label "kahat kalium"@id ;
+    dcterms:source "[I-NBS]" ;
+    rdfs:comment "Tanah kekurangan kalium"@id .
+
+padi:KelembapanTanahRendah a padi:FaktorPemicu ;
+    rdfs:label "kelembapan tanah rendah"@id ;
+    dcterms:source "[I-BL]" ;
+    rdfs:comment "Tanah kering atau jarang tergenang"@id .
+
+padi:Kresek a padi:GejalaTanaman ;
+    rdfs:label "kresek"@id ;
+    dcterms:source "[I-HDB]; [A15]" ;
+    rdfs:comment "Layu dan mengeringnya tanaman muda akibat HDB; gejala turunan dari R-L1-03, boleh juga dicatat langsung"@id .
+
+padi:LendirKuningSaatPangkalDipencet a padi:TandaPatogen ;
+    rdfs:label "lendir kuning saat pangkal dipencet"@id ;
+    dcterms:source "[I-HDB]" ;
+    rdfs:comment "Lendir kekuningan keluar saat pangkal bibit dipencet"@id .
+
+padi:LendirSepertiEmbunSusu a padi:TandaPatogen ;
+    rdfs:label "lendir seperti embun susu"@id ;
+    dcterms:source "[I-HDB]" ;
+    rdfs:comment "Lendir bakteri seperti tetes embun susu pada lesi muda, terlihat pagi hari"@id ;
+    skos:altLabel "bacterial ooze",
+        "ooze bakteri" .
+
+padi:LesiBerzonaDariUjungAtauTepi a padi:GejalaDaun ;
+    rdfs:label "lesi berzona dari ujung atau tepi"@id ;
+    dcterms:source "[I-LS]" ;
+    rdfs:comment "Lesi berpita coklat muda dan coklat tua berselang, mulai dari ujung atau tepi daun"@id ;
+    skos:altLabel "zonate lesion" .
+
+padi:LesiTembusCahaya a padi:GejalaDaun ;
+    rdfs:label "lesi tembus cahaya"@id ;
+    dcterms:source "[I-BLS]" ;
+    rdfs:comment "Lesi tembus cahaya bila diterawang"@id ;
+    skos:altLabel "translucent lesion" .
+
+padi:MicrodochiumOryzae a padi:Patogen ;
+    rdfs:label "Microdochium oryzae"@id ;
+    padi:golonganPatogen padi:Jamur ;
+    padi:namaIlmiah "Microdochium oryzae"^^xsd:string ;
+    dcterms:source "[I-LS]; [SES]" ;
+    skos:altLabel "Monographella albescens" ;
+    skos:exactMatch wd:Q108055955 .
+
+padi:PusatBercakAbuKeputihan a padi:GejalaDaun ;
+    rdfs:label "pusat bercak abu keputihan"@id ;
+    dcterms:source "[I-BL]; [B21]" ;
+    rdfs:comment "Pusat bercak keputihan sampai abu-abu"@id .
+
+padi:PyriculariaOryzae a padi:Patogen ;
+    rdfs:label "Pyricularia oryzae"@id ;
+    padi:golonganPatogen padi:Jamur ;
+    padi:namaIlmiah "Pyricularia oryzae"^^xsd:string ;
+    dcterms:source "[I-BL]; [SES]; [B21]" ;
+    skos:altLabel "Magnaporthe grisea",
+        "Magnaporthe oryzae" ;
+    skos:exactMatch agrovoc:c_16025,
+        wd:Q80973031 .
+
+padi:RiceGrassyStuntVirus a padi:Patogen ;
+    rdfs:label "Rice grassy stunt virus"@id ;
+    padi:golonganPatogen padi:Virus ;
+    padi:namaIlmiah "Rice grassy stunt virus"^^xsd:string ;
+    dcterms:source "[I-GS]; [SES]" ;
+    skos:altLabel "RGSV" ;
+    skos:exactMatch agrovoc:c_ce4b70ea,
+        wd:Q7323080 .
+
+padi:RiceRaggedStuntVirus a padi:Patogen ;
+    rdfs:label "Rice ragged stunt virus"@id ;
+    padi:golonganPatogen padi:Virus ;
+    padi:namaIlmiah "Rice ragged stunt virus"^^xsd:string ;
+    dcterms:source "[I-RSV]" ;
+    skos:altLabel "RRSV" ;
+    skos:exactMatch agrovoc:c_16031,
+        wd:Q7323106 .
+
+padi:RiceTungroBacilliformVirus a padi:Patogen ;
+    rdfs:label "Rice tungro bacilliform virus"@id ;
+    padi:golonganPatogen padi:Virus ;
+    padi:namaIlmiah "Rice tungro bacilliform virus"^^xsd:string ;
+    dcterms:source "[P09]; [SES]" ;
+    skos:altLabel "RTBV" ;
+    skos:exactMatch agrovoc:c_f6940eb3,
+        wd:Q7323112 .
+
+padi:RiceTungroSphericalVirus a padi:Patogen ;
+    rdfs:label "Rice tungro spherical virus"@id ;
+    padi:golonganPatogen padi:Virus ;
+    padi:namaIlmiah "Rice tungro spherical virus"^^xsd:string ;
+    dcterms:source "[P09]; [SES]" ;
+    skos:altLabel "RTSV" ;
+    skos:exactMatch agrovoc:c_f48899c1,
+        wd:Q7323113 .
+
+padi:SphaerulinaOryzina a padi:Patogen ;
+    rdfs:label "Sphaerulina oryzina"@id ;
+    padi:golonganPatogen padi:Jamur ;
+    padi:namaIlmiah "Sphaerulina oryzina"^^xsd:string ;
+    dcterms:source "[I-NBS]; [B21]" ;
+    skos:altLabel "Cercospora janseana",
+        "Cercospora oryzae" ;
+    skos:closeMatch agrovoc:c_33654 ;
+    skos:exactMatch wd:Q7576583 .
+
+padi:TanahKahatHara a padi:FaktorPemicu ;
+    rdfs:label "tanah kahat hara"@id ;
+    dcterms:source "[I-BS]" ;
+    rdfs:comment "Tanah tidak tergenang dan kekurangan hara, atau menumpuk zat beracun"@id .
+
+padi:TanamanTidakMudahDicabut a padi:GejalaTanaman ;
+    rdfs:label "tanaman tidak mudah dicabut"@id ;
+    dcterms:source "[I-HDB]" ;
+    rdfs:comment "Tanaman tidak mudah dicabut dari tanah"@id .
+
+padi:TepiLesiBergelombang a padi:GejalaDaun ;
+    rdfs:label "tepi lesi bergelombang"@id ;
+    dcterms:source "[I-HDB]" ;
+    rdfs:comment "Tepi lesi bergelombang"@id .
+
+padi:TulangDaunBengkak a padi:GejalaDaun ;
+    rdfs:label "tulang daun bengkak"@id ;
+    dcterms:source "[I-RSV]" ;
+    rdfs:comment "Tulang daun membengkak atau berpuru"@id ;
+    skos:altLabel "puru",
+        "vein swelling" .
+
+padi:XanthomonasOryzaePvOryzae a padi:Patogen ;
+    rdfs:label "Xanthomonas oryzae pv. oryzae"@id ;
+    padi:golonganPatogen padi:Bakteri ;
+    padi:namaIlmiah "Xanthomonas oryzae pv. oryzae"^^xsd:string ;
+    dcterms:source "[I-HDB]" ;
+    skos:altLabel "Xoo" ;
+    skos:closeMatch agrovoc:c_24383 ;
+    skos:exactMatch wd:Q16993531 .
+
+padi:XanthomonasOryzaePvOryzicola a padi:Patogen ;
+    rdfs:label "Xanthomonas oryzae pv. oryzicola"@id ;
+    padi:golonganPatogen padi:Bakteri ;
+    padi:namaIlmiah "Xanthomonas oryzae pv. oryzicola"^^xsd:string ;
+    dcterms:source "[I-BLS]" ;
+    skos:exactMatch agrovoc:c_330601,
+        wd:Q113841542 .
+
+padi:BintikKaratPadaDaun a padi:GejalaDaun ;
+    rdfs:label "bintik karat pada daun"@id ;
+    dcterms:source "[I-GS]" ;
+    rdfs:comment "Banyak bintik kecil berwarna karat pada daun"@id ;
+    skos:altLabel "rusty spots" .
+
+padi:HawarDariUjungAtauTepi a padi:GejalaDaun ;
+    rdfs:label "hawar dari ujung atau tepi"@id ;
+    dcterms:source "[I-HDB]; [A15]; [B21]" ;
+    rdfs:comment "Lesi kebasahan, kuning-jingga, atau keabu-abuan mengering yang mulai dari ujung atau tepi daun"@id ;
+    skos:altLabel "blight",
+        "hawar" .
+
+padi:HawarDaunJingga a padi:Penyakit ;
+    rdfs:label "hawar daun jingga"@id ;
+    padi:dipicuOleh padi:DaunBasahLama,
+        padi:JarakTanamRapat,
+        padi:KelembapanTinggi,
+        padi:PemupukanNTinggi,
+        padi:SuhuTinggi ;
+    padi:menimbulkanGejala padi:BercakJinggaBergarisKeUjungDaun ;
+    dcterms:source "[I-RS]; [S96]" ;
+    skos:altLabel "BRS",
+        "HDJ",
+        "bacterial red stripe",
+        "orange leaf blight",
+        "red stripe" .
+
+padi:SuhuTinggi a padi:FaktorPemicu ;
+    rdfs:label "suhu tinggi"@id ;
+    dcterms:source "[I-BLS]; [I-RS]" ;
+    rdfs:comment "Suhu udara tinggi"@id .
+
+padi:TepiBercakCoklatKemerahan a padi:GejalaDaun ;
+    rdfs:label "tepi bercak coklat kemerahan"@id ;
+    dcterms:source "[I-BS]" ;
+    rdfs:comment "Tepi bercak coklat kemerahan"@id .
+
+padi:BenihTerinfeksi a padi:FaktorPemicu ;
+    rdfs:label "benih terinfeksi"@id ;
+    dcterms:source "[I-BS]; [I-LS]; [I-BLS]" ;
+    rdfs:comment "Benih membawa patogen"@id .
+
+padi:BercakCoklat a padi:PenyakitJamur ;
+    rdfs:label "bercak coklat"@id ;
+    padi:dipicuOleh padi:BenihTerinfeksi,
+        padi:DaunBasahLama,
+        padi:KelembapanTinggi,
+        padi:SisaTanamanDanGulma,
+        padi:TanahKahatHara ;
+    padi:disebabkanOleh padi:CochliobolusMiyabeanus ;
+    padi:menimbulkanGejala padi:BercakBulatOval,
+        padi:HaloKuning,
+        padi:TepiBercakCoklatKemerahan ;
+    dcterms:source "[I-BS]; [SES]" ;
+    skos:altLabel "bercak daun coklat",
+        "brown spot" .
+
+padi:DaunBasahLama a padi:FaktorPemicu ;
+    rdfs:label "daun basah lama"@id ;
+    dcterms:source "[I-BS]; [I-BL]; [I-RS]" ;
+    rdfs:comment "Daun basah lama karena embun atau hujan"@id .
+
+padi:JarakTanamRapat a padi:FaktorPemicu ;
+    rdfs:label "jarak tanam rapat"@id ;
+    dcterms:source "[I-LS]; [I-RS]; [S96]; [A15]" ;
+    rdfs:comment "Jarak tanam rapat, populasi dan anakan padat"@id .
+
+padi:KerdilHampa a padi:PenyakitVirus ;
+    rdfs:label "kerdil hampa"@id ;
+    padi:dipicuOleh padi:SisaTanamanDanGulma,
+        padi:TanamTidakSerempak ;
+    padi:disebabkanOleh padi:RiceRaggedStuntVirus ;
+    padi:menimbulkanGejala padi:DaunHijauTua,
+        padi:TanamanKerdil,
+        padi:TulangDaunBengkak ;
+    dcterms:source "[I-RSV]" ;
+    skos:altLabel "ragged stunt",
+        "rice ragged stunt" .
+
+padi:KerdilRumput a padi:PenyakitVirus ;
+    rdfs:label "kerdil rumput"@id ;
+    padi:dipicuOleh padi:SisaTanamanDanGulma,
+        padi:TanamTidakSerempak ;
+    padi:disebabkanOleh padi:RiceGrassyStuntVirus ;
+    padi:menimbulkanGejala padi:AnakanBerlebihan,
+        padi:BintikKaratPadaDaun,
+        padi:TanamanKerdil ;
+    dcterms:source "[I-GS]" ;
+    skos:altLabel "grassy stunt",
+        "rice grassy stunt" .
+
+padi:LeafScald a padi:PenyakitJamur ;
+    rdfs:label "leaf scald"@id ;
+    padi:dipicuOleh padi:BenihTerinfeksi,
+        padi:CuacaBasah,
+        padi:JarakTanamRapat,
+        padi:PemupukanNTinggi,
+        padi:SisaTanamanDanGulma ;
+    padi:disebabkanOleh padi:MicrodochiumOryzae ;
+    padi:menimbulkanGejala padi:DaunTampakTersiram,
+        padi:HawarDariUjungAtauTepi,
+        padi:LesiBerzonaDariUjungAtauTepi ;
+    dcterms:source "[I-LS]" .
+
+padi:TanamTidakSerempak a padi:FaktorPemicu ;
+    rdfs:label "tanam tidak serempak"@id ;
+    dcterms:source "[I-TG]; [I-GS]; [I-RSV]" ;
+    rdfs:comment "Tanam tidak serempak atau padi ditanam sepanjang tahun"@id .
+
+padi:TanamanKerdil a padi:GejalaTanaman ;
+    rdfs:label "tanaman kerdil"@id ;
+    dcterms:source "[I-TG]; [I-GS]; [I-RSV]" ;
+    rdfs:comment "Tanaman kerdil"@id ;
+    skos:altLabel "kerdil",
+        "stunting" .
+
+padi:BercakCoklatSempit a padi:PenyakitJamur ;
+    rdfs:label "bercak coklat sempit"@id ;
+    padi:dipicuOleh padi:KahatKalium ;
+    padi:disebabkanOleh padi:SphaerulinaOryzina ;
+    padi:menimbulkanGejala padi:GarisCoklatSempitSejajarTulangDaun ;
+    dcterms:source "[I-NBS]; [B21]" ;
+    skos:altLabel "narrow brown leaf spot",
+        "narrow brown spot" .
+
+padi:BlasDaun a padi:PenyakitJamur ;
+    rdfs:label "blas daun"@id ;
+    padi:dipicuOleh padi:DaunBasahLama,
+        padi:KelembapanTanahRendah,
+        padi:PemupukanNTinggi ;
+    padi:disebabkanOleh padi:PyriculariaOryzae ;
+    padi:menimbulkanGejala padi:BercakRuncingDuaUjung,
+        padi:PusatBercakAbuKeputihan,
+        padi:TepiBercakCoklatKemerahan ;
+    dcterms:source "[I-BL]; [B21]" ;
+    skos:altLabel "blas",
+        "leaf blast",
+        "rice blast" ;
+    skos:closeMatch agrovoc:c_152ac092 .
+
+padi:KelembapanTinggi a padi:FaktorPemicu ;
+    rdfs:label "kelembapan tinggi"@id ;
+    dcterms:source "[I-HDB]; [I-BS]; [I-BLS]; [I-RS]" ;
+    rdfs:comment "Kelembapan relatif udara tinggi"@id .
+
+padi:PemupukanNTinggi a padi:FaktorPemicu ;
+    rdfs:label "pemupukan N tinggi"@id ;
+    dcterms:source "[I-BL]; [I-HDB]; [I-LS]; [I-RS]" ;
+    rdfs:comment "Pupuk nitrogen tinggi atau berlebih"@id .
+
+padi:BakteriDaunBergaris a padi:PenyakitBakteri ;
+    rdfs:label "bakteri daun bergaris"@id ;
+    padi:dipicuOleh padi:BenihTerinfeksi,
+        padi:KelembapanTinggi,
+        padi:SisaTanamanDanGulma,
+        padi:SuhuTinggi ;
+    padi:disebabkanOleh padi:XanthomonasOryzaePvOryzicola ;
+    padi:menimbulkanGejala padi:GarisTipisAntarTulangDaun,
+        padi:LesiTembusCahaya ;
+    dcterms:source "[I-BLS]; [B21]" ;
+    skos:altLabel "BLS",
+        "bacterial leaf streak" .
+
+padi:Tungro a padi:PenyakitVirus ;
+    rdfs:label "tungro"@id ;
+    padi:dipicuOleh padi:SisaTanamanDanGulma,
+        padi:TanamTidakSerempak ;
+    padi:disebabkanOleh padi:RiceTungroBacilliformVirus,
+        padi:RiceTungroSphericalVirus ;
+    padi:menimbulkanGejala padi:AnakanBerkurang,
+        padi:BintikKaratPadaDaun,
+        padi:DaunKuningJinggaDariUjung,
+        padi:TanamanKerdil ;
+    dcterms:source "[I-TG]; [P09]" ;
+    skos:altLabel "rice tungro disease" ;
+    skos:exactMatch agrovoc:c_34137,
+        wd:Q109046167 .
+
+padi:SisaTanamanDanGulma a padi:FaktorPemicu ;
+    rdfs:label "sisa tanaman dan gulma"@id ;
+    dcterms:source "[I-HDB]; [I-BLS]; [I-LS]; [I-BS]; [I-TG]; [I-GS]; [I-RSV]" ;
+    rdfs:comment "Tunggul, ratun, padi liar, dan gulma inang yang tidak dibersihkan"@id .
+
+padi:HawarDaunBakteri a padi:PenyakitBakteri ;
+    rdfs:label "hawar daun bakteri"@id ;
+    padi:dipicuOleh padi:HujanDanAnginKencang,
+        padi:JarakTanamRapat,
+        padi:KelembapanTinggi,
+        padi:PemupukanNTinggi,
+        padi:SisaTanamanDanGulma ;
+    padi:disebabkanOleh padi:XanthomonasOryzaePvOryzae ;
+    padi:menimbulkanGejala padi:BibitLayuMengering,
+        padi:DaunMenggulungHijauKeabuan,
+        padi:HawarDariUjungAtauTepi,
+        padi:Kresek,
+        padi:LendirKuningSaatPangkalDipencet,
+        padi:LendirSepertiEmbunSusu,
+        padi:TanamanTidakMudahDicabut,
+        padi:TepiLesiBergelombang ;
+    dcterms:source "[I-HDB]; [A15]; [B21]" ;
+    skos:altLabel "BLB",
+        "HDB",
+        "bacterial blight",
+        "bacterial leaf blight",
+        "kresek" .
+
