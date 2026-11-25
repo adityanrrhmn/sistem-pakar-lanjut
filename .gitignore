@@ -24,3 +24,6 @@ desktop.ini
 # Dataset gambar: dua arsipnya melebihi batas 100 MB per berkas di GitHub.
 # Unduh ulang dengan: python data/sumber/unduh_dataset_gambar.py
 data/sumber/dataset_gambar/
+
+# Data GraphDB (kontainer Docker); dibangun ulang dengan: python engine/graphdb.py siapkan
+graphdb/home/

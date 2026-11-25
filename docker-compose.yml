@@ -1,0 +1,28 @@
+# GraphDB untuk proyek ini, terisolasi di folder proyek.
+#
+#   docker compose up -d      nyalakan
+#   docker compose stop       matikan (data tetap ada)
+#   docker compose down       hapus kontainer (data tetap ada di graphdb/home)
+#
+# Biasanya tidak perlu dipanggil langsung: `python engine/graphdb.py siapkan`
+# menyalakan kontainer, membuat repositori, dan memuat datanya.
+#
+# Versi 10.8 dipilih dengan sengaja. Tanpa berkas lisensi ia berjalan sebagai
+# GraphDB Free, sedangkan GraphDB 11 menolak membuat repositori tanpa lisensi.
+
+name: spl-padi
+
+services:
+  graphdb:
+    image: ontotext/graphdb:10.8.14
+    container_name: spl-padi-graphdb
+    ports:
+      # Hanya bisa diakses dari komputer ini.
+      - "127.0.0.1:7200:7200"
+    environment:
+      GDB_JAVA_OPTS: >-
+        -Xms512m -Xmx1g
+        -Dgraphdb.home=/opt/graphdb/home
+    volumes:
+      # Semua data, log, dan konfigurasi GraphDB tinggal di folder proyek.
+      - ./graphdb/home:/opt/graphdb/home
