@@ -1,0 +1,31 @@
+item,nama_takson,label_en,label_id,ncbi_taxid,kode_eppo,gbif_id,induk,label_induk
+http://www.wikidata.org/entity/Q84824594,Bipolaris oryzae,Bipolaris oryzae,,101162,,2615973,http://www.wikidata.org/entity/Q4915492,Bipolaris
+http://www.wikidata.org/entity/Q107557542,Cercospora janseana,Cercospora janseana,,706553,,5263966,http://www.wikidata.org/entity/Q2066868,Cercospora
+http://www.wikidata.org/entity/Q105050359,Cercospora oryzae,Cercospora oryzae,,,,5263967,http://www.wikidata.org/entity/Q2066868,Cercospora
+http://www.wikidata.org/entity/Q3767784,Cochliobolus miyabeanus,Cochliobolus miyabeanus,,,COCHMI,2615968,http://www.wikidata.org/entity/Q5139362,Cochliobolus
+http://www.wikidata.org/entity/Q5331490,Eballistra oryzae,Eballistra oryzae,,127114,ENTYOR,2513560,http://www.wikidata.org/entity/Q10478941,Eballistra
+http://www.wikidata.org/entity/Q59504699,Entyloma oryzae,Entyloma oryzae,,,,2513561,http://www.wikidata.org/entity/Q10485005,Entyloma
+http://www.wikidata.org/entity/Q2697099,Magnaporthe grisea,Magnaporthe grisea,magnaporthe grisea,,,2569271,http://www.wikidata.org/entity/Q6731292,Magnaporthe
+http://www.wikidata.org/entity/Q16661995,Magnaporthe oryzae,Magnaporthe oryzae,,318829,PYRIOR,2569259,http://www.wikidata.org/entity/Q6731292,Magnaporthe
+http://www.wikidata.org/entity/Q108055923,Microdochium albescens,Microdochium albescens,,1682384,,7400525,http://www.wikidata.org/entity/Q6839472,Microdochium
+http://www.wikidata.org/entity/Q108055955,Microdochium oryzae,Microdochium oryzae,,,,2574535,http://www.wikidata.org/entity/Q6839472,Microdochium
+http://www.wikidata.org/entity/Q6901618,Monographella albescens,Monographella albescens,,87749,RHYNOR,2574533,http://www.wikidata.org/entity/Q6901616,Monographella
+http://www.wikidata.org/entity/Q98271259,Nephotettix virescens,Nephotettix virescens,,1032906,NEPHIM,4775727,http://www.wikidata.org/entity/Q4045221,Nephotettix
+http://www.wikidata.org/entity/Q3595463,Nilaparvata lugens,Brown planthopper,Wereng coklat,108931,NILALU,2056628,http://www.wikidata.org/entity/Q10600774,Nilaparvata
+http://www.wikidata.org/entity/Q161426,Oryza sativa,Oryza molida,padi,4530,ORYSA,2703459,http://www.wikidata.org/entity/Q690633,Oryza
+http://www.wikidata.org/entity/Q141636495,Oryzavirus oryzae,Oryzavirus oryzae,,,,,http://www.wikidata.org/entity/Q11130427,Oryzavirus
+http://www.wikidata.org/entity/Q21398162,Pyricularia grisea,Pyricularia grisea,,148305,,2569274,http://www.wikidata.org/entity/Q7263583,Pyricularia
+http://www.wikidata.org/entity/Q80973031,Pyricularia oryzae,Pyricularia oryzae,,1274781,,2569273,http://www.wikidata.org/entity/Q7263583,Pyricularia
+http://www.wikidata.org/entity/Q30906964,Rhizoctonia solani,Rhizoctonia solani,,456999,RHIZSO,2555201,http://www.wikidata.org/entity/Q2716477,Rhizoctonia
+http://www.wikidata.org/entity/Q7323080,Rice grassy stunt virus,Rice grassy stunt virus,,,RGSV00,,http://www.wikidata.org/entity/Q7700933,Tenuivirus
+http://www.wikidata.org/entity/Q7323106,Rice ragged stunt virus,Rice ragged stunt virus,Kerdil hampa padi,42475,RRSV00,,http://www.wikidata.org/entity/Q11130427,Oryzavirus
+http://www.wikidata.org/entity/Q7323112,Rice tungro bacilliform virus,Rice tungro bacilliform virus,Tungro,10654,RTBV00,,http://www.wikidata.org/entity/Q16913766,Tungrovirus
+http://www.wikidata.org/entity/Q7323113,Rice tungro spherical virus,Rice tungro spherical virus,,35287,RTSV00,,http://www.wikidata.org/entity/Q16913764,Waikavirus
+http://www.wikidata.org/entity/Q7576583,Sphaerulina oryzina,Sphaerulina oryzina,,,CERCOR,5263965,http://www.wikidata.org/entity/Q7576582,Sphaerulina
+http://www.wikidata.org/entity/Q118464427,Tenuivirus oryzabrevis,Tenuivirus oryzabrevis,,,,,http://www.wikidata.org/entity/Q7700933,Tenuivirus
+http://www.wikidata.org/entity/Q149125,Thanatephorus cucumeris,Thanatephorus cucumeris,Thanatephorus cucumeris,107832,RHIZSO,2555173,http://www.wikidata.org/entity/Q10695084,Thanatephorus
+http://www.wikidata.org/entity/Q118465381,Tungrovirus oryzae,Tungrovirus oryzae,,,,,http://www.wikidata.org/entity/Q16913766,Tungrovirus
+http://www.wikidata.org/entity/Q118465043,Waikavirus oryzae,Waikavirus oryzae,,,,,http://www.wikidata.org/entity/Q16913764,Waikavirus
+http://www.wikidata.org/entity/Q8043056,Xanthomonas oryzae,Xanthomonas oryzae,,347,,5427645,http://www.wikidata.org/entity/Q140652,Xanthomonas
+http://www.wikidata.org/entity/Q16993531,Xanthomonas oryzae pv. oryzae,Xanthomonas oryzae pv. oryzae,,64187,XANTOR,,http://www.wikidata.org/entity/Q8043056,Xanthomonas oryzae
+http://www.wikidata.org/entity/Q113841542,Xanthomonas oryzae pv. oryzicola,Xanthomonas oryzae pv. oryzicola,,129394,,,http://www.wikidata.org/entity/Q8043056,Xanthomonas oryzae

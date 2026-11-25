@@ -1,0 +1,51 @@
+konsep,label_en,alt_en,induk_en,istilah_pencarian
+http://aims.fao.org/aos/agrovoc/c_770,bacterial diseases,bacterioses,infectious diseases,bacterial diseases | bacterioses
+http://aims.fao.org/aos/agrovoc/c_31546,Bipolaris,,Pleosporales,Bipolaris*
+http://aims.fao.org/aos/agrovoc/c_34517,Bipolaris sorokiniana,Cochliobolus sativus,Bipolaris,Bipolaris*
+http://aims.fao.org/aos/agrovoc/c_36375,black leaf streak disease,,fungal diseases,*leaf streak*
+http://aims.fao.org/aos/agrovoc/c_957,blight,,plant diseases,blight
+http://aims.fao.org/aos/agrovoc/c_1470,Cercospora,,Capnodiales,Cercospora*
+http://aims.fao.org/aos/agrovoc/c_33649,Cercospora beticola,,Cercospora,Cercospora*
+http://aims.fao.org/aos/agrovoc/c_33651,Cercospora coffeicola,,Cercospora,Cercospora*
+http://aims.fao.org/aos/agrovoc/c_33650,Cercospora cruenta,,Cercospora,Cercospora*
+http://aims.fao.org/aos/agrovoc/c_33652,Cercospora kikuchii,,Cercospora,Cercospora*
+http://aims.fao.org/aos/agrovoc/c_33653,Cercospora nicotianae,,Cercospora,Cercospora*
+http://aims.fao.org/aos/agrovoc/c_33654,Cercospora oryzae,,Cercospora,Cercospora*
+http://aims.fao.org/aos/agrovoc/c_33655,Cercospora sojina,,Cercospora,Cercospora*
+http://aims.fao.org/aos/agrovoc/c_34519,Cochliobolus heterostrophus,Helminthosporium maydis | Bipolaris maydis | Drechslera maydis,Cochliobolus,Bipolaris*
+http://aims.fao.org/aos/agrovoc/c_34512,Cochliobolus miyabeanus,Helminthosporium oryzae | Drechslera oryzae,Cochliobolus,Cochliobolus miyabeanus | Helminthosporium oryzae
+http://aims.fao.org/aos/agrovoc/c_31852,Entyloma,,Entylomatales,Entyloma*
+http://aims.fao.org/aos/agrovoc/c_331220,Entylomatales,,Exobasidiomycetes,Entyloma*
+http://aims.fao.org/aos/agrovoc/c_11042,fungal diseases,cryptogamic diseases,infectious diseases | plant diseases,fungal diseases
+http://aims.fao.org/aos/agrovoc/c_12119,leaf spots,,spots,leaf spots
+http://aims.fao.org/aos/agrovoc/c_31827,Magnaporthe,,Phyllachorales,Magnaporthe*
+http://aims.fao.org/aos/agrovoc/c_37090,Magnaporthe grisea,Pyricularia grisea | Ceratosphaeria grisea,Magnaporthe,Magnaporthe* | Pyricularia*
+http://aims.fao.org/aos/agrovoc/c_31583,Microdochium,,Xylariales,Microdochium*
+http://aims.fao.org/aos/agrovoc/c_27234,Monographella,,Xylariales,Monographella*
+http://aims.fao.org/aos/agrovoc/c_27235,Monographella nivalis,Calonectria nivalis | Micronectriella nivalis | Fusarium nivale | Microdochium nivale | Gerlachia nivalis,Monographella,Microdochium* | Monographella*
+http://aims.fao.org/aos/agrovoc/c_27252,Mycosphaerella arachidis,Mycosphaerella arachidicola | Cercospora arachidicola,Mycosphaerella,Cercospora*
+http://aims.fao.org/aos/agrovoc/c_27255,Mycosphaerella berkeleyi,Cercospora personata | Cercosporidium personatum | Phaeoisariopsis personata,Mycosphaerella,Cercospora*
+http://aims.fao.org/aos/agrovoc/c_5129,Nephotettix,,Cicadellidae,Nephotettix*
+http://aims.fao.org/aos/agrovoc/c_30730,Nephotettix cincticeps,,Nephotettix,Nephotettix*
+http://aims.fao.org/aos/agrovoc/c_c3392eb8,Nephotettix malayanus,,Nephotettix,Nephotettix*
+http://aims.fao.org/aos/agrovoc/c_30731,Nephotettix nigropictus,,Nephotettix,Nephotettix*
+http://aims.fao.org/aos/agrovoc/c_30732,Nephotettix virescens,,Nephotettix,Nephotettix*
+http://aims.fao.org/aos/agrovoc/c_5183,Nilaparvata,,Delphacidae,Nilaparvata*
+http://aims.fao.org/aos/agrovoc/c_25204,Nilaparvata lugens,brown planthopper,Nilaparvata,Nilaparvata*
+http://aims.fao.org/aos/agrovoc/c_5438,Oryza sativa,Oryza indica | Oryza japonica,Oryza,Oryza sativa
+http://aims.fao.org/aos/agrovoc/c_5962,plant diseases,leaf diseases,diseases,plant diseases
+http://aims.fao.org/aos/agrovoc/c_5985,plant viruses,,pathogenic viruses,plant viruses
+http://aims.fao.org/aos/agrovoc/c_16024,Pyricularia,Piricularia,Ascomycota,Pyricularia*
+http://aims.fao.org/aos/agrovoc/c_16025,Pyricularia oryzae,Magnaporthe oryzae,Pyricularia,Magnaporthe* | Pyricularia*
+http://aims.fao.org/aos/agrovoc/c_33858,Rhizoctonia solani,,Rhizoctonia,Rhizoctonia solani
+http://aims.fao.org/aos/agrovoc/c_6599,rice,paddy,cereals,rice
+http://aims.fao.org/aos/agrovoc/c_152ac092,rice blast disease,,plant diseases,rice blast*
+http://aims.fao.org/aos/agrovoc/c_ce4b70ea,rice grassy stunt tenuivirus,rice grassy stunt virus | rice rosette Philippines virus | rice rosette virus,Tenuivirus,*grassy stunt*
+http://aims.fao.org/aos/agrovoc/c_16031,rice ragged stunt virus,,plant viruses,*ragged stunt*
+http://aims.fao.org/aos/agrovoc/c_31736,Thanatephorus,,Aphyllophorales,Thanatephorus*
+http://aims.fao.org/aos/agrovoc/c_35179,Thanatephorus cucumeris,Corticium solani | Pellicularia filamentosa,Thanatephorus,Thanatephorus*
+http://aims.fao.org/aos/agrovoc/c_34137,tungro disease,,viroses,tungro*
+http://aims.fao.org/aos/agrovoc/c_04c4635e,Tungrovirus,,viruses,tungro*
+http://aims.fao.org/aos/agrovoc/c_8260,viroses,viral diseases | virus diseases,infectious diseases,viroses
+http://aims.fao.org/aos/agrovoc/c_24383,Xanthomonas oryzae,Bacterial leaf blight,Xanthomonas,Xanthomonas oryzae* | bacterial leaf*
+http://aims.fao.org/aos/agrovoc/c_330601,Xanthomonas oryzae pv. oryzicola,Bacterial leaf streak,Xanthomonas oryzae,*leaf streak* | Xanthomonas oryzae* | bacterial leaf*

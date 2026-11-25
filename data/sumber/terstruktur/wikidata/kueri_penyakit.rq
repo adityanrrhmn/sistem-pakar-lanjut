@@ -1,0 +1,25 @@
+# Item penyakit tanaman di Wikidata yang terkait padi:
+# penyebabnya (P828) salah satu patogen di kueri_taksa.rq, atau labelnya menyebut padi.
+# Endpoint: https://query.wikidata.org/sparql
+SELECT DISTINCT ?item ?label_en ?label_id ?deskripsi_en ?penyebab ?label_penyebab
+WHERE {
+  ?item wdt:P31 wd:Q2662845 ;
+        rdfs:label ?label_en .
+  FILTER(lang(?label_en) = "en")
+  OPTIONAL { ?item wdt:P828 ?penyebab .
+             ?penyebab rdfs:label ?label_penyebab . FILTER(lang(?label_penyebab) = "en") }
+  FILTER(
+    REGEX(?label_en, "rice|tungro|sheath blight|leaf scald|leaf smut", "i")
+    || ?penyebab IN (
+         wd:Q16661995, wd:Q80973031, wd:Q2697099, wd:Q21398162,
+         wd:Q3767784, wd:Q84824594, wd:Q7576583, wd:Q107557542, wd:Q105050359,
+         wd:Q6901618, wd:Q108055955, wd:Q108055923,
+         wd:Q8043056, wd:Q16993531, wd:Q113841542,
+         wd:Q5331490, wd:Q59504699,
+         wd:Q7323112, wd:Q7323113, wd:Q7323080, wd:Q7323106
+       )
+  )
+  OPTIONAL { ?item rdfs:label ?label_id . FILTER(lang(?label_id) = "id") }
+  OPTIONAL { ?item schema:description ?deskripsi_en . FILTER(lang(?deskripsi_en) = "en") }
+}
+ORDER BY ?label_en

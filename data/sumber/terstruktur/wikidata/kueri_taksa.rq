@@ -1,0 +1,28 @@
+# Patogen penyakit daun padi dan vektor virusnya di Wikidata, dicari lewat nama takson (P225).
+# Endpoint: https://query.wikidata.org/sparql
+SELECT ?item ?nama_takson ?label_en ?label_id ?ncbi_taxid ?kode_eppo ?gbif_id ?induk ?label_induk
+WHERE {
+  VALUES ?nama_takson {
+    "Pyricularia oryzae" "Magnaporthe oryzae" "Magnaporthe grisea" "Pyricularia grisea"
+    "Cochliobolus miyabeanus" "Bipolaris oryzae"
+    "Sphaerulina oryzina" "Cercospora janseana" "Cercospora oryzae"
+    "Microdochium oryzae" "Monographella albescens" "Microdochium albescens"
+    "Rhizoctonia solani" "Thanatephorus cucumeris"
+    "Xanthomonas oryzae" "Xanthomonas oryzae pv. oryzae" "Xanthomonas oryzae pv. oryzicola"
+    "Entyloma oryzae" "Eballistra oryzae"
+    "Rice tungro bacilliform virus" "Rice tungro spherical virus"
+    "Rice grassy stunt virus" "Rice ragged stunt virus"
+    "Tungrovirus oryzae" "Waikavirus oryzae" "Tenuivirus oryzabrevis" "Oryzavirus oryzae"
+    "Nephotettix virescens" "Nilaparvata lugens"
+    "Oryza sativa"
+  }
+  ?item wdt:P225 ?nama_takson .
+  OPTIONAL { ?item wdt:P685 ?ncbi_taxid }
+  OPTIONAL { ?item wdt:P3031 ?kode_eppo }
+  OPTIONAL { ?item wdt:P846 ?gbif_id }
+  OPTIONAL { ?item wdt:P171 ?induk .
+             ?induk rdfs:label ?label_induk . FILTER(lang(?label_induk) = "en") }
+  OPTIONAL { ?item rdfs:label ?label_en . FILTER(lang(?label_en) = "en") }
+  OPTIONAL { ?item rdfs:label ?label_id . FILTER(lang(?label_id) = "id") }
+}
+ORDER BY ?nama_takson

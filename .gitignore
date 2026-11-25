@@ -20,3 +20,7 @@ desktop.ini
 # Editor
 .vscode/
 .idea/
+
+# Dataset gambar: dua arsipnya melebihi batas 100 MB per berkas di GitHub.
+# Unduh ulang dengan: python data/sumber/unduh_dataset_gambar.py
+data/sumber/dataset_gambar/

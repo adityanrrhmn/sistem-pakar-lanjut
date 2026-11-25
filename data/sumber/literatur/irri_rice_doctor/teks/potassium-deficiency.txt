@@ -1,0 +1,54 @@
+Potassium deficiency - IRRI Rice Knowledge Bank
+## Potassium (K) deficiency 
+## What it does
+Potassium (K) deficiency affects canopy photosynthesis, thus affecting crop growth.
+## Why and where it occurs
+Potassium deficiency in rice is more common under the following crop management practices:
+- excessive use of Nitrogen (N) or N and P fertilizers with insufficient K application
+- direct seeded rice during early growth stages, when the plant population is large and root system is shallow
+- cultivar differences in susceptibility to K deficiency and response to K fertilizer.
+Soils, which are particularly prone to K deficiency include:
+Soils inherently low in K
+- coarse-textured soils with low cation exchange capacity and small K reserves (e.g., sandy soils in northeast Thailand, Cambodia)
+- highly weathered acid soils with low CEC and low K reserves, e.g., acid upland soils (Ultisols or Oxisols) and degraded lowland soils (e.g., North Vietnam, northeast Thailand, Cambodia, Lao PDR).
+Soils on which K uptake is inhibited
+- lowland clay soils with high K fixation
+- soils with a large K content but very wide (Calcium + Magnesium)/K ratio
+- leached, "old" acid sulfate soils with a small base cation content
+K deficiency may occur on acid sulfate soils even when the soil K content is large (Thailand, South Vietnam).
+- poorly drained and strongly reducing soils 
+organic soils (Histosols) with small K reserves (e.g., Kalimantan, Indonesia)
+## How to identify
+Check the plants for discoloration:
+- dark green plants with yellowish brown leaf margins or dark brown necrotic spots appearing first on the tip of older leaves
+- yellowish brown leaf tips, when under severe K deficiency
+- older leaves change from yellow to brown
+- yellow stripes may appear along leaf interveins and lower leaves may bend downward
+Discoloration gradually appears on younger leaves if deficiency is not corrected.
+Symptoms appear first on older leaves, then along the leaf edge, and finally on the leaf base. Affected plants would also have short, droopy upper leaves that have a "dirty" dark green color. Leaf tips and margins may also dry up.
+The general pattern of damage is patchy within the field, affecting single hills rather than the whole field.
+Symptoms of Potassium deficiency
+Other signs and symptoms of K deficiency include:
+- Rusty brown spots on tips of older leaves that later spread over the whole leaf causing it to turn brown and dry if K deficiency is severe
+- Irregular necrotic spots may also occur on panicles
+- Stunted plants with smaller leaves, short and thin stems
+- Reduced tillering under very severe deficiency
+- Greater incidence of lodging
+- Early leaf senescence, leaf wilting, and leaf rolling when temperature is high and humidity is low
+- Large percentage of sterile or unfilled spikelets
+- Unhealthy root system (many black roots, reduced root length and density), causing a reduction in the uptake of other nutrients
+- Poor root oxidation power, causing decreased resistance to toxic substances produced under anaerobic soil conditions
+- Increased incidence of diseases, where inappropriate amounts of fertilizers are used
+## Why is it important
+Potassium deficiency damage is important throughout the growth cycle. It is becoming increasingly important throughout Asia.
+## How to manage
+- Estimate K input from indigenous sources to assess site-specific K requirements.
+- Increase K uptake by improving soil management practices on root health (e.g., deep tillage to improve percolation to at least 3-5 mm d-1 and to avoid excessively reducing conditions in soil).
+- Establish an adequate population of healthy rice plants by using high-quality seed of a modern variety with multiple pest resistance, and optimum crop maintenance (water and pest management).
+- Incorporate rice straw. If straw burning is the only option for crop residue management, spread the straw evenly over the field (e.g., as it is left after combine harvest) before burning. Ash from burnt straw heaps should also be spread over the field.
+- Apply optimum doses of N and P fertilizers and correct micronutrient deficiencies. Apply K fertilizers, farmyard manure, or other materials (rice husk, ash, night soil, compost) to replenish K removed in harvested crop products.
+Reference:
+Dobermann A, Fairhurst T. 2000. Rice: Nutrient disorders & nutrient management. Handbook series. Potash & Phosphate Institute (PPI), Potash & Phosphate Institute of Canada (PPIC) and International Rice Research Institute. 191 p.
+ Content experts: Roland Buresh (r.buresh@irri.org) and James Quilty (j.quilty@irri.org)
+Did this page help you?
+
