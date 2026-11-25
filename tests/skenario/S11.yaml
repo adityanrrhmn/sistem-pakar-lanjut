@@ -1,0 +1,13 @@
+id: S11
+deskripsi: "Garis coklat dengan uji lendir keruh: indikasi bakteri membatalkan dugaan bercak coklat sempit"
+fakta:
+  - "kasus:o a padi:Pengamatan"
+  - "kasus:o padi:padaFase padi:AnakanMaksimum"
+  - "kasus:o padi:mencatatGejala padi:GarisCoklatSempitSejajarTulangDaun"
+  - "kasus:o padi:hasilUjiLendir padi:Keruh"
+harapan_ada:
+  - "kasus:o padi:indikasiPatogen padi:Bakteri"
+harapan_tidak_ada:
+  - "kasus:o padi:didugaTerserang *"
+harapan_rule:
+  - "R-L1-04"

@@ -1,0 +1,12 @@
+# CQ14: Tindakan apa yang direkomendasikan untuk tiap pengamatan, dan mana yang
+# tindakan kimia? Butuh hasil rule L4.
+PREFIX padi: <http://example.org/padi#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?pengamatan ?tindakan ?label ?kimia
+WHERE {
+  ?pengamatan padi:punyaRekomendasi ?tindakan .
+  ?tindakan rdfs:label ?label .
+  BIND(EXISTS { ?tindakan a padi:TindakanKimia } AS ?kimia)
+}
+ORDER BY ?pengamatan ?kimia ?label

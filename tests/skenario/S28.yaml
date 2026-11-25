@@ -1,0 +1,17 @@
+id: S28
+deskripsi: "Kerdil rumput: kerdil, anakan berlebihan, bintik karat"
+fakta:
+  - "kasus:o a padi:Pengamatan"
+  - "kasus:o padi:padaFase padi:Anakan"
+  - "kasus:o padi:mencatatGejala padi:TanamanKerdil"
+  - "kasus:o padi:mencatatGejala padi:AnakanBerlebihan"
+  - "kasus:o padi:mencatatGejala padi:BintikKaratPadaDaun"
+harapan_ada:
+  - "kasus:o padi:didugaTerserang padi:KerdilRumput"
+  - "kasus:o padi:punyaRekomendasi padi:TanamSerempak"
+harapan_tidak_ada:
+  - "kasus:o padi:didugaTerserang padi:Tungro"
+  - "kasus:o padi:didugaTerserang padi:KerdilHampa"
+harapan_rule:
+  - "R-L2-10"
+  - "R-L4-08"

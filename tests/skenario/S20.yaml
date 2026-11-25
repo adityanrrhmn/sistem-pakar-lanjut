@@ -1,0 +1,14 @@
+id: S20
+deskripsi: "Kresek tanpa tanda pembeda dari penggerek batang: gejala dikenali, penyakit belum diduga"
+fakta:
+  - "kasus:o a padi:Pengamatan"
+  - "kasus:o padi:padaFase padi:Bibit"
+  - "kasus:o padi:mencatatGejala padi:DaunMenggulungHijauKeabuan"
+  - "kasus:o padi:mencatatGejala padi:BibitLayuMengering"
+harapan_ada:
+  - "kasus:o padi:mencatatGejala padi:Kresek"
+harapan_tidak_ada:
+  - "kasus:o padi:didugaTerserang *"
+  - "kasus:o padi:punyaRekomendasi *"
+harapan_rule:
+  - "R-L1-03"

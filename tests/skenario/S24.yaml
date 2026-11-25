@@ -1,0 +1,24 @@
+id: S24
+deskripsi: "Batas: rata-rata luas daun sakit tepat 25 persen belum tergolong berat"
+fakta:
+  - "kasus:o a padi:Pengamatan"
+  - "kasus:o padi:padaFase padi:KeluarMalai"
+  - "kasus:o padi:mencatatGejala padi:GarisTipisAntarTulangDaun"
+  - "kasus:o padi:mencatatGejala padi:LesiTembusCahaya"
+  - "kasus:o padi:hasilUjiLendir padi:Keruh"
+  - "kasus:o padi:punyaSampel kasus:o-s1"
+  - "kasus:o-s1 a padi:SampelRumpun"
+  - "kasus:o-s1 padi:persenLuasDaunSakit 20"
+  - "kasus:o padi:punyaSampel kasus:o-s2"
+  - "kasus:o-s2 a padi:SampelRumpun"
+  - "kasus:o-s2 padi:persenLuasDaunSakit 25"
+  - "kasus:o padi:punyaSampel kasus:o-s3"
+  - "kasus:o-s3 a padi:SampelRumpun"
+  - "kasus:o-s3 padi:persenLuasDaunSakit 30"
+harapan_ada:
+  - "kasus:o padi:rataLuasDaunSakit 25"
+  - "kasus:o padi:didugaTerserang padi:BakteriDaunBergaris"
+harapan_tidak_ada:
+  - "kasus:o padi:tingkatSerangan *"
+  - "kasus:o padi:punyaRekomendasi padi:FungisidaTembaga"
+harapan_rule: []

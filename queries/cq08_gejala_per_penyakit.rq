@@ -1,0 +1,11 @@
+# CQ08: Gejala apa yang ditimbulkan tiap penyakit?
+PREFIX padi: <http://example.org/padi#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?label_penyakit ?gejala ?label_gejala
+WHERE {
+  ?penyakit padi:menimbulkanGejala ?gejala ;
+            rdfs:label ?label_penyakit .
+  ?gejala rdfs:label ?label_gejala .
+}
+ORDER BY ?label_penyakit ?label_gejala

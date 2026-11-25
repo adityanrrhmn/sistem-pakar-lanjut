@@ -1,0 +1,13 @@
+# CQ04: Apa padanan AGROVOC atau Wikidata untuk tiap penyakit dan patogen?
+PREFIX padi: <http://example.org/padi#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?istilah ?label ?jenis_tautan ?padanan
+WHERE {
+  VALUES ?jenis_tautan { skos:exactMatch skos:closeMatch }
+  ?istilah ?jenis_tautan ?padanan ;
+           rdfs:label ?label .
+  { ?istilah a padi:Penyakit } UNION { ?istilah a padi:Patogen }
+}
+ORDER BY ?label ?padanan

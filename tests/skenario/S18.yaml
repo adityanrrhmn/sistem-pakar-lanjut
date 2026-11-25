@@ -1,0 +1,17 @@
+id: S18
+deskripsi: "HDB diduga dari tepi lesi bergelombang tanpa uji lendir: alert lakukan uji lendir"
+fakta:
+  - "kasus:o a padi:Pengamatan"
+  - "kasus:o padi:padaFase padi:AnakanMaksimum"
+  - "kasus:o padi:mencatatGejala padi:HawarDariUjungAtauTepi"
+  - "kasus:o padi:mencatatGejala padi:TepiLesiBergelombang"
+harapan_ada:
+  - "kasus:o padi:didugaTerserang padi:HawarDaunBakteri"
+  - "kasus:o-alert-LakukanUjiLendir padi:jenisAlert padi:LakukanUjiLendir"
+  - "kasus:o padi:punyaAlert kasus:o-alert-LakukanUjiLendir"
+harapan_tidak_ada:
+  - "kasus:o padi:indikasiPatogen *"
+  - "kasus:o padi:keparahanHDB *"
+harapan_rule:
+  - "R-L2-05"
+  - "R-L5-03"

@@ -1,0 +1,12 @@
+# CQ13: Pengamatan mana yang mencapai ambang kerusakan, berapa keparahannya,
+# dan berapa perkiraan tambahan kehilangan hasilnya? Butuh hasil rule L3.
+PREFIX padi: <http://example.org/padi#>
+
+SELECT ?pengamatan ?keparahan ?tambahan_min ?tambahan_max
+WHERE {
+  ?pengamatan padi:status padi:MencapaiAmbangKerusakan ;
+              padi:keparahanHDB ?keparahan ;
+              padi:tambahanKehilanganHasilMin ?tambahan_min ;
+              padi:tambahanKehilanganHasilMax ?tambahan_max .
+}
+ORDER BY DESC(?keparahan)

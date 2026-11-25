@@ -1,0 +1,12 @@
+# CQ05: Gejala apa saja yang dikenal sistem, dan termasuk kelas gejala apa?
+PREFIX padi: <http://example.org/padi#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?kelas ?gejala ?label ?keterangan
+WHERE {
+  VALUES ?kelas { padi:GejalaDaun padi:GejalaTanaman padi:TandaPatogen }
+  ?gejala a ?kelas ;
+          rdfs:label ?label ;
+          rdfs:comment ?keterangan .
+}
+ORDER BY ?kelas ?label

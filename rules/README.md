@@ -52,6 +52,17 @@
 - Fakta `Varietas tahanTerhadap Penyakit` (dipakai R-L4-01 dan R-L5-04). Tanpa fakta ini R-L4-01 selalu terpicu.
 - Kolom `asal_fakta` di kosakata membedakan istilah yang diisi pengguna, yang dihasilkan rule, dan yang harus ada di basis pengetahuan.
 
+## Rules dalam SPARQL
+
+Setiap rule di tabel punya padanan di `L1_abstraksi.ru` sampai `L5_alert.ru`, satu `INSERT ... WHERE` per rule, diawali baris `# @rule <ID>`. Tes memastikan daftar ID di tabel dan di berkas `.ru` sama persis.
+
+- Berkasnya SPARQL Update yang sah, jadi bisa juga dijalankan langsung di GraphDB.
+- Engine (`engine/reasoner.py`) tidak menjalankannya sebagai UPDATE. Badan rule dijalankan sebagai SELECT, lalu kepala diisi untuk tiap solusi. Dengan cara itu setiap fakta baru tercatat bersama rule pembuatnya, premisnya, dan nomor putarannya, yang kemudian dipakai untuk pohon alasan.
+- Urutan rule di dalam berkas dipertahankan. `L3_status.ru` bergantung padanya: skor tiap rumpun harus ada sebelum keparahan dihitung.
+- Metadata rule (nama, penjelasan, sumber) dibaca engine langsung dari `tabel_rules.csv`, jadi tidak ada berkas metadata terpisah.
+
+Kalau sebuah rule diubah, ubah di tabel dan di berkas `.ru`, lalu jalankan `pytest`. Skenario di `tests/skenario/` mencakup semua 40 rule, termasuk kasus batas.
+
 ## Batasan v1
 
 - **Penyakit virus ikut masuk** (5 rules berlingkup `virus`). Kalau kelompok memutuskan virus di luar lingkup, hapus rules itu dan keluarkan Tungro, KerdilRumput, KerdilHampa dari R-L4-03.

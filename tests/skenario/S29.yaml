@@ -1,0 +1,16 @@
+id: S29
+deskripsi: "Kerdil hampa: kerdil, tulang daun bengkak, daun hijau tua"
+fakta:
+  - "kasus:o a padi:Pengamatan"
+  - "kasus:o padi:padaFase padi:Anakan"
+  - "kasus:o padi:mencatatGejala padi:TanamanKerdil"
+  - "kasus:o padi:mencatatGejala padi:TulangDaunBengkak"
+  - "kasus:o padi:mencatatGejala padi:DaunHijauTua"
+harapan_ada:
+  - "kasus:o padi:didugaTerserang padi:KerdilHampa"
+  - "kasus:o padi:didugaTerinfeksi padi:RiceRaggedStuntVirus"
+harapan_tidak_ada:
+  - "kasus:o padi:didugaTerserang padi:Tungro"
+  - "kasus:o padi:didugaTerserang padi:KerdilRumput"
+harapan_rule:
+  - "R-L2-11"

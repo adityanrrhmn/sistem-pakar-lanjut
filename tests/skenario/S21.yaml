@@ -1,0 +1,13 @@
+id: S21
+deskripsi: "Gejala mirip kresek pada fase bunting tidak dikenali sebagai kresek"
+fakta:
+  - "kasus:o a padi:Pengamatan"
+  - "kasus:o padi:padaFase padi:Bunting"
+  - "kasus:o padi:mencatatGejala padi:DaunMenggulungHijauKeabuan"
+  - "kasus:o padi:mencatatGejala padi:BibitLayuMengering"
+  - "kasus:o padi:mencatatGejala padi:LendirKuningSaatPangkalDipencet"
+harapan_ada: []
+harapan_tidak_ada:
+  - "kasus:o padi:mencatatGejala padi:Kresek"
+  - "kasus:o padi:didugaTerserang *"
+harapan_rule: []

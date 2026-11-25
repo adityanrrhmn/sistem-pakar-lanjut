@@ -1,0 +1,15 @@
+# CQ07: Pada tiap pengamatan, penyakit apa yang diduga dan patogen apa yang
+# diduga menginfeksi? didugaTerserang dihasilkan rule L2; didugaTerinfeksi
+# diturunkan closure OWL lewat property chain.
+PREFIX padi: <http://example.org/padi#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?pengamatan ?label_penyakit ?nama_ilmiah
+WHERE {
+  ?pengamatan padi:didugaTerserang ?penyakit .
+  ?penyakit rdfs:label ?label_penyakit ;
+            padi:disebabkanOleh ?patogen .
+  ?pengamatan padi:didugaTerinfeksi ?patogen .
+  ?patogen padi:namaIlmiah ?nama_ilmiah .
+}
+ORDER BY ?pengamatan ?label_penyakit ?nama_ilmiah

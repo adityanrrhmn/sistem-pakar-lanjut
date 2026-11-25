@@ -1,0 +1,16 @@
+id: S03
+deskripsi: "Blas daun pada fase anakan: alert risiko kematian tanaman, tanpa fungisida"
+fakta:
+  - "kasus:o a padi:Pengamatan"
+  - "kasus:o padi:padaFase padi:Anakan"
+  - "kasus:o padi:mencatatGejala padi:BercakRuncingDuaUjung"
+  - "kasus:o padi:mencatatGejala padi:PusatBercakAbuKeputihan"
+harapan_ada:
+  - "kasus:o padi:didugaTerserang padi:BlasDaun"
+  - "kasus:o-alert-RisikoKematianTanaman padi:jenisAlert padi:RisikoKematianTanaman"
+  - "kasus:o padi:punyaAlert kasus:o-alert-RisikoKematianTanaman"
+harapan_tidak_ada:
+  - "kasus:o padi:punyaRekomendasi padi:FungisidaSistemikTriazolAtauStrobilurin"
+  - "kasus:o-alert-CekIzinBahanAktif padi:jenisAlert *"
+harapan_rule:
+  - "R-L5-06"

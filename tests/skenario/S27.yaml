@@ -1,0 +1,17 @@
+id: S27
+deskripsi: "Tungro terkonfirmasi serologi pada varietas tahan: tanpa alert dan tanpa anjuran varietas"
+fakta:
+  - "kasus:o a padi:Pengamatan"
+  - "kasus:o padi:padaFase padi:Anakan"
+  - "kasus:o padi:mencatatGejala padi:DaunKuningJinggaDariUjung"
+  - "kasus:o padi:mencatatGejala padi:TanamanKerdil"
+  - "kasus:o padi:mencatatGejala padi:AnakanBerkurang"
+  - "kasus:o padi:hasilUjiSerologi padi:Positif"
+  - "kasus:o padi:menanamVarietas padi:TukadUnda"
+harapan_ada:
+  - "kasus:o padi:didugaTerserang padi:Tungro"
+  - "kasus:o padi:punyaRekomendasi padi:TanamSerempak"
+harapan_tidak_ada:
+  - "kasus:o-alert-KonfirmasiSerologi padi:jenisAlert *"
+  - "kasus:o padi:punyaRekomendasi padi:TanamVarietasTahan"
+harapan_rule: []

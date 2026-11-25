@@ -1,0 +1,24 @@
+id: S26
+deskripsi: "Tungro: daun kuning-jingga dari ujung, kerdil, anakan berkurang"
+fakta:
+  - "kasus:o a padi:Pengamatan"
+  - "kasus:o padi:padaFase padi:Anakan"
+  - "kasus:o padi:mencatatGejala padi:DaunKuningJinggaDariUjung"
+  - "kasus:o padi:mencatatGejala padi:TanamanKerdil"
+  - "kasus:o padi:mencatatGejala padi:AnakanBerkurang"
+harapan_ada:
+  - "kasus:o padi:didugaTerserang padi:Tungro"
+  - "kasus:o padi:didugaTerinfeksi padi:RiceTungroBacilliformVirus"
+  - "kasus:o padi:didugaTerinfeksi padi:RiceTungroSphericalVirus"
+  - "kasus:o padi:punyaRekomendasi padi:TanamSerempak"
+  - "kasus:o padi:punyaRekomendasi padi:SanitasiLahan"
+  - "kasus:o padi:punyaRekomendasi padi:TanamVarietasTahan"
+  - "kasus:o-alert-KonfirmasiSerologi padi:jenisAlert padi:KonfirmasiSerologi"
+  - "kasus:o padi:punyaAlert kasus:o-alert-KonfirmasiSerologi"
+harapan_tidak_ada:
+  - "kasus:o padi:didugaTerserang padi:KerdilRumput"
+harapan_rule:
+  - "R-L2-09"
+  - "R-L4-03"
+  - "R-L4-08"
+  - "R-L5-02"

@@ -1,0 +1,14 @@
+id: S33
+deskripsi: "Batas: suhu 34 derajat dan kelembapan 70,5 persen masih mendukung HDB"
+fakta:
+  - "kasus:o a padi:Pengamatan"
+  - "kasus:o padi:padaFase padi:Anakan"
+  - "kasus:o padi:suhuUdara 34"
+  - "kasus:o padi:kelembapanRelatif 70.5"
+harapan_ada:
+  - "kasus:o padi:kondisiMendukung padi:HawarDaunBakteri"
+harapan_tidak_ada:
+  - "kasus:o padi:berisikoBerkembangCepat *"
+  - "kasus:o padi:didugaTerserang *"
+harapan_rule:
+  - "R-L1-05"

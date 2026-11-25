@@ -1,0 +1,17 @@
+id: S08
+deskripsi: "Batas: lesi 11 mm terlalu panjang untuk garis coklat sempit (maksimum 10)"
+fakta:
+  - "kasus:o a padi:Pengamatan"
+  - "kasus:o padi:padaFase padi:Bunting"
+  - "kasus:o padi:mencatatLesi kasus:o-l1"
+  - "kasus:o-l1 a padi:Lesi"
+  - "kasus:o-l1 padi:bentukLesi padi:Linear"
+  - "kasus:o-l1 padi:arahLesi padi:SejajarTulangDaun"
+  - "kasus:o-l1 padi:warnaLesi padi:Coklat"
+  - "kasus:o-l1 padi:panjangMm 11"
+  - "kasus:o-l1 padi:lebarMm 1"
+harapan_ada: []
+harapan_tidak_ada:
+  - "kasus:o padi:mencatatGejala padi:GarisCoklatSempitSejajarTulangDaun"
+  - "kasus:o padi:didugaTerserang *"
+harapan_rule: []

@@ -1,0 +1,19 @@
+# CQ06: Properti apa yang boleh diisi dari kasus pengguna, untuk kelas apa,
+# dan nilainya harus berupa apa? Ini pertanyaan yang dijawab agen DB.
+#
+# FILTER membuang domain dan range hasil inferensi (owl:Thing, rdfs:Resource,
+# rdfs:Literal), supaya jawabannya sama dengan atau tanpa reasoner.
+PREFIX padi: <http://example.org/padi#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?properti ?label ?subjek ?nilai
+WHERE {
+  ?properti padi:asalFakta "masukan" ;
+            rdfs:label ?label ;
+            rdfs:domain ?subjek ;
+            rdfs:range ?nilai .
+  FILTER(STRSTARTS(STR(?subjek), STR(padi:)))
+  FILTER(STRSTARTS(STR(?nilai), STR(padi:)) || STRSTARTS(STR(?nilai), STR(xsd:)))
+}
+ORDER BY ?subjek ?properti

@@ -1,0 +1,15 @@
+id: S13
+deskripsi: "Leaf scald tanpa pola zona: hawar, daun tampak tersiram, uji lendir jernih"
+fakta:
+  - "kasus:o a padi:Pengamatan"
+  - "kasus:o padi:padaFase padi:KeluarMalai"
+  - "kasus:o padi:mencatatGejala padi:HawarDariUjungAtauTepi"
+  - "kasus:o padi:mencatatGejala padi:DaunTampakTersiram"
+  - "kasus:o padi:hasilUjiLendir padi:Jernih"
+harapan_ada:
+  - "kasus:o padi:didugaTerserang padi:LeafScald"
+harapan_tidak_ada:
+  - "kasus:o padi:didugaTerserang padi:HawarDaunBakteri"
+  - "kasus:o padi:indikasiPatogen *"
+harapan_rule:
+  - "R-L2-04"

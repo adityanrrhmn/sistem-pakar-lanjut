@@ -1,0 +1,12 @@
+# CQ10: Tindakan apa yang mengendalikan tiap penyakit, dan mana yang tindakan kimia?
+PREFIX padi: <http://example.org/padi#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?label_penyakit ?tindakan ?label_tindakan ?kimia
+WHERE {
+  ?tindakan padi:mengendalikan ?penyakit ;
+            rdfs:label ?label_tindakan .
+  ?penyakit rdfs:label ?label_penyakit .
+  BIND(EXISTS { ?tindakan a padi:TindakanKimia } AS ?kimia)
+}
+ORDER BY ?label_penyakit ?kimia ?label_tindakan

@@ -1,0 +1,19 @@
+id: S22
+deskripsi: "HDB dan bakteri daun bergaris diduga bersamaan: alert perlu uji laboratorium"
+fakta:
+  - "kasus:o a padi:Pengamatan"
+  - "kasus:o padi:padaFase padi:AnakanMaksimum"
+  - "kasus:o padi:mencatatGejala padi:HawarDariUjungAtauTepi"
+  - "kasus:o padi:mencatatGejala padi:TepiLesiBergelombang"
+  - "kasus:o padi:mencatatGejala padi:GarisTipisAntarTulangDaun"
+  - "kasus:o padi:mencatatGejala padi:LesiTembusCahaya"
+  - "kasus:o padi:hasilUjiLendir padi:Keruh"
+harapan_ada:
+  - "kasus:o padi:didugaTerserang padi:HawarDaunBakteri"
+  - "kasus:o padi:didugaTerserang padi:BakteriDaunBergaris"
+  - "kasus:o-alert-PerluUjiLaboratorium padi:jenisAlert padi:PerluUjiLaboratorium"
+  - "kasus:o padi:punyaAlert kasus:o-alert-PerluUjiLaboratorium"
+harapan_tidak_ada:
+  - "kasus:o-alert-LakukanUjiLendir padi:jenisAlert *"
+harapan_rule:
+  - "R-L5-01"

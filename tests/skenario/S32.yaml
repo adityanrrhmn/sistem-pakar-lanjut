@@ -1,0 +1,11 @@
+id: S32
+deskripsi: "Batas: kelembapan tepat 70 persen belum mendukung HDB (harus di atas 70)"
+fakta:
+  - "kasus:o a padi:Pengamatan"
+  - "kasus:o padi:padaFase padi:Anakan"
+  - "kasus:o padi:suhuUdara 29"
+  - "kasus:o padi:kelembapanRelatif 70"
+harapan_ada: []
+harapan_tidak_ada:
+  - "kasus:o padi:kondisiMendukung *"
+harapan_rule: []

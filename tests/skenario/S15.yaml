@@ -1,0 +1,33 @@
+id: S15
+deskripsi: "Batas: keparahan HDB tepat 20 persen mencapai ambang, tambahan kehilangan hasil nol"
+fakta:
+  - "kasus:o a padi:Pengamatan"
+  - "kasus:o padi:padaFase padi:AnakanMaksimum"
+  - "kasus:o padi:mencatatGejala padi:HawarDariUjungAtauTepi"
+  - "kasus:o padi:mencatatGejala padi:TepiLesiBergelombang"
+  - "kasus:o padi:hasilUjiLendir padi:Keruh"
+  - "kasus:o padi:punyaSampel kasus:o-s1"
+  - "kasus:o-s1 a padi:SampelRumpun"
+  - "kasus:o-s1 padi:persenLuasDaunSakit 3"
+  - "kasus:o padi:punyaSampel kasus:o-s2"
+  - "kasus:o-s2 a padi:SampelRumpun"
+  - "kasus:o-s2 padi:persenLuasDaunSakit 3"
+  - "kasus:o padi:punyaSampel kasus:o-s3"
+  - "kasus:o-s3 a padi:SampelRumpun"
+  - "kasus:o-s3 padi:persenLuasDaunSakit 3"
+  - "kasus:o padi:punyaSampel kasus:o-s4"
+  - "kasus:o-s4 a padi:SampelRumpun"
+  - "kasus:o-s4 padi:persenLuasDaunSakit 10"
+  - "kasus:o padi:punyaSampel kasus:o-s5"
+  - "kasus:o-s5 a padi:SampelRumpun"
+  - "kasus:o-s5 padi:persenLuasDaunSakit 10"
+harapan_ada:
+  - "kasus:o padi:keparahanHDB 20"
+  - "kasus:o padi:status padi:MencapaiAmbangKerusakan"
+  - "kasus:o padi:tambahanKehilanganHasilMin 0"
+  - "kasus:o padi:tambahanKehilanganHasilMax 0"
+  - "kasus:o padi:reaksiLapanganHDB padi:AgakRentan"
+harapan_tidak_ada:
+  - "kasus:o padi:tingkatSerangan *"
+harapan_rule:
+  - "R-L3-03"

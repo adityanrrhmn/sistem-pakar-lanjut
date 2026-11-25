@@ -1,0 +1,13 @@
+id: S12
+deskripsi: "Leaf scald: lesi berzona dari ujung daun"
+fakta:
+  - "kasus:o a padi:Pengamatan"
+  - "kasus:o padi:padaFase padi:KeluarMalai"
+  - "kasus:o padi:mencatatGejala padi:LesiBerzonaDariUjungAtauTepi"
+harapan_ada:
+  - "kasus:o padi:didugaTerserang padi:LeafScald"
+  - "kasus:o padi:punyaRekomendasi padi:SanitasiLahan"
+harapan_tidak_ada:
+  - "kasus:o padi:didugaTerserang padi:HawarDaunBakteri"
+harapan_rule:
+  - "R-L2-04"

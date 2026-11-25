@@ -1,0 +1,13 @@
+# CQ15: Alert apa yang muncul untuk tiap pengamatan? Butuh hasil rule L5.
+# punyaAlert adalah kebalikan tentang, jadi diturunkan closure OWL.
+PREFIX padi: <http://example.org/padi#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?pengamatan ?jenis ?label ?keterangan
+WHERE {
+  ?pengamatan padi:punyaAlert ?alert .
+  ?alert padi:jenisAlert ?jenis .
+  ?jenis rdfs:label ?label ;
+         rdfs:comment ?keterangan .
+}
+ORDER BY ?pengamatan ?label

@@ -1,0 +1,30 @@
+id: S16
+deskripsi: "Keparahan HDB 15,56 persen: di bawah ambang kerusakan"
+fakta:
+  - "kasus:o a padi:Pengamatan"
+  - "kasus:o padi:padaFase padi:AnakanMaksimum"
+  - "kasus:o padi:mencatatGejala padi:HawarDariUjungAtauTepi"
+  - "kasus:o padi:mencatatGejala padi:TepiLesiBergelombang"
+  - "kasus:o padi:hasilUjiLendir padi:Keruh"
+  - "kasus:o padi:punyaSampel kasus:o-s1"
+  - "kasus:o-s1 a padi:SampelRumpun"
+  - "kasus:o-s1 padi:persenLuasDaunSakit 3"
+  - "kasus:o padi:punyaSampel kasus:o-s2"
+  - "kasus:o-s2 a padi:SampelRumpun"
+  - "kasus:o-s2 padi:persenLuasDaunSakit 3"
+  - "kasus:o padi:punyaSampel kasus:o-s3"
+  - "kasus:o-s3 a padi:SampelRumpun"
+  - "kasus:o-s3 padi:persenLuasDaunSakit 3"
+  - "kasus:o padi:punyaSampel kasus:o-s4"
+  - "kasus:o-s4 a padi:SampelRumpun"
+  - "kasus:o-s4 padi:persenLuasDaunSakit 3"
+  - "kasus:o padi:punyaSampel kasus:o-s5"
+  - "kasus:o-s5 a padi:SampelRumpun"
+  - "kasus:o-s5 padi:persenLuasDaunSakit 10"
+harapan_ada:
+  - "kasus:o padi:keparahanHDB 15.56"
+  - "kasus:o padi:reaksiLapanganHDB padi:AgakRentan"
+harapan_tidak_ada:
+  - "kasus:o padi:status *"
+  - "kasus:o padi:tambahanKehilanganHasilMin *"
+harapan_rule: []

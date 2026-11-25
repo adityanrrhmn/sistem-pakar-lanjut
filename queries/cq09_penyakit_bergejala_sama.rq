@@ -1,0 +1,11 @@
+# CQ09: Pasangan penyakit mana yang menimbulkan gejala yang sama, sehingga
+# perlu dibedakan? Memakai properti kebalikan (gejalaDari), jadi butuh closure OWL.
+PREFIX padi: <http://example.org/padi#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?penyakit_a ?penyakit_b ?gejala
+WHERE {
+  ?gejala padi:gejalaDari ?penyakit_a , ?penyakit_b .
+  FILTER(STR(?penyakit_a) < STR(?penyakit_b))
+}
+ORDER BY ?penyakit_a ?penyakit_b ?gejala

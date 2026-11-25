@@ -1,0 +1,20 @@
+id: S01
+deskripsi: "Blas daun: bercak runcing di kedua ujung dengan pusat abu-abu"
+fakta:
+  - "kasus:o a padi:Pengamatan"
+  - "kasus:o padi:padaFase padi:AnakanMaksimum"
+  - "kasus:o padi:mencatatGejala padi:BercakRuncingDuaUjung"
+  - "kasus:o padi:mencatatGejala padi:PusatBercakAbuKeputihan"
+harapan_ada:
+  - "kasus:o padi:didugaTerserang padi:BlasDaun"
+  - "kasus:o padi:didugaTerinfeksi padi:PyriculariaOryzae"
+  - "kasus:o padi:punyaRekomendasi padi:GenangiSawah"
+  - "kasus:o padi:punyaRekomendasi padi:TanamVarietasTahan"
+harapan_tidak_ada:
+  - "kasus:o padi:didugaTerserang padi:BercakCoklat"
+  - "kasus:o padi:punyaRekomendasi padi:FungisidaSistemikTriazolAtauStrobilurin"
+  - "kasus:o padi:punyaAlert *"
+harapan_rule:
+  - "R-L2-01"
+  - "R-L4-01"
+  - "R-L4-05"

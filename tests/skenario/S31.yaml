@@ -1,0 +1,14 @@
+id: S31
+deskripsi: "Tanpa gejala: tidak ada dugaan, rekomendasi, maupun alert"
+fakta:
+  - "kasus:o a padi:Pengamatan"
+  - "kasus:o padi:padaFase padi:Anakan"
+  - "kasus:o padi:suhuUdara 20"
+  - "kasus:o padi:kelembapanRelatif 60"
+harapan_ada: []
+harapan_tidak_ada:
+  - "kasus:o padi:didugaTerserang *"
+  - "kasus:o padi:punyaRekomendasi *"
+  - "kasus:o padi:punyaAlert *"
+  - "kasus:o padi:kondisiMendukung *"
+harapan_rule: []

@@ -1,0 +1,12 @@
+# CQ03: Penyakit apa saja yang disebabkan patogen golongan bakteri?
+# Memakai properti kebalikan (menyebabkan), jadi butuh closure OWL.
+PREFIX padi: <http://example.org/padi#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?penyakit ?label
+WHERE {
+  ?patogen padi:golonganPatogen padi:Bakteri ;
+           padi:menyebabkan ?penyakit .
+  ?penyakit rdfs:label ?label .
+}
+ORDER BY ?label

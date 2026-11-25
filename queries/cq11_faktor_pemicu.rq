@@ -1,0 +1,11 @@
+# CQ11: Faktor lingkungan atau budi daya apa yang memicu tiap penyakit?
+PREFIX padi: <http://example.org/padi#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?label_penyakit ?faktor ?label_faktor
+WHERE {
+  ?penyakit padi:dipicuOleh ?faktor ;
+            rdfs:label ?label_penyakit .
+  ?faktor rdfs:label ?label_faktor .
+}
+ORDER BY ?label_penyakit ?label_faktor

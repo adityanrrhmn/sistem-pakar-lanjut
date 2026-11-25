@@ -1,0 +1,11 @@
+# CQ02: Patogen apa yang menyebabkan tiap penyakit, dan apa nama ilmiahnya?
+PREFIX padi: <http://example.org/padi#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?penyakit ?label ?patogen ?nama_ilmiah
+WHERE {
+  ?penyakit padi:disebabkanOleh ?patogen ;
+            rdfs:label ?label .
+  ?patogen padi:namaIlmiah ?nama_ilmiah .
+}
+ORDER BY ?label ?nama_ilmiah

@@ -1,0 +1,15 @@
+id: S19
+deskripsi: "Kresek pada bibit dengan lendir kuning saat pangkal dipencet"
+fakta:
+  - "kasus:o a padi:Pengamatan"
+  - "kasus:o padi:padaFase padi:Bibit"
+  - "kasus:o padi:mencatatGejala padi:DaunMenggulungHijauKeabuan"
+  - "kasus:o padi:mencatatGejala padi:BibitLayuMengering"
+  - "kasus:o padi:mencatatGejala padi:LendirKuningSaatPangkalDipencet"
+harapan_ada:
+  - "kasus:o padi:mencatatGejala padi:Kresek"
+  - "kasus:o padi:didugaTerserang padi:HawarDaunBakteri"
+harapan_tidak_ada: []
+harapan_rule:
+  - "R-L1-03"
+  - "R-L2-06"

@@ -1,0 +1,11 @@
+# CQ01: Penyakit apa saja yang termasuk penyakit jamur, bakteri, atau virus?
+PREFIX padi: <http://example.org/padi#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?kelas ?penyakit ?label
+WHERE {
+  VALUES ?kelas { padi:PenyakitJamur padi:PenyakitBakteri padi:PenyakitVirus }
+  ?penyakit a ?kelas ;
+            rdfs:label ?label .
+}
+ORDER BY ?kelas ?label

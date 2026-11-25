@@ -1,0 +1,12 @@
+# CQ12: Varietas apa yang tercatat tahan terhadap tiap penyakit, dan dengan catatan apa?
+PREFIX padi: <http://example.org/padi#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?label_penyakit ?varietas ?label_varietas ?catatan
+WHERE {
+  ?varietas padi:tahanTerhadap ?penyakit ;
+            rdfs:label ?label_varietas .
+  ?penyakit rdfs:label ?label_penyakit .
+  OPTIONAL { ?varietas rdfs:comment ?catatan }
+}
+ORDER BY ?label_penyakit ?label_varietas

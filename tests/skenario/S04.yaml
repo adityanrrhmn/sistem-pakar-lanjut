@@ -1,0 +1,17 @@
+id: S04
+deskripsi: "Bercak coklat: bercak bulat dengan halo kuning"
+fakta:
+  - "kasus:o a padi:Pengamatan"
+  - "kasus:o padi:padaFase padi:Anakan"
+  - "kasus:o padi:mencatatGejala padi:BercakBulatOval"
+  - "kasus:o padi:mencatatGejala padi:HaloKuning"
+harapan_ada:
+  - "kasus:o padi:didugaTerserang padi:BercakCoklat"
+  - "kasus:o padi:didugaTerinfeksi padi:CochliobolusMiyabeanus"
+  - "kasus:o padi:punyaRekomendasi padi:PerbaikiKesuburanTanah"
+  - "kasus:o padi:punyaRekomendasi padi:PerlakuanBenihAirPanas"
+harapan_tidak_ada:
+  - "kasus:o padi:didugaTerserang padi:BlasDaun"
+harapan_rule:
+  - "R-L2-02"
+  - "R-L4-06"

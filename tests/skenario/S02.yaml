@@ -1,0 +1,19 @@
+id: S02
+deskripsi: "Blas daun saat keluar malai dengan pupuk N tinggi: fungisida dan alert izin bahan aktif"
+fakta:
+  - "kasus:o a padi:Pengamatan"
+  - "kasus:o padi:padaFase padi:KeluarMalai"
+  - "kasus:o padi:mencatatGejala padi:BercakRuncingDuaUjung"
+  - "kasus:o padi:mencatatGejala padi:PusatBercakAbuKeputihan"
+  - "kasus:o padi:pemupukanN padi:Tinggi"
+harapan_ada:
+  - "kasus:o padi:punyaRekomendasi padi:FungisidaSistemikTriazolAtauStrobilurin"
+  - "kasus:o padi:punyaRekomendasi padi:PupukNSesuaiKebutuhanDanDipecah"
+  - "kasus:o-alert-CekIzinBahanAktif padi:jenisAlert padi:CekIzinBahanAktif"
+  - "kasus:o padi:punyaAlert kasus:o-alert-CekIzinBahanAktif"
+harapan_tidak_ada:
+  - "kasus:o-alert-RisikoKematianTanaman padi:jenisAlert *"
+harapan_rule:
+  - "R-L4-09"
+  - "R-L4-02"
+  - "R-L5-05"

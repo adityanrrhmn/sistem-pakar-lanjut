@@ -1,0 +1,17 @@
+id: S25
+deskripsi: "Hawar daun jingga dengan pupuk N tinggi"
+fakta:
+  - "kasus:o a padi:Pengamatan"
+  - "kasus:o padi:padaFase padi:Bunting"
+  - "kasus:o padi:mencatatGejala padi:BercakJinggaBergarisKeUjungDaun"
+  - "kasus:o padi:pemupukanN padi:Tinggi"
+harapan_ada:
+  - "kasus:o padi:didugaTerserang padi:HawarDaunJingga"
+  - "kasus:o padi:punyaRekomendasi padi:PupukNSesuaiKebutuhanDanDipecah"
+  - "kasus:o padi:punyaRekomendasi padi:TanamVarietasTahan"
+harapan_tidak_ada:
+  - "kasus:o padi:didugaTerinfeksi *"
+  - "kasus:o padi:punyaRekomendasi padi:SanitasiLahan"
+harapan_rule:
+  - "R-L2-08"
+  - "R-L4-02"
