@@ -109,6 +109,14 @@ def test_cari_menemukan_lewat_nama_sinonim_dan_keterangan(db):
     assert {"padi:Kresek", "padi:HawarDaunBakteri"} <= set(kresek)
 
 
+def test_cari_frasa_berspasi_tidak_memicu_peringatan(db, caplog):
+    """Regresi: frasa berspasi pernah dijadikan IRI tidak sah dan memicu peringatan rdflib."""
+    with caplog.at_level("WARNING"):
+        hasil = db.cari("fase tanam")
+    assert "padi:padaFase" in [h["istilah"] for h in hasil]
+    assert not [r for r in caplog.records if "valid URI" in r.getMessage()]
+
+
 def test_individu_termasuk_subkelas(db):
     assert len(db.individu("padi:Gejala")) == 26
     assert len(db.individu("padi:TandaPatogen")) == 2

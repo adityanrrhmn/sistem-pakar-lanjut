@@ -215,7 +215,8 @@ class BasisData:
         """Istilah yang nama, label, sinonim, atau keterangannya paling dekat dengan teks."""
         k = self.kosakata
         # saran() menerima IRI; teks bebas dibungkus sebagai nama semu di namespace padi.
-        semu = PADI[teks.strip()] if " " in teks.strip() else self._iri(teks)
+        # Spasi diganti garis bawah supaya IRI-nya sah; pemecah kata memperlakukan keduanya sama.
+        semu = self._iri(re.sub(r"\s+", "_", teks.strip()))
         hasil = []
         for nama in k.saran(semu, k.semua, jumlah=batas):
             iri = self._iri(nama)
