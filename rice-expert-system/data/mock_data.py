@@ -1,0 +1,12 @@
+"""Titik masuk tunggal data mock (re-export dari modul-modul kecil)."""
+from .refs import DISCLAIMER, WELCOME_MESSAGE, REFERENSI
+from .scenarios import (
+    SCENARIOS, STARTER_PROMPTS, KEYWORD_MAP,
+    ALTERNATIF_DEFISIENSI, PANDUAN_PERIKSA_RUMPUN,
+)
+from .form_data import (
+    FASE_PERTUMBUHAN, BAGIAN_TANAMAN, GEJALA_SPESIFIK, HAMA_OPSI,
+    RULE_PROFILES, PROFIL_NAMA, AUTO_DETEKSI_FORM,
+)
+from .ontology import KATEGORI_ENTITAS, ENTITAS, TRIPLETS
+from .ui_data import STATUS_BADGES, ALUR_MULTIMODAL, DAFTAR_PUSTAKA
