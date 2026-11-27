@@ -217,8 +217,10 @@ class BasisData:
         # saran() menerima IRI; teks bebas dibungkus sebagai nama semu di namespace padi.
         # Spasi diganti garis bawah supaya IRI-nya sah; pemecah kata memperlakukan keduanya sama.
         semu = self._iri(re.sub(r"\s+", "_", teks.strip()))
+        # Individu padi:Rule bukan kosakata untuk menyusun fakta, jadi tidak ditawarkan.
+        rule = set(k.graf.subjects(RDF.type, PADI.Rule))
         hasil = []
-        for nama in k.saran(semu, k.semua, jumlah=batas):
+        for nama in k.saran(semu, k.semua - rule, jumlah=batas):
             iri = self._iri(nama)
             hasil.append({"istilah": nama, "jenis": self.jenis(nama), "label": self._teks(iri, RDFS.label),
                           "keterangan": self._teks(iri, RDFS.comment)})

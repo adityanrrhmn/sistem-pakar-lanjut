@@ -10,7 +10,7 @@ Datanya tinggal di graphdb/home/ di dalam folder proyek. Satu-satunya syarat di
 luar proyek adalah Docker Desktop sedang berjalan.
 
 Alamat dan nama repositori bisa diganti lewat variabel lingkungan:
-    PADI_GRAPHDB_URL   (bawaan http://localhost:7200)
+    PADI_GRAPHDB_URL   (bawaan http://127.0.0.1:7200)
     PADI_GRAPHDB_REPO  (bawaan padi)
 
 Repositori dibuat dengan ruleset owl2-rl-optimized, sehingga subkelas,
@@ -31,12 +31,15 @@ import uuid
 from pathlib import Path
 
 AKAR = Path(__file__).resolve().parent.parent
-URL = os.environ.get("PADI_GRAPHDB_URL", "http://localhost:7200").rstrip("/")
+# 127.0.0.1, bukan localhost: di Windows localhost mencoba IPv6 dulu, padahal port hanya
+# dibuka di IPv4, sehingga tiap permintaan tertunda.
+URL = os.environ.get("PADI_GRAPHDB_URL", "http://127.0.0.1:7200").rstrip("/")
 REPO = os.environ.get("PADI_GRAPHDB_REPO", "padi")
 
 GRAF = {
     "http://example.org/padi/graf/tbox": AKAR / "ontology" / "padi.ttl",
     "http://example.org/padi/graf/kb": AKAR / "data" / "kb.ttl",
+    "http://example.org/padi/graf/rules": AKAR / "data" / "rules.ttl",
 }
 
 # Mengikuti templat bawaan GraphDB 11.5 (app/configs/templates/graphdb.ttl).
@@ -250,7 +253,7 @@ def perintah_status():
 def perintah_siapkan():
     for berkas in GRAF.values():
         if not berkas.exists():
-            raise GalatGraphDB(f"{berkas} belum ada. Jalankan dulu: python data/bangun_kb.py")
+            raise GalatGraphDB(f"{berkas} belum ada. Jalankan dulu: python data/bangun_kb.py dan python data/bangun_rules.py")
     if nyalakan():
         print("Kontainer GraphDB dinyalakan.")
     if REPO in daftar_repositori():

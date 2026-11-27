@@ -202,13 +202,23 @@ def _kb_tertutup():
 
 @lru_cache(maxsize=1)
 def _kb_mentah():
-    """(TBox, basis pengetahuan) tanpa closure, untuk closure ringkas per kasus."""
-    grafik = []
-    for berkas in BERKAS_KOSAKATA:
-        graf = Graph()
-        graf.parse(berkas, format="turtle")
-        grafik.append(graf)
-    return tuple(grafik)
+    """(TBox, basis pengetahuan) tanpa closure, untuk closure ringkas per kasus.
+
+    Berkas pertama adalah TBox; sisanya (fakta KB dan rule) digabung jadi satu graf.
+    """
+    def tanpa_literal(berkas_berkas):
+        # Label, keterangan, dan anotasi lain tidak memengaruhi inferensi, tetapi
+        # owlrl tetap memproses tiap literal sebagai simpul. Membuangnya memangkas
+        # waktu closure per kasus lebih dari separuh.
+        lengkap, inti = Graph(), Graph()
+        for berkas in berkas_berkas:
+            lengkap.parse(berkas, format="turtle")
+        for triple in lengkap:
+            if not isinstance(triple[2], Literal):
+                inti.add(triple)
+        return inti
+
+    return tanpa_literal(BERKAS_KOSAKATA[:1]), tanpa_literal(BERKAS_KOSAKATA[1:])
 
 
 def _closure_ringkas(hasil):

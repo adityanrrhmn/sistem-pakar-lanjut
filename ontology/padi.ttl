@@ -550,3 +550,70 @@ padi:CekIzinBahanAktif a padi:JenisAlert ;
 padi:RisikoKematianTanaman a padi:JenisAlert ;
     rdfs:label "risiko kematian tanaman"@id ;
     rdfs:comment "Blas pada tanaman muda dapat mematikan tanaman."@id .
+
+
+#################################################################
+# Rule sebagai pengetahuan yang bisa ditanyakan
+#################################################################
+# Individu padi:Rule ada di data/rules.ttl, dibangun dari rules/tabel_rules.csv
+# dan rules/L*.ru oleh data/bangun_rules.py. Yang menjalankan rule tetap engine;
+# representasi ini dipakai untuk menanyakan lewat SPARQL rule mana yang terkait
+# dengan sebuah gejala dan syarat apa yang belum terpenuhi.
+
+padi:Rule a owl:Class ;
+    rdfs:label "rule"@id ;
+    rdfs:comment "Satu aturan IF-THEN dari tabel rules, beserta syarat dan kesimpulannya."@id .
+
+padi:idRule a owl:DatatypeProperty ;
+    rdfs:domain padi:Rule ; rdfs:range xsd:string ;
+    rdfs:label "id rule"@id ;
+    rdfs:comment "ID rule di tabel rules, misalnya R-L2-05."@id ;
+    padi:asalFakta "kb" .
+
+padi:strataRule a owl:DatatypeProperty ;
+    rdfs:domain padi:Rule ; rdfs:range xsd:string ;
+    rdfs:label "strata rule"@id ;
+    rdfs:comment "Strata rule: L1 abstraksi, L2 dugaan, L3 status, L4 rekomendasi, L5 alert."@id ;
+    padi:asalFakta "kb" .
+
+padi:statusSumber a owl:DatatypeProperty ;
+    rdfs:domain padi:Rule ; rdfs:range xsd:string ;
+    rdfs:label "status sumber"@id ;
+    rdfs:comment "Seberapa kuat dasar rule: bersumber, bersumber (tangan kedua), tafsiran, atau usulan."@id ;
+    padi:asalFakta "kb" .
+
+padi:membutuhkanSemua a owl:ObjectProperty ;
+    rdfs:domain padi:Rule ; rdfs:range owl:Thing ;
+    rdfs:label "membutuhkan semua"@id ;
+    rdfs:comment "Butir yang semuanya harus ada supaya rule terpicu."@id ;
+    padi:asalFakta "kb" .
+
+padi:membutuhkanSalahSatu a owl:ObjectProperty ;
+    rdfs:domain padi:Rule ; rdfs:range owl:Thing ;
+    rdfs:label "membutuhkan salah satu"@id ;
+    rdfs:comment "Butir alternatif: rule terpicu bila salah satu cabangnya terpenuhi."@id ;
+    padi:asalFakta "kb" .
+
+padi:menolak a owl:ObjectProperty ;
+    rdfs:domain padi:Rule ; rdfs:range owl:Thing ;
+    rdfs:label "menolak"@id ;
+    rdfs:comment "Butir yang tidak boleh ada; kehadirannya membatalkan rule."@id ;
+    padi:asalFakta "kb" .
+
+padi:menyimpulkan a owl:ObjectProperty ;
+    rdfs:domain padi:Rule ; rdfs:range owl:Thing ;
+    rdfs:label "menyimpulkan"@id ;
+    rdfs:comment "Butir yang muncul di kesimpulan rule: penyakit, tindakan, status, atau jenis alert."@id ;
+    padi:asalFakta "kb" .
+
+padi:memakaiProperti a owl:ObjectProperty ;
+    rdfs:domain padi:Rule ; rdfs:range rdf:Property ;
+    rdfs:label "memakai properti"@id ;
+    rdfs:comment "Properti yang dibaca rule di bagian syaratnya."@id ;
+    padi:asalFakta "kb" .
+
+padi:menghasilkanProperti a owl:ObjectProperty ;
+    rdfs:domain padi:Rule ; rdfs:range rdf:Property ;
+    rdfs:label "menghasilkan properti"@id ;
+    rdfs:comment "Properti yang ditulis rule di bagian kesimpulannya."@id ;
+    padi:asalFakta "kb" .

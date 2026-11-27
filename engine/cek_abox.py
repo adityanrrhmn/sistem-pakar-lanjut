@@ -30,7 +30,7 @@ from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import OWL, RDF, RDFS, SKOS, XSD
 
 AKAR = Path(__file__).resolve().parent.parent
-BERKAS_KOSAKATA = (AKAR / "ontology" / "padi.ttl", AKAR / "data" / "kb.ttl")
+BERKAS_KOSAKATA = (AKAR / "ontology" / "padi.ttl", AKAR / "data" / "kb.ttl", AKAR / "data" / "rules.ttl")
 
 NS = "http://example.org/padi#"
 PADI = Namespace(NS)

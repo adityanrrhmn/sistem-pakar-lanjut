@@ -49,7 +49,7 @@ def test_agen_tahu_semua_kelas_properti_dan_individu(db):
     skema = db.skema()
     assert {c["istilah"] for c in skema["kelas"]} == {agen_db._nama(c) for c in k.kelas}
     assert {p["istilah"] for p in skema["properti"]} == {agen_db._nama(p) for p in k.properti}
-    assert (len(skema["kelas"]), len(skema["properti"]), skema["jumlah_individu"]) == (31, 45, 119)
+    assert (len(skema["kelas"]), len(skema["properti"]), skema["jumlah_individu"]) == (32, 54, 159)
 
     teks = db.teks_skema()
     for istilah in k.kelas | k.properti:
@@ -61,7 +61,10 @@ def test_agen_tahu_semua_kelas_properti_dan_individu(db):
 def test_setiap_properti_punya_subjek_nilai_dan_asal(db):
     for p in db.skema()["properti"]:
         assert p["subjek"].startswith("padi:")
-        assert p["nilai"].startswith(("padi:", "http://www.w3.org/2001/XMLSchema#"))
+        assert p["nilai"].startswith(("padi:", "http://www.w3.org/2001/XMLSchema#")) or p["nilai"] in {
+            "http://www.w3.org/2002/07/owl#Thing",
+            "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+        }
         assert p["asal_fakta"] in {"masukan", "turunan", "kb"}
 
 

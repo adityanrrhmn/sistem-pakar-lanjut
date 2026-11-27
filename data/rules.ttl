@@ -1,0 +1,561 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix padi: <http://example.org/padi#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+padi:R-L1-01 a padi:Rule ;
+    rdfs:label "Rata-rata luas daun sakit"@id ;
+    padi:idRule "R-L1-01" ;
+    padi:memakaiProperti padi:persenLuasDaunSakit,
+        padi:punyaSampel ;
+    padi:menghasilkanProperti padi:rataLuasDaunSakit ;
+    padi:statusSumber "tafsiran" ;
+    padi:strataRule "L1" ;
+    dcterms:source "[M25] Modul 1, penilaian HDB di lapangan (5-7 rumpun acak, 5 daun sakit per rumpun)" ;
+    rdfs:comment "Rata-rata persen luas daun sakit dari semua rumpun sampel menjadi luas daun sakit pengamatan itu."@id .
+
+padi:R-L1-02 a padi:Rule ;
+    rdfs:label "Garis coklat sempit dari ukuran lesi"@id ;
+    padi:idRule "R-L1-02" ;
+    padi:memakaiProperti padi:arahLesi,
+        padi:bentukLesi,
+        padi:lebarMm,
+        padi:mencatatLesi,
+        padi:panjangMm,
+        padi:warnaLesi ;
+    padi:membutuhkanSemua padi:Coklat,
+        padi:Linear,
+        padi:SejajarTulangDaun ;
+    padi:menghasilkanProperti padi:mencatatGejala ;
+    padi:menyimpulkan padi:GarisCoklatSempitSejajarTulangDaun ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L1" ;
+    dcterms:source "[I-NBS] How to identify (2-10 mm x 1-1,5 mm); [B21] hlm. 8 (2-10 mm x 1 mm)" ;
+    rdfs:comment "Lesi linear berwarna coklat yang sejajar tulang daun, panjang 2 sampai 10 mm dan lebar paling banyak 1,5 mm, dikenali sebagai garis coklat sempit."@id .
+
+padi:R-L1-03 a padi:Rule ;
+    rdfs:label "Kresek pada tanaman muda"@id ;
+    padi:idRule "R-L1-03" ;
+    padi:memakaiProperti padi:mencatatGejala,
+        padi:padaFase ;
+    padi:membutuhkanSalahSatu padi:Anakan,
+        padi:Bibit ;
+    padi:membutuhkanSemua padi:BibitLayuMengering,
+        padi:DaunMenggulungHijauKeabuan ;
+    padi:menghasilkanProperti padi:mencatatGejala ;
+    padi:menyimpulkan padi:Kresek ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L1" ;
+    dcterms:source "[I-HDB] How to identify (gejala pada bibit); [A15] hlm. 163 (kresek = gejala HDB fase vegetatif, mengutip Wahyudi et al. 2011)" ;
+    rdfs:comment "Pada fase bibit atau anakan, daun yang menggulung hijau keabu-abuan disertai tanaman layu dan mengering dikenali sebagai kresek."@id .
+
+padi:R-L1-04 a padi:Rule ;
+    rdfs:label "Indikasi bakteri dari uji lendir"@id ;
+    padi:idRule "R-L1-04" ;
+    padi:memakaiProperti padi:hasilUjiLendir ;
+    padi:membutuhkanSemua padi:Keruh ;
+    padi:menghasilkanProperti padi:indikasiPatogen ;
+    padi:menyimpulkan padi:Bakteri ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L1" ;
+    dcterms:source "[I-HDB] How to identify (uji potong lesi muda); [I-BLS] How to identify (air keruh setelah lima menit)" ;
+    rdfs:comment "Bila potongan lesi yang dicelup ke air jernih membuat air keruh, patogennya terindikasi bakteri."@id .
+
+padi:R-L1-05 a padi:Rule ;
+    rdfs:label "Kondisi mendukung hawar daun bakteri"@id ;
+    padi:idRule "R-L1-05" ;
+    padi:memakaiProperti padi:kelembapanRelatif,
+        padi:suhuUdara ;
+    padi:menghasilkanProperti padi:kondisiMendukung ;
+    padi:menyimpulkan padi:HawarDaunBakteri ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L1" ;
+    dcterms:source "[I-HDB] Why and where it occurs" ;
+    rdfs:comment "Suhu 25 sampai 34 derajat C dengan kelembapan relatif di atas 70% adalah kondisi yang disukai hawar daun bakteri."@id .
+
+padi:R-L1-06 a padi:Rule ;
+    rdfs:label "Kondisi mendukung bercak coklat"@id ;
+    padi:idRule "R-L1-06" ;
+    padi:memakaiProperti padi:kelembapanRelatif,
+        padi:lamaDaunBasahJam,
+        padi:suhuUdara ;
+    padi:menghasilkanProperti padi:kondisiMendukung ;
+    padi:menyimpulkan padi:BercakCoklat ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L1" ;
+    dcterms:source "[I-BS] Why and where it occurs (RH 86-100%; 16-36 C; daun basah 8-24 jam)" ;
+    rdfs:comment "Suhu 16 sampai 36 derajat C, kelembapan relatif 86% ke atas, dan daun basah minimal 8 jam adalah kondisi infeksi bercak coklat."@id .
+
+padi:R-L2-01 a padi:Rule ;
+    rdfs:label "Dugaan blas daun"@id ;
+    padi:idRule "R-L2-01" ;
+    padi:memakaiProperti padi:mencatatGejala ;
+    padi:membutuhkanSemua padi:BercakRuncingDuaUjung,
+        padi:PusatBercakAbuKeputihan ;
+    padi:menghasilkanProperti padi:didugaTerserang ;
+    padi:menyimpulkan padi:BlasDaun ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L2" ;
+    dcterms:source "[I-BL] How to identify; [B21] hlm. 6" ;
+    rdfs:comment "Bercak memanjang yang runcing di kedua ujung dengan pusat abu-abu keputihan mengarah ke blas daun."@id .
+
+padi:R-L2-02 a padi:Rule ;
+    rdfs:label "Dugaan bercak coklat"@id ;
+    padi:idRule "R-L2-02" ;
+    padi:memakaiProperti padi:mencatatGejala ;
+    padi:membutuhkanSalahSatu padi:HaloKuning,
+        padi:TepiBercakCoklatKemerahan ;
+    padi:membutuhkanSemua padi:BercakBulatOval ;
+    padi:menghasilkanProperti padi:didugaTerserang ;
+    padi:menyimpulkan padi:BercakCoklat ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L2" ;
+    dcterms:source "[I-BS] How to identify; [I-BL] How to identify (halo kuning); [SES] hlm. 13" ;
+    rdfs:comment "Bercak bulat sampai oval dengan tepi coklat kemerahan atau berhalo kuning mengarah ke bercak coklat."@id .
+
+padi:R-L2-03 a padi:Rule ;
+    rdfs:label "Dugaan bercak coklat sempit"@id ;
+    padi:idRule "R-L2-03" ;
+    padi:memakaiProperti padi:indikasiPatogen,
+        padi:mencatatGejala ;
+    padi:membutuhkanSemua padi:GarisCoklatSempitSejajarTulangDaun ;
+    padi:menghasilkanProperti padi:didugaTerserang ;
+    padi:menolak padi:Bakteri,
+        padi:LesiTembusCahaya ;
+    padi:menyimpulkan padi:BercakCoklatSempit ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L2" ;
+    dcterms:source "[I-NBS] How to identify; [I-BLS] How to identify (lesi bercak coklat sempit tidak tembus cahaya dan tidak berlendir)" ;
+    rdfs:comment "Garis coklat sempit sejajar tulang daun yang tidak tembus cahaya dan tanpa indikasi bakteri mengarah ke bercak coklat sempit."@id .
+
+padi:R-L2-04 a padi:Rule ;
+    rdfs:label "Dugaan leaf scald"@id ;
+    padi:idRule "R-L2-04" ;
+    padi:memakaiProperti padi:hasilUjiLendir,
+        padi:mencatatGejala ;
+    padi:membutuhkanSalahSatu padi:DaunTampakTersiram,
+        padi:HawarDariUjungAtauTepi,
+        padi:Jernih,
+        padi:LesiBerzonaDariUjungAtauTepi ;
+    padi:menghasilkanProperti padi:didugaTerserang ;
+    padi:menyimpulkan padi:LeafScald ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L2" ;
+    dcterms:source "[I-LS] How to identify (pola zona; uji rendam 5-10 menit tanpa lendir)" ;
+    rdfs:comment "Lesi berzona coklat muda dan coklat tua dari ujung atau tepi daun mengarah ke leaf scald. Hawar dari ujung atau tepi dengan daun tampak tersiram air panas dan uji lendir jernih juga mengarah ke leaf scald."@id .
+
+padi:R-L2-05 a padi:Rule ;
+    rdfs:label "Dugaan hawar daun bakteri (hawar)"@id ;
+    padi:idRule "R-L2-05" ;
+    padi:memakaiProperti padi:indikasiPatogen,
+        padi:mencatatGejala ;
+    padi:membutuhkanSalahSatu padi:Bakteri,
+        padi:LendirSepertiEmbunSusu,
+        padi:TepiLesiBergelombang ;
+    padi:membutuhkanSemua padi:HawarDariUjungAtauTepi ;
+    padi:menghasilkanProperti padi:didugaTerserang ;
+    padi:menyimpulkan padi:HawarDaunBakteri ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L2" ;
+    dcterms:source "[I-HDB] How to identify; [A15] hlm. 161; [B21] hlm. 7" ;
+    rdfs:comment "Hawar yang mulai dari ujung atau tepi daun, disertai tepi lesi bergelombang, lendir seperti embun susu, atau uji lendir keruh, mengarah ke hawar daun bakteri."@id .
+
+padi:R-L2-06 a padi:Rule ;
+    rdfs:label "Dugaan hawar daun bakteri (kresek)"@id ;
+    padi:idRule "R-L2-06" ;
+    padi:memakaiProperti padi:mencatatGejala ;
+    padi:membutuhkanSalahSatu padi:LendirKuningSaatPangkalDipencet,
+        padi:TanamanTidakMudahDicabut ;
+    padi:membutuhkanSemua padi:Kresek ;
+    padi:menghasilkanProperti padi:didugaTerserang ;
+    padi:menyimpulkan padi:HawarDaunBakteri ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L2" ;
+    dcterms:source "[I-HDB] How to identify (pembeda kresek dari penggerek batang)" ;
+    rdfs:comment "Kresek yang mengeluarkan lendir kuning saat pangkal bibit dipencet, atau tanamannya tidak mudah dicabut, mengarah ke hawar daun bakteri dan bukan penggerek batang."@id .
+
+padi:R-L2-07 a padi:Rule ;
+    rdfs:label "Dugaan bakteri daun bergaris"@id ;
+    padi:idRule "R-L2-07" ;
+    padi:memakaiProperti padi:mencatatGejala ;
+    padi:membutuhkanSemua padi:GarisTipisAntarTulangDaun,
+        padi:LesiTembusCahaya ;
+    padi:menghasilkanProperti padi:didugaTerserang ;
+    padi:menyimpulkan padi:BakteriDaunBergaris ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L2" ;
+    dcterms:source "[I-BLS] How to identify" ;
+    rdfs:comment "Garis tipis di antara tulang daun yang tembus cahaya mengarah ke bakteri daun bergaris."@id .
+
+padi:R-L2-08 a padi:Rule ;
+    rdfs:label "Dugaan hawar daun jingga"@id ;
+    padi:idRule "R-L2-08" ;
+    padi:memakaiProperti padi:mencatatGejala ;
+    padi:membutuhkanSemua padi:BercakJinggaBergarisKeUjungDaun ;
+    padi:menghasilkanProperti padi:didugaTerserang ;
+    padi:menyimpulkan padi:HawarDaunJingga ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L2" ;
+    dcterms:source "[I-RS] How to identify; [S96] hlm. 5" ;
+    rdfs:comment "Bercak jingga dengan garis yang memanjang ke arah ujung daun mengarah ke hawar daun jingga (red stripe)."@id .
+
+padi:R-L2-09 a padi:Rule ;
+    rdfs:label "Dugaan tungro"@id ;
+    padi:idRule "R-L2-09" ;
+    padi:memakaiProperti padi:mencatatGejala ;
+    padi:membutuhkanSemua padi:AnakanBerkurang,
+        padi:DaunKuningJinggaDariUjung,
+        padi:TanamanKerdil ;
+    padi:menghasilkanProperti padi:didugaTerserang ;
+    padi:menyimpulkan padi:Tungro ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L2" ;
+    dcterms:source "[I-TG] How to identify; [P09] hlm. 32; [SES] hlm. 11" ;
+    rdfs:comment "Daun kuning-jingga mulai dari ujung, tanaman kerdil, dan anakan berkurang mengarah ke tungro."@id .
+
+padi:R-L2-10 a padi:Rule ;
+    rdfs:label "Dugaan kerdil rumput"@id ;
+    padi:idRule "R-L2-10" ;
+    padi:memakaiProperti padi:mencatatGejala ;
+    padi:membutuhkanSemua padi:AnakanBerlebihan,
+        padi:BintikKaratPadaDaun,
+        padi:TanamanKerdil ;
+    padi:menghasilkanProperti padi:didugaTerserang ;
+    padi:menyimpulkan padi:KerdilRumput ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L2" ;
+    dcterms:source "[I-GS] How to identify (ciri penentu: tampak seperti rumput atau roset dan bintik karat)" ;
+    rdfs:comment "Tanaman kerdil dengan anakan berlebihan dan bintik karat pada daun mengarah ke kerdil rumput."@id .
+
+padi:R-L2-11 a padi:Rule ;
+    rdfs:label "Dugaan kerdil hampa"@id ;
+    padi:idRule "R-L2-11" ;
+    padi:memakaiProperti padi:mencatatGejala ;
+    padi:membutuhkanSemua padi:DaunHijauTua,
+        padi:TanamanKerdil,
+        padi:TulangDaunBengkak ;
+    padi:menghasilkanProperti padi:didugaTerserang ;
+    padi:menyimpulkan padi:KerdilHampa ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L2" ;
+    dcterms:source "[I-RSV] How to identify (ciri penentu: pembengkakan tulang daun, daun hijau tua, sangat kerdil)" ;
+    rdfs:comment "Tanaman kerdil dengan tulang daun membengkak dan daun hijau tua mengarah ke kerdil hampa."@id .
+
+padi:R-L3-01 a padi:Rule ;
+    rdfs:label "Skor HDB tiap rumpun sampel"@id ;
+    padi:idRule "R-L3-01" ;
+    padi:memakaiProperti padi:didugaTerserang,
+        padi:persenLuasDaunSakit,
+        padi:punyaSampel ;
+    padi:membutuhkanSemua padi:HawarDaunBakteri ;
+    padi:menghasilkanProperti padi:skorHDB ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L3" ;
+    dcterms:source "[A15] hlm. 160 (skala IRRI 1994); [M25] Tabel 5" ;
+    rdfs:comment "Persen luas daun sakit tiap rumpun diubah ke skor 0, 1, 3, 5, 7, atau 9 dengan batas 5, 12, 25, dan 50%."@id .
+
+padi:R-L3-02 a padi:Rule ;
+    rdfs:label "Keparahan penyakit HDB"@id ;
+    padi:idRule "R-L3-02" ;
+    padi:memakaiProperti padi:didugaTerserang,
+        padi:punyaSampel,
+        padi:skorHDB ;
+    padi:membutuhkanSemua padi:HawarDaunBakteri ;
+    padi:menghasilkanProperti padi:keparahanHDB ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L3" ;
+    dcterms:source "[A15] hlm. 160, rumus KP = [jumlah(ni x vi) / (V x N)] x 100" ;
+    rdfs:comment "Keparahan penyakit (KP) adalah jumlah skor semua rumpun dibagi (skor tertinggi 9 kali jumlah rumpun), dikali 100."@id .
+
+padi:R-L3-03 a padi:Rule ;
+    rdfs:label "Ambang kerusakan HDB dan tambahan kehilangan hasil"@id ;
+    padi:idRule "R-L3-03" ;
+    padi:memakaiProperti padi:keparahanHDB ;
+    padi:menghasilkanProperti padi:status,
+        padi:tambahanKehilanganHasilMax,
+        padi:tambahanKehilanganHasilMin ;
+    padi:menyimpulkan padi:MencapaiAmbangKerusakan ;
+    padi:statusSumber "bersumber (tangan kedua)" ;
+    padi:strataRule "L3" ;
+    dcterms:source "Sudir & Kadir 2012 via [A15] hlm. 163" ;
+    rdfs:comment "HDB mencapai ambang kerusakan bila KP 20% atau lebih. Setiap kenaikan KP 10% di atas 20 menambah kehilangan hasil 5 sampai 7%."@id .
+
+padi:R-L3-04 a padi:Rule ;
+    rdfs:label "Reaksi varietas di lapangan terhadap HDB"@id ;
+    padi:idRule "R-L3-04" ;
+    padi:memakaiProperti padi:keparahanHDB ;
+    padi:menghasilkanProperti padi:reaksiLapanganHDB ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L3" ;
+    dcterms:source "[A15] hlm. 160 (kategori ketahanan menurut SES IRRI 1994)" ;
+    rdfs:comment "KP digolongkan menjadi tahan (sampai 5%), agak tahan (sampai 12%), agak rentan (sampai 25%), rentan (sampai 50%), dan sangat rentan (di atas 50%)."@id .
+
+padi:R-L3-05 a padi:Rule ;
+    rdfs:label "Risiko penyakit berkembang cepat"@id ;
+    padi:idRule "R-L3-05" ;
+    padi:memakaiProperti padi:didugaTerserang,
+        padi:kondisiMendukung ;
+    padi:menghasilkanProperti padi:berisikoBerkembangCepat ;
+    padi:statusSumber "tafsiran" ;
+    padi:strataRule "L3" ;
+    dcterms:source "[I-HDB], [I-BS] Why and where it occurs" ;
+    rdfs:comment "Bila penyakit yang diduga cocok dengan kondisi lingkungan yang mendukungnya, penyakit itu berisiko berkembang cepat."@id .
+
+padi:R-L3-06 a padi:Rule ;
+    rdfs:label "Tingkat serangan berat"@id ;
+    padi:idRule "R-L3-06" ;
+    padi:memakaiProperti padi:rataLuasDaunSakit ;
+    padi:menghasilkanProperti padi:tingkatSerangan ;
+    padi:menyimpulkan padi:Berat ;
+    padi:statusSumber "usulan" ;
+    padi:strataRule "L3" ;
+    dcterms:source "Dasar: batas skor 7 (26-50%) pada skala [SES] hlm. 15-16 dan [M25] Tabel 5" ;
+    rdfs:comment "Serangan digolongkan berat bila rata-rata luas daun sakit lebih dari 25%."@id .
+
+padi:R-L4-01 a padi:Rule ;
+    rdfs:label "Anjuran varietas tahan"@id ;
+    padi:idRule "R-L4-01" ;
+    padi:memakaiProperti padi:didugaTerserang,
+        padi:menanamVarietas,
+        padi:tahanTerhadap ;
+    padi:menghasilkanProperti padi:punyaRekomendasi ;
+    padi:menyimpulkan padi:TanamVarietasTahan ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L4" ;
+    dcterms:source "How to manage di [I-BL], [I-BS], [I-NBS], [I-LS], [I-HDB], [I-BLS], [I-RS], [I-TG], [I-GS], [I-RSV]" ;
+    rdfs:comment "Bila varietas yang ditanam tidak tercatat tahan terhadap penyakit yang diduga, anjurkan varietas tahan untuk musim berikutnya."@id .
+
+padi:R-L4-02 a padi:Rule ;
+    rdfs:label "Kelola pupuk nitrogen"@id ;
+    padi:idRule "R-L4-02" ;
+    padi:memakaiProperti padi:didugaTerserang,
+        padi:pemupukanN ;
+    padi:membutuhkanSalahSatu padi:BakteriDaunBergaris,
+        padi:BlasDaun,
+        padi:HawarDaunBakteri,
+        padi:HawarDaunJingga,
+        padi:LeafScald ;
+    padi:membutuhkanSemua padi:Tinggi ;
+    padi:menghasilkanProperti padi:punyaRekomendasi ;
+    padi:menyimpulkan padi:PupukNSesuaiKebutuhanDanDipecah ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L4" ;
+    dcterms:source "How to manage di [I-BL] (dua aplikasi atau lebih), [I-HDB], [I-LS], [I-RS], [I-BLS]" ;
+    rdfs:comment "Bila pemupukan N tinggi pada penyakit yang dipicu atau diperparah N, anjurkan N sesuai kebutuhan dan dipecah menjadi beberapa kali aplikasi."@id .
+
+padi:R-L4-03 a padi:Rule ;
+    rdfs:label "Sanitasi lahan"@id ;
+    padi:idRule "R-L4-03" ;
+    padi:memakaiProperti padi:didugaTerserang ;
+    padi:membutuhkanSalahSatu padi:BakteriDaunBergaris,
+        padi:BercakCoklatSempit,
+        padi:HawarDaunBakteri,
+        padi:KerdilHampa,
+        padi:KerdilRumput,
+        padi:LeafScald,
+        padi:Tungro ;
+    padi:menghasilkanProperti padi:punyaRekomendasi ;
+    padi:menyimpulkan padi:SanitasiLahan ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L4" ;
+    dcterms:source "How to manage di [I-HDB], [I-BLS], [I-LS], [I-NBS], [I-TG], [I-GS], [I-RSV]" ;
+    rdfs:comment "Untuk penyakit yang bertahan di tunggul, ratun, padi liar, atau gulma, anjurkan sanitasi lahan."@id .
+
+padi:R-L4-04 a padi:Rule ;
+    rdfs:label "Drainase dan pengeringan saat bera"@id ;
+    padi:idRule "R-L4-04" ;
+    padi:memakaiProperti padi:didugaTerserang ;
+    padi:membutuhkanSalahSatu padi:BakteriDaunBergaris,
+        padi:HawarDaunBakteri ;
+    padi:menghasilkanProperti padi:punyaRekomendasi ;
+    padi:menyimpulkan padi:KeringkanLahanSaatBera,
+        padi:PerbaikiDrainase ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L4" ;
+    dcterms:source "How to manage di [I-HDB], [I-BLS]" ;
+    rdfs:comment "Untuk penyakit bakteri pada daun, anjurkan drainase yang baik dan pengeringan lahan saat bera."@id .
+
+padi:R-L4-05 a padi:Rule ;
+    rdfs:label "Penggenangan untuk blas"@id ;
+    padi:idRule "R-L4-05" ;
+    padi:memakaiProperti padi:didugaTerserang ;
+    padi:membutuhkanSemua padi:BlasDaun ;
+    padi:menghasilkanProperti padi:punyaRekomendasi ;
+    padi:menyimpulkan padi:GenangiSawah ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L4" ;
+    dcterms:source "[I-BL] How to manage; Why and where it occurs (kelembapan tanah rendah memicu blas)" ;
+    rdfs:comment "Untuk blas daun, anjurkan sawah digenangi sesering mungkin."@id .
+
+padi:R-L4-06 a padi:Rule ;
+    rdfs:label "Kesuburan tanah dan perlakuan benih untuk bercak coklat"@id ;
+    padi:idRule "R-L4-06" ;
+    padi:memakaiProperti padi:didugaTerserang ;
+    padi:membutuhkanSemua padi:BercakCoklat ;
+    padi:menghasilkanProperti padi:punyaRekomendasi ;
+    padi:menyimpulkan padi:PerbaikiKesuburanTanah,
+        padi:PerlakuanBenihAirPanas ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L4" ;
+    dcterms:source "[I-BS] How to manage (air panas 53-54 C selama 10-12 menit, didahului rendam air dingin 8 jam)" ;
+    rdfs:comment "Untuk bercak coklat, anjurkan perbaikan kesuburan tanah dan perlakuan benih air panas untuk musim berikutnya."@id .
+
+padi:R-L4-07 a padi:Rule ;
+    rdfs:label "Kalium untuk bercak coklat sempit"@id ;
+    padi:idRule "R-L4-07" ;
+    padi:memakaiProperti padi:didugaTerserang,
+        padi:statusKaliumTanah ;
+    padi:membutuhkanSemua padi:BercakCoklatSempit,
+        padi:Kahat ;
+    padi:menghasilkanProperti padi:punyaRekomendasi ;
+    padi:menyimpulkan padi:PupukKaliumCukup ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L4" ;
+    dcterms:source "[I-NBS] Why and where it occurs; How to manage" ;
+    rdfs:comment "Bila bercak coklat sempit muncul di tanah kahat kalium, anjurkan pemupukan kalium yang cukup."@id .
+
+padi:R-L4-08 a padi:Rule ;
+    rdfs:label "Tanam serempak untuk penyakit virus"@id ;
+    padi:idRule "R-L4-08" ;
+    padi:memakaiProperti padi:didugaTerserang ;
+    padi:membutuhkanSemua padi:PenyakitVirus ;
+    padi:menghasilkanProperti padi:punyaRekomendasi ;
+    padi:menyimpulkan padi:TanamSerempak ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L4" ;
+    dcterms:source "How to manage di [I-TG], [I-GS], [I-RSV]; [P09] hlm. 30" ;
+    rdfs:comment "Untuk penyakit virus, anjurkan tanam serempak dengan sawah sekitar."@id .
+
+padi:R-L4-09 a padi:Rule ;
+    rdfs:label "Fungisida blas saat keluar malai"@id ;
+    padi:idRule "R-L4-09" ;
+    padi:memakaiProperti padi:didugaTerserang,
+        padi:padaFase ;
+    padi:membutuhkanSemua padi:BlasDaun,
+        padi:KeluarMalai ;
+    padi:menghasilkanProperti padi:punyaRekomendasi ;
+    padi:menyimpulkan padi:FungisidaSistemikTriazolAtauStrobilurin ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L4" ;
+    dcterms:source "[I-BL] How to manage" ;
+    rdfs:comment "Untuk blas pada fase keluar malai, fungisida sistemik golongan triazol atau strobilurin bisa efektif."@id .
+
+padi:R-L4-10 a padi:Rule ;
+    rdfs:label "Propikonazol untuk bercak coklat sempit"@id ;
+    padi:idRule "R-L4-10" ;
+    padi:memakaiProperti padi:didugaTerserang,
+        padi:padaFase ;
+    padi:membutuhkanSalahSatu padi:Bunting,
+        padi:KeluarMalai ;
+    padi:membutuhkanSemua padi:BercakCoklatSempit ;
+    padi:menghasilkanProperti padi:punyaRekomendasi ;
+    padi:menyimpulkan padi:SemprotPropikonazol ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L4" ;
+    dcterms:source "[I-NBS] How to manage" ;
+    rdfs:comment "Untuk bercak coklat sempit pada fase bunting sampai keluar malai, anjurkan penyemprotan propikonazol."@id .
+
+padi:R-L4-11 a padi:Rule ;
+    rdfs:label "Tembaga untuk bakteri daun bergaris yang berat"@id ;
+    padi:idRule "R-L4-11" ;
+    padi:memakaiProperti padi:didugaTerserang,
+        padi:padaFase,
+        padi:tingkatSerangan ;
+    padi:membutuhkanSemua padi:BakteriDaunBergaris,
+        padi:Berat,
+        padi:KeluarMalai ;
+    padi:menghasilkanProperti padi:punyaRekomendasi ;
+    padi:menyimpulkan padi:FungisidaTembaga ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L4" ;
+    dcterms:source "[I-BLS] How to manage" ;
+    rdfs:comment "Untuk bakteri daun bergaris dengan serangan berat pada fase keluar malai, fungisida berbahan tembaga bisa efektif."@id .
+
+padi:R-L5-01 a padi:Rule ;
+    rdfs:label "HDB dan bakteri daun bergaris muncul bersama"@id ;
+    padi:idRule "R-L5-01" ;
+    padi:memakaiProperti padi:didugaTerserang ;
+    padi:membutuhkanSemua padi:BakteriDaunBergaris,
+        padi:HawarDaunBakteri ;
+    padi:menghasilkanProperti padi:jenisAlert,
+        padi:tentang ;
+    padi:menyimpulkan padi:PerluUjiLaboratorium ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L5" ;
+    dcterms:source "[I-BLS] How to identify (gejala awal keduanya tampak sama)" ;
+    rdfs:comment "Bila hawar daun bakteri dan bakteri daun bergaris sama-sama diduga, keduanya perlu dipastikan lewat uji laboratorium."@id .
+
+padi:R-L5-02 a padi:Rule ;
+    rdfs:label "Tungro belum dikonfirmasi serologi"@id ;
+    padi:idRule "R-L5-02" ;
+    padi:memakaiProperti padi:didugaTerserang,
+        padi:hasilUjiSerologi ;
+    padi:membutuhkanSemua padi:Tungro ;
+    padi:menghasilkanProperti padi:jenisAlert,
+        padi:tentang ;
+    padi:menolak padi:Positif ;
+    padi:menyimpulkan padi:KonfirmasiSerologi ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L5" ;
+    dcterms:source "[I-TG] How to identify; [RD-Zn] How to identify" ;
+    rdfs:comment "Dugaan tungro tanpa hasil uji serologi positif perlu dikonfirmasi, karena gejalanya bisa tertukar dengan kahat N, kahat Zn, dan cekaman air."@id .
+
+padi:R-L5-03 a padi:Rule ;
+    rdfs:label "Dugaan penyakit bakteri tanpa uji lendir"@id ;
+    padi:idRule "R-L5-03" ;
+    padi:memakaiProperti padi:didugaTerserang,
+        padi:hasilUjiLendir ;
+    padi:membutuhkanSemua padi:PenyakitBakteri ;
+    padi:menghasilkanProperti padi:jenisAlert,
+        padi:tentang ;
+    padi:menyimpulkan padi:LakukanUjiLendir ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L5" ;
+    dcterms:source "[I-HDB] How to identify; [I-BLS] How to identify" ;
+    rdfs:comment "Dugaan penyakit bakteri yang belum disertai uji lendir perlu dipastikan dengan uji potong lesi di air jernih."@id .
+
+padi:R-L5-04 a padi:Rule ;
+    rdfs:label "Ketahanan varietas diduga patah"@id ;
+    padi:idRule "R-L5-04" ;
+    padi:memakaiProperti padi:menanamVarietas,
+        padi:reaksiLapanganHDB,
+        padi:tahanTerhadap ;
+    padi:membutuhkanSalahSatu padi:Rentan,
+        padi:SangatRentan ;
+    padi:membutuhkanSemua padi:HawarDaunBakteri ;
+    padi:menghasilkanProperti padi:jenisAlert,
+        padi:tentang ;
+    padi:menyimpulkan padi:KetahananVarietasDidugaPatah ;
+    padi:statusSumber "tafsiran" ;
+    padi:strataRule "L5" ;
+    dcterms:source "[A15] hlm. 164 (varietas berlabel tahan menjadi rentan di lapangan; ketahanan monogenik mudah patah)" ;
+    rdfs:comment "Bila varietas yang tercatat tahan HDB ternyata bereaksi rentan di lapangan, ketahanannya diduga sudah patah."@id .
+
+padi:R-L5-05 a padi:Rule ;
+    rdfs:label "Cek izin bahan aktif"@id ;
+    padi:idRule "R-L5-05" ;
+    padi:memakaiProperti padi:punyaRekomendasi ;
+    padi:membutuhkanSemua padi:TindakanKimia ;
+    padi:menghasilkanProperti padi:jenisAlert,
+        padi:tentang ;
+    padi:menyimpulkan padi:CekIzinBahanAktif ;
+    padi:statusSumber "usulan" ;
+    padi:strataRule "L5" ;
+    dcterms:source "Dokumen pengetahuan Bagian 8: bahan aktif di sumber IRRI adalah daftar internasional" ;
+    rdfs:comment "Setiap anjuran kimia disertai peringatan untuk memeriksa status izin bahan aktifnya di Indonesia."@id .
+
+padi:R-L5-06 a padi:Rule ;
+    rdfs:label "Blas pada tanaman muda"@id ;
+    padi:idRule "R-L5-06" ;
+    padi:memakaiProperti padi:didugaTerserang,
+        padi:padaFase ;
+    padi:membutuhkanSalahSatu padi:Anakan,
+        padi:Bibit ;
+    padi:membutuhkanSemua padi:BlasDaun ;
+    padi:menghasilkanProperti padi:jenisAlert,
+        padi:tentang ;
+    padi:menyimpulkan padi:RisikoKematianTanaman ;
+    padi:statusSumber "bersumber" ;
+    padi:strataRule "L5" ;
+    dcterms:source "[I-BL] Why is it important" ;
+    rdfs:comment "Blas daun pada fase bibit sampai anakan dapat mematikan tanaman."@id .
+
