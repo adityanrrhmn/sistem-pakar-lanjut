@@ -6,6 +6,7 @@ dengan jawaban RDFLib + owlrl untuk competency questions yang hanya bergantung
 pada TBox dan basis pengetahuan.
 """
 
+import json
 from pathlib import Path
 
 import pytest
@@ -79,6 +80,30 @@ def test_agen_db_dari_graphdb_sama_dengan_dari_berkas():
     kueri = (AKAR / "queries" / "cq10_tindakan_per_penyakit.rq").read_text(encoding="utf-8")
     assert dari_graphdb.kueri(kueri) == dari_berkas.kueri(kueri)
     assert BasisData().sumber == "graphdb"
+
+
+def test_alur_konsultasi_sama_dari_graphdb_dan_dari_berkas(tmp_path, monkeypatch):
+    """Kueri rule di alur harus memberi baris yang sama dari kedua sumber.
+
+    Menjaga dari perbedaan perilaku antarmesin, misalnya cara membandingkan literal.
+    """
+    from app import alur
+    from app.agen_db import BasisData
+
+    monkeypatch.setattr(alur, "FOLDER_SESI", tmp_path)
+
+    def jalankan(sumber):
+        sesi = alur.Sesi(db=BasisData(sumber), pakai_llm=False)
+        sesi.proses("Daunnya menghawar dari tepi daun")
+        giliran = sesi.proses("ya")
+        kueri = next(l for l in giliran["langkah"] if l["kunci"] == "kueri")["data"]["kueri"]
+        return {q["nama"]: sorted(json.dumps(b, sort_keys=True) for b in q["baris"]) for q in kueri}, giliran["jawaban"]
+
+    kueri_graphdb, jawaban_graphdb = jalankan("graphdb")
+    kueri_berkas, jawaban_berkas = jalankan("berkas")
+    assert set(kueri_graphdb) == {"rule_terkait", "syarat_rule", "kandidat_penyakit", "keterangan_tindakan"}
+    assert kueri_graphdb == kueri_berkas
+    assert jawaban_graphdb == jawaban_berkas
 
 
 @pytest.mark.parametrize("berkas", KUERI_KB, ids=lambda b: b.stem)

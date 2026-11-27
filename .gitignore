@@ -27,3 +27,6 @@ data/sumber/dataset_gambar/
 
 # Data GraphDB (kontainer Docker); dibangun ulang dengan: python engine/graphdb.py siapkan
 graphdb/home/
+
+# Sesi konsultasi dan gambar unggahan (data pengguna, dibuat saat aplikasi berjalan)
+data/sesi/
