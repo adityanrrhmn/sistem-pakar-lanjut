@@ -113,6 +113,16 @@ def test_proksi_meneruskan_bacaan(proksi):
     assert [d[0] for d in diterima] == ["GET", "POST"]
 
 
+def test_proksi_tahan_banyak_koneksi_serentak(proksi):
+    """Visual graph Workbench membuka puluhan koneksi sekaligus; tidak boleh ada yang ditolak."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    url, _ = proksi
+    with ThreadPoolExecutor(64) as ex:
+        hasil = list(ex.map(lambda i: minta(f"{url}/rest/explore-graph/node?i={i}")[0], range(200)))
+    assert hasil == [200] * 200
+
+
 def test_proksi_menahan_perubahan_sebelum_sampai_hulu(proksi):
     url, diterima = proksi
     assert minta(url + "/repositories/padi/statements", "DELETE")[0] == 403

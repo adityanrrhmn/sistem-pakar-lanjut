@@ -121,9 +121,15 @@ def buat_penangan(hulu):
     return Penangan
 
 
+class _Server(ThreadingHTTPServer):
+    # Antrean bawaan hanya 5 koneksi. Visual graph Workbench mengirim puluhan permintaan sekaligus,
+    # dan di Windows koneksi di luar antrean langsung ditolak (cloudflared lalu menjawab 502).
+    request_queue_size = 256
+
+
 def jalankan(port=7201, hulu="http://127.0.0.1:7200", latar=False):
     """Nyalakan proksi. latar=True: jalan di thread daemon dan kembalikan servernya."""
-    server = ThreadingHTTPServer(("127.0.0.1", port), buat_penangan(hulu))
+    server = _Server(("127.0.0.1", port), buat_penangan(hulu))
     server.daemon_threads = True
     if latar:
         threading.Thread(target=server.serve_forever, daemon=True).start()
