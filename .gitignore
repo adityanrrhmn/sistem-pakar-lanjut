@@ -30,3 +30,7 @@ graphdb/home/
 
 # Sesi konsultasi dan gambar unggahan (data pengguna, dibuat saat aplikasi berjalan)
 data/sesi/
+
+# Log dan tautan dari jalankan.py
+log/
+TAUTAN.txt

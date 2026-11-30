@@ -518,7 +518,11 @@ function gambarSimpul(s) {
 function isiInferensi(d) {
   const terpicu = d.rule_terpicu || [];
   const pohon = (d.pohon_alasan || []).flatMap(uraiPohon);
+  const p = d.penjelasan;
   return [
+    p && window.Telusur ? sub("Tingkat tindakan", Telusur.panelTingkat(p.tingkat, (p.ringkasan || {}).alert)) : null,
+    p && window.Telusur ? sub("Diagnosis banding", Telusur.diferensial(p.diferensial)) : null,
+    p && window.Telusur ? sub("Penjelasan", Telusur.penjelasan(p)) : null,
     sub(["Rule yang terpicu ", el("small", null, `${terpicu.length}`)], terpicu.length ? tabel([
       { judul: "Rule", isi: (b) => rule(b.id), kelas: "rapat" },
       { judul: "Strata", kunci: "strata", kelas: "rapat" },

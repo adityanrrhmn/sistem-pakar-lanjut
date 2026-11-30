@@ -246,11 +246,13 @@ def _closure_ringkas(hasil):
         hasil.graf.add(triple)
 
 
-def jalankan(turtle, periksa=True, closure_penuh=False):
+def jalankan(turtle, periksa=True, closure_penuh=False, strata=None):
     """Jalankan seluruh inferensi untuk satu ABox kasus (teks Turtle).
 
     closure_penuh=True menjalankan closure OWL RL atas seluruh graf sebelum dan
     sesudah rules. Hasilnya sama, hanya lebih lambat; dipakai sebagai pembanding.
+    strata: kumpulan strata yang dijalankan (misalnya {"L2", "L4"}); bawaan semua.
+    Dipakai untuk uji ablasi di halaman evaluasi.
     """
     laporan = periksa_abox(turtle) if periksa else {}
     if periksa and not laporan["valid"]:
@@ -277,7 +279,7 @@ def jalankan(turtle, periksa=True, closure_penuh=False):
         owlrl.DeductiveClosure(owlrl.OWLRL_Semantics).expand(graf)
 
     # b. rules per strata, tiap strata diulang sampai tidak ada fakta baru
-    rules = muat_rules()
+    rules = [r for r in muat_rules() if strata is None or r.strata in strata]
     for strata in sorted({r.strata for r in rules}):
         putaran = 0
         while True:

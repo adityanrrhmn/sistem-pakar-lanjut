@@ -34,7 +34,7 @@ from fastapi.responses import FileResponse, Response  # noqa: E402
 from fastapi.staticfiles import StaticFiles  # noqa: E402
 from pydantic import BaseModel, Field  # noqa: E402
 
-from app import alur  # noqa: E402
+from app import alur, telusur  # noqa: E402
 from app.agen_db import MODEL, BasisData  # noqa: E402
 from engine import graphdb, reasoner  # noqa: E402
 
@@ -74,6 +74,8 @@ def _panaskan():
         basis_data()
         reasoner._kb_tertutup()
         reasoner.muat_rules()
+        telusur.basis_pengetahuan()
+        telusur.evaluasi()  # sekitar setengah menit; halaman evaluasi lalu terbuka seketika
     except Exception:  # pemanasan gagal bukan alasan server tidak hidup
         pass
 
@@ -85,6 +87,15 @@ async def _siklus(_app):
 
 
 app.router.lifespan_context = _siklus
+
+
+@app.middleware("http")
+async def _tanpa_cache_web(request, call_next):
+    # Berkas antarmuka selalu divalidasi ulang (304 bila tidak berubah), supaya CSS dan JS baru langsung terpakai.
+    jawab = await call_next(request)
+    if request.url.path.startswith("/web/"):
+        jawab.headers["Cache-Control"] = "no-cache"
+    return jawab
 
 
 def _ambil(id_sesi):
@@ -196,10 +207,64 @@ def lihat_gambar(id_sesi: str, nama: str):
     return FileResponse(jalur)
 
 
+class Kueri(BaseModel):
+    sparql: str = Field(max_length=20000)
+    skenario: str | None = Field(default=None, max_length=10)
+
+
+@app.get("/api/kb")
+def kb():
+    """Basis pengetahuan: rule beserta syarat dan sumbernya, penyakit beserta relasinya, daftar sumber."""
+    return telusur.basis_pengetahuan()
+
+
+@app.get("/api/kasus")
+def daftar_kasus():
+    return [{"id": s["id"], "deskripsi": s["deskripsi"], "penyakit_harapan": s["penyakit_harapan"],
+             "tanpa_dugaan": s["tanpa_dugaan"]}
+            for s in telusur.daftar_skenario()]
+
+
+@app.get("/api/kasus/{id_skenario}")
+def analisis_kasus(id_skenario: str):
+    hasil = telusur.analisis_skenario(id_skenario)
+    if hasil is None:
+        raise HTTPException(status_code=404, detail=f"Skenario {id_skenario} tidak ada.")
+    return hasil
+
+
+@app.get("/api/evaluasi")
+def evaluasi():
+    return telusur.evaluasi()
+
+
+@app.get("/api/sparql/contoh")
+def contoh_sparql():
+    return telusur.contoh_kueri()
+
+
+@app.post("/api/sparql")
+def sparql(kueri: Kueri):
+    try:
+        return telusur.jalankan_sparql(kueri.sparql, kueri.skenario or None)
+    except telusur.GalatKueri as galat:
+        raise HTTPException(status_code=400, detail=str(galat)) from galat
+
+
+HALAMAN = {"kb": "kb.html", "kasus": "kasus.html", "sparql": "sparql.html", "evaluasi": "evaluasi.html"}
+
+
 @app.get("/", include_in_schema=False)
 def beranda():
     # no-cache: perubahan berkas antarmuka langsung terlihat tanpa memuat ulang paksa.
     return FileResponse(FOLDER_WEB / "index.html", headers={"Cache-Control": "no-cache"})
+
+
+@app.get("/{halaman}", include_in_schema=False)
+def halaman_lain(halaman: str):
+    if halaman not in HALAMAN:
+        raise HTTPException(status_code=404, detail="Halaman tidak ada.")
+    return FileResponse(FOLDER_WEB / HALAMAN[halaman], headers={"Cache-Control": "no-cache"})
 
 
 app.mount("/web", StaticFiles(directory=FOLDER_WEB), name="web")

@@ -39,6 +39,7 @@ from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import RDF, RDFS, XSD
 
 from app.agen_db import AKAR, MODEL, BasisData, GalatAgen, muat_env
+from app import telusur
 from engine import reasoner
 from engine.cek_abox import NS, PADI, _kata
 
@@ -1110,6 +1111,7 @@ class Sesi:
                 "fakta_turunan": [{"fakta": f, "rule": r} for f, r in fakta_turunan],
                 "ringkasan": ringkas,
                 "pohon_alasan": alasan,
+                "penjelasan": telusur.penjelasan_lengkap(hasil),
             },
             "durasi_ms": round((durasi_inferensi + time.perf_counter() - t) * 1000, 1),
         })
