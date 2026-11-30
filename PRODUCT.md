@@ -44,12 +44,13 @@ Basis datanya GraphDB yang berjalan di Docker pada komputer yang sama. Semua kom
 ## Capabilities and Constraints
 
 - API-nya sudah ada di `app/server.py`; satu giliran dikembalikan lengkap dengan kedelapan langkahnya.
-- Dua mode parser: LLM (Claude, bisa membaca gambar, butuh kunci API) dan kata kunci (cadangan, hanya teks). Antarmuka harus menunjukkan mode yang sedang aktif.
+- Dua mode parser: LLM (lewat OpenRouter, bisa membaca gambar, butuh kunci API) dan kata kunci (cadangan, hanya teks). Antarmuka harus menunjukkan mode yang sedang aktif.
 - Bahasa antarmuka: Indonesia. Istilah basis data ditulis dengan prefix `padi:`.
 - Cakupan pengetahuan: 10 penyakit daun padi, 40 rule, 26 gejala. Rules belum divalidasi pakar.
-- Desain antarmuka dibuat di Figma lebih dulu, lalu diimplementasikan (keputusan pengguna, 26 November 2026). Antarmuka belum dibangun.
+- Antarmuka sudah dibangun langsung di `app/web/` tanpa lewat Figma (permintaan pengguna, 29 November 2026, menggantikan keputusan 26 November). Keputusan visualnya dicatat di `DESIGN.md`.
+- Antarmuka harus nyaman di ponsel, karena dibuka juga dari perangkat lain lewat tautan ngrok.
 
-Belum diputuskan: apakah antarmuka perlu tampilan untuk layar kecil, dan apakah riwayat sesi lama perlu bisa dibuka kembali.
+Belum diputuskan: apakah riwayat sesi lama perlu bisa dibuka kembali.
 
 ## Brand Commitments
 
@@ -69,3 +70,5 @@ Tidak ada: hasil validasi pakar, data pengguna nyata, dan angka akurasi. Jangan 
 - Model bahasa tidak pernah menjadi sumber kesimpulan, dan antarmuka tidak boleh memberi kesan sebaliknya.
 - Yang belum pasti ditampilkan apa adanya: rule berstatus usulan, sumber tangan kedua, dan mode cadangan tanpa LLM.
 - Satu giliran harus bisa dipahami tanpa membaca giliran lain.
+- Jawaban ke pengguna singkat: satu pertanyaan per giliran. Catatan kerja parser tinggal di jejak bukti (permintaan pengguna, 29 November 2026).
+- Sistem mengingat percakapan: parser membaca giliran dan foto sebelumnya, dan yang sudah dicatat ditampilkan di tiap jawaban.

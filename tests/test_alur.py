@@ -342,6 +342,167 @@ def test_parser_llm_yang_gagal_jatuh_ke_kata_kunci(db):
     assert langkah(giliran, "agen_db")["data"]["fakta_baru"]
 
 
+# ============================================================ parser OpenRouter
+
+
+def _panggilan(nama, **argumen):
+    return {"id": f"p-{nama}", "type": "function", "function": {"name": nama, "arguments": json.dumps(argumen)}}
+
+
+def _balasan(*panggilan, teks=""):
+    return {"choices": [{"message": {"role": "assistant", "content": teks, "tool_calls": list(panggilan)}}],
+            "usage": {"prompt_tokens": 100, "completion_tokens": 10}}
+
+
+def test_parser_openrouter_memakai_alat_dan_berhenti_setelah_abox_diterima(db):
+    awalan = "@prefix padi: <http://example.org/padi#> .\n@prefix kasus: <http://example.org/kasus#> .\n"
+    urutan = [
+        _balasan(_panggilan("skema_masukan"), _panggilan("tanya_istilah", istilah=["padi:Ngawur"])),
+        _balasan(_panggilan("serahkan_hasil", turtle=awalan + "kasus:obs padi:mencatatGejala padi:Ngawur .",
+                            gejala_tidak_ada=[], catatan="")),
+        _balasan(_panggilan("serahkan_hasil", turtle=awalan + "kasus:obs padi:mencatatGejala padi:BercakRuncingDuaUjung .",
+                            gejala_tidak_ada=["padi:HaloKuning"], catatan="Tepi bercak tidak jelas.")),
+        _balasan(teks="tidak boleh sampai ke sini"),
+    ]
+    terkirim = []
+
+    def kirim(muatan):
+        terkirim.append(json.loads(json.dumps(muatan)))
+        return urutan[len(terkirim) - 1]
+
+    saluran = SaluranAgenDB(db)
+    parser = alur.ParserOpenRouter(saluran, model="uji/model", kirim=kirim)
+    hasil = parser.urai("bercak belah ketupat", [{"tipe": "image/png", "data": b"\x89PNG"}], Memori())
+
+    assert len(terkirim) == 3 and hasil["pemakaian"] == {"permintaan": 3, "token_masuk": 300, "token_keluar": 30}
+    assert "padi:BercakRuncingDuaUjung" in hasil["turtle"]
+    assert hasil["gejala_tidak_ada"] == ["padi:HaloKuning"] and hasil["catatan"] == ["Tepi bercak tidak jelas."]
+    assert [c["aksi"] for c in saluran.catatan] == ["skema_masukan", "tanya_istilah", "periksa_abox", "periksa_abox"]
+    # Gambar dikirim sebagai data URL, dan jawaban alat dikembalikan ke model pada putaran berikutnya.
+    assert terkirim[0]["model"] == "uji/model"
+    assert terkirim[0]["messages"][1]["content"][0]["image_url"]["url"].startswith("data:image/png;base64,")
+    assert [m["role"] for m in terkirim[1]["messages"]] == ["system", "user", "assistant", "tool", "tool"]
+    assert json.loads(terkirim[2]["messages"][-1]["content"])["diterima"] is False
+
+
+def test_abox_dengan_subjek_di_luar_kasus_ditolak(db):
+    """Regresi: model pernah menulis prefix kasus: dengan https, sehingga faktanya tidak terlihat oleh rule."""
+    salah = ("@prefix padi: <http://example.org/padi#> .\n@prefix kasus: <https://example.org/kasus#> .\n"
+             "kasus:obs padi:mencatatGejala padi:BercakRuncingDuaUjung .")
+    wadah = {}
+    jawab = alur._terima_abox(SaluranAgenDB(db), wadah, salah, [], "")
+    assert jawab["diterima"] is False and wadah == {}
+    assert jawab["subjek_di_luar_kasus"] == ["https://example.org/kasus#obs"]
+    benar = salah.replace("https://example.org/kasus#", "http://example.org/kasus#")
+    assert alur._terima_abox(SaluranAgenDB(db), wadah, benar, [], "")["diterima"] is True
+
+
+def test_parser_openrouter_tanpa_abox_mencatat_alasannya(db):
+    parser = alur.ParserOpenRouter(SaluranAgenDB(db), model="uji/model", kirim=lambda _: _balasan(teks="Saya tidak yakin."))
+    hasil = parser.urai("halo", [], Memori())
+    assert hasil["turtle"] is None and hasil["catatan"][-1] == "Saya tidak yakin."
+
+
+def test_sesi_memilih_openrouter_bila_kuncinya_ada(db, monkeypatch):
+    monkeypatch.setattr(alur, "penyedia_llm", lambda: "openrouter")
+    monkeypatch.setattr(alur, "model_llm", lambda: "uji/model")
+    sesi = Sesi(db=db, pakai_llm=True)
+    assert isinstance(sesi._buat_parser(SaluranAgenDB(db)), alur.ParserOpenRouter)
+    assert sesi.ke_dict()["model"] == "uji/model"
+    assert isinstance(Sesi(db=db, pakai_llm=False)._buat_parser(SaluranAgenDB(db)), ParserKataKunci)
+
+
+AWALAN_UJI = "@prefix padi: <http://example.org/padi#> .\n@prefix kasus: <http://example.org/kasus#> .\n"
+
+
+def test_parser_openrouter_menerima_riwayat_dan_foto_lama(db):
+    terkirim = []
+
+    def kirim(muatan):
+        terkirim.append(json.loads(json.dumps(muatan)))
+        return _balasan(_panggilan("serahkan_hasil", turtle=AWALAN_UJI, gejala_tidak_ada=[], catatan=""))
+
+    memori = Memori()
+    memori.percakapan += [
+        {"giliran": 1, "peran": "pengguna", "teks": "", "gambar": 1},
+        {"giliran": 1, "peran": "sistem", "teks": "Ceritakan apa yang terlihat pada daun.", "jenis": "pertanyaan"},
+        {"giliran": 2, "peran": "pengguna", "teks": "daunnya kuning jingga", "gambar": 0},
+        {"giliran": 2, "peran": "sistem", "teks": "Apakah terlihat kerdil?", "jenis": "pertanyaan"},
+        {"giliran": 3, "peran": "pengguna", "teks": "warna itu mulai dari ujung daun", "gambar": 0},
+    ]
+    memori.gambar.append({"giliran": 1, "nama": "g1-1.png", "tipe": "image/png", "data": b"\x89PNG"})
+    alur.ParserOpenRouter(SaluranAgenDB(db), model="uji/model", kirim=kirim).urai(
+        "warna itu mulai dari ujung daun", [], memori)
+
+    sistem, pengguna = terkirim[0]["messages"][0]["content"], terkirim[0]["messages"][1]["content"]
+    # Riwayat ikut dikirim, tetapi masukan giliran ini tidak diulang di dalamnya.
+    assert "daunnya kuning jingga" in sistem and "(hanya foto)" in sistem
+    assert sistem.count("warna itu mulai dari ujung daun") == 0
+    # Foto giliran pertama dikirim ulang, diberi keterangan asalnya.
+    assert "giliran 1" in pengguna[0]["text"]
+    assert pengguna[1]["image_url"]["url"].startswith("data:image/png;base64,")
+    assert pengguna[-1]["text"] == "warna itu mulai dari ujung daun"
+
+
+def test_calon_gejala_ditanyakan_lalu_dicatat_tanpa_model(db, monkeypatch):
+    panggilan = []
+
+    def kirim(muatan):
+        panggilan.append(muatan)
+        return _balasan(_panggilan(
+            "serahkan_hasil", turtle=AWALAN_UJI, gejala_tidak_ada=[],
+            perlu_dipastikan=["padi:DaunKuningJinggaDariUjung", "padi:Ngawur"],
+            catatan="Warna terlihat, asal mulainya belum jelas. Apakah mulai dari ujung?"))
+
+    sesi = Sesi(db=db, pakai_llm=True)
+    monkeypatch.setattr(sesi, "_buat_parser",
+                        lambda saluran: alur.ParserOpenRouter(saluran, model="uji/model", kirim=kirim))
+
+    # Calon yang tidak ada di basis data ditolak agen DB; parser palsu ini tidak memperbaikinya.
+    pertama = sesi.proses("daunnya kuning jingga")
+    assert langkah(pertama, "parser")["data"]["perlu_dipastikan"] == []
+
+    def kirim_benar(muatan):
+        panggilan.append(muatan)
+        return _balasan(_panggilan(
+            "serahkan_hasil", turtle=AWALAN_UJI, gejala_tidak_ada=[],
+            perlu_dipastikan=["padi:DaunKuningJinggaDariUjung"],
+            catatan="Warna terlihat, asal mulainya belum jelas."))
+
+    monkeypatch.setattr(sesi, "_buat_parser",
+                        lambda saluran: alur.ParserOpenRouter(saluran, model="uji/model", kirim=kirim_benar))
+    kedua = sesi.proses("pokoknya kuning jingga")
+    tanya = kedua["jawaban"]["pertanyaan"]
+    assert (tanya["jenis"], tanya["istilah"], tanya["asal"]) == ("gejala", "padi:DaunKuningJinggaDariUjung", "parser")
+    # Catatan parser tinggal di jejak bukti, tidak ikut ke jawaban.
+    assert "Catatan" not in kedua["jawaban"]["teks"] and "asal mulainya" not in kedua["jawaban"]["teks"]
+    assert langkah(kedua, "parser")["data"]["catatan"] == ["Warna terlihat, asal mulainya belum jelas."]
+    assert langkah(kedua, "parser")["data"]["ingatan_dikirim"]["pesan_sebelumnya"] == 2
+    assert (KASUS.obs, PADI.mencatatGejala, PADI.DaunKuningJinggaDariUjung) not in sesi.memori.fakta
+
+    # Jawaban "ya" dicatat langsung: model tidak dipanggil lagi, dan gejalanya baru sekarang menjadi fakta.
+    sebelum = len(panggilan)
+    ketiga = sesi.proses("ya")
+    assert ketiga["mode_parser"] == "jawaban langsung" and len(panggilan) == sebelum
+    assert (KASUS.obs, PADI.mencatatGejala, PADI.DaunKuningJinggaDariUjung) in sesi.memori.fakta
+    assert {"jenis": "gejala", "istilah": "padi:DaunKuningJinggaDariUjung",
+            "label": "daun kuning jingga dari ujung"} in ketiga["jawaban"]["tercatat"]
+    assert sesi.memori.calon == []
+
+
+def test_pertanyaan_pembuka_tidak_diulang_dan_ingatan_ditampilkan(db):
+    sesi = Sesi(db=db, pakai_llm=False)
+    pertama = sesi.proses("halo, padi saya bermasalah")
+    kedua = sesi.proses("sekarang sudah fase keluar malai")
+    ketiga = sesi.proses("saya bingung")
+    assert pertama["jawaban"]["pertanyaan"]["jenis"] == "pembuka"
+    assert kedua["jawaban"]["pertanyaan"]["teks"] != pertama["jawaban"]["pertanyaan"]["teks"]
+    assert ketiga["jawaban"]["pertanyaan"]["teks"] != pertama["jawaban"]["pertanyaan"]["teks"]
+    assert kedua["jawaban"]["teks"].startswith("Sudah dicatat: pada fase keluar malai.")
+    assert kedua["jawaban"]["tercatat"] == [
+        {"jenis": "atribut", "istilah": "padi:padaFase", "label": "pada fase keluar malai"}]
+
+
 # ========================================================================= API
 
 
@@ -373,6 +534,33 @@ def test_api_alur_lengkap(klien_api):
     assert klien_api.post(f"{alamat}/pesan", data={"teks": "ya"}).json()["jawaban"]["jenis"] == "rekomendasi"
     assert len(klien_api.get(alamat).json()["giliran"]) == 2
     assert klien_api.get("/api/sesi/tidak-ada").status_code == 404
+    assert klien_api.post(f"{alamat}/pesan", data={"teks": "x" * 4001}).status_code == 400
+
+
+def test_antarmuka_web_disajikan(klien_api):
+    beranda = klien_api.get("/")
+    assert beranda.status_code == 200 and "/web/app.js" in beranda.text
+    assert klien_api.get("/web/app.js").status_code == 200
+    assert klien_api.get("/web/gaya.css").status_code == 200
+
+
+def test_api_kiriman_ulang_tidak_menggandakan_giliran(klien_api):
+    sesi = klien_api.post("/api/sesi").json()
+    alamat = f"/api/sesi/{sesi['id']}"
+    pertama = klien_api.post(f"{alamat}/pesan", data={"teks": "daun ada bercak belah ketupat", "kunci": "k-1"}).json()
+    ulang = klien_api.post(f"{alamat}/pesan", data={"teks": "daun ada bercak belah ketupat", "kunci": "k-1"}).json()
+    assert ulang["nomor"] == pertama["nomor"] == 1
+    assert len(klien_api.get(alamat).json()["giliran"]) == 1
+    # Kunci lain, atau tanpa kunci, tetap giliran baru.
+    assert klien_api.post(f"{alamat}/pesan", data={"teks": "fase anakan", "kunci": "k-2"}).json()["nomor"] == 2
+    assert klien_api.post(f"{alamat}/pesan", data={"teks": "fase anakan"}).json()["nomor"] == 3
+
+
+def test_api_catatan_klien(klien_api, capsys):
+    jawab = klien_api.post("/api/catatan-klien", json={"peristiwa": "kirim-gagal", "rincian": "TypeError: Failed\nto fetch"})
+    assert jawab.status_code == 204
+    assert "KLIEN kirim-gagal | TypeError: Failed to fetch" in capsys.readouterr().out
+    assert klien_api.post("/api/catatan-klien", json={"peristiwa": "x" * 41}).status_code == 422
 
 
 def test_api_unggah_gambar(klien_api, folder_sesi):

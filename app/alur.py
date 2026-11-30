@@ -14,9 +14,11 @@ Setiap langkah menyimpan permintaan dan jawabannya apa adanya, supaya antarmuka
 bisa menunjukkan bukti: kueri yang dijalankan, keluaran basis data, percakapan
 dengan agen DB, dan isi memori.
 
-Parser punya dua wujud. ParserLLM memakai Claude dan bisa membaca gambar; ia
-dipakai bila ada kredensial Anthropic. ParserKataKunci adalah cadangan tanpa LLM:
-hanya teks, mencocokkan kata dengan label dan sinonim di basis data.
+Parser punya tiga wujud. ParserOpenRouter memanggil model lewat OpenRouter dan
+dipakai bila ada OPENROUTER_API_KEY. ParserLLM memakai Claude lewat API Anthropic
+dan dipakai bila hanya ada kredensial Anthropic. Keduanya bisa membaca gambar dan
+memakai alat yang sama. ParserKataKunci adalah cadangan tanpa LLM: hanya teks,
+mencocokkan kata dengan label dan sinonim di basis data.
 
     from app.alur import Sesi
     sesi = Sesi()
@@ -57,9 +59,38 @@ NILAI_TUNGGAL = {
 TIPE_GAMBAR = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif"}
 
 
-def llm_tersedia():
+URL_OPENROUTER = "https://openrouter.ai/api/v1/chat/completions"
+MODEL_OPENROUTER = "anthropic/claude-sonnet-5.5"  # bisa diganti lewat OPENROUTER_MODEL di .env
+BATAS_PUTARAN_LLM = 12
+BATAS_CALON = 3  # gejala belum pasti yang boleh diajukan parser per giliran
+BATAS_RIWAYAT = 24  # pesan percakapan terakhir yang dikirim ke parser
+BATAS_TEKS_RIWAYAT = 600
+BATAS_FOTO_LAMA = 2  # foto giliran sebelumnya yang dikirim ulang ke parser
+JAWAB_SINGKAT = re.compile(
+    r"^\s*(ya|iya|iyah|betul|benar|ada|terlihat|tidak|tdk|nggak|enggak|ngga|gak|ga|bukan|tak)"
+    r"(\s+(ada|terlihat|kelihatan))?[\s.!]*$", re.IGNORECASE)
+
+
+def penyedia_llm():
+    """Penyedia LLM yang kuncinya tersedia: "openrouter", "anthropic", atau None."""
     muat_env()
-    return bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"))
+    if os.environ.get("OPENROUTER_API_KEY"):
+        return "openrouter"
+    if os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"):
+        return "anthropic"
+    return None
+
+
+def llm_tersedia():
+    return penyedia_llm() is not None
+
+
+def model_llm():
+    """Nama model yang dipakai parser LLM, atau None bila tidak ada kunci."""
+    penyedia = penyedia_llm()
+    if penyedia == "openrouter":
+        return os.environ.get("OPENROUTER_MODEL") or MODEL_OPENROUTER
+    return MODEL if penyedia == "anthropic" else None
 
 
 def _nama(simpul):
@@ -171,6 +202,9 @@ class Memori:
         self.ditolak = {}  # istilah gejala yang dinyatakan tidak ada -> nomor giliran
         self.ditanya = []  # butir yang sudah ditanyakan, supaya tidak diulang
         self.pertanyaan_terakhir = None
+        self.calon = []  # gejala yang menurut parser mungkin ada; dipastikan ke pengguna satu per satu
+        self.pembuka = False  # pertanyaan pembuka hanya diajukan sekali
+        self.gambar = []  # foto giliran sebelumnya (dengan isinya), dikirim ulang ke parser sebagai ingatan
         self.percakapan = []
         self.kueri = []
         self.kesimpulan = {}
@@ -228,6 +262,8 @@ class Memori:
             "turtle": self.turtle(),
             "gejala_tidak_ada": [{"istilah": k, "giliran": v} for k, v in self.ditolak.items()],
             "sudah_ditanyakan": list(self.ditanya),
+            "calon_gejala": list(self.calon),
+            "foto_diingat": [{"giliran": g["giliran"], "nama": g.get("nama")} for g in self.gambar],
             "pertanyaan_terakhir": self.pertanyaan_terakhir,
             "percakapan": list(self.percakapan),
             "kueri": list(self.kueri),
@@ -361,40 +397,136 @@ class ParserKataKunci:
 
 
 PROMPT_PARSER = """\
-Kamu parser untuk sistem pakar penyakit daun padi. Tugasmu mengubah masukan pengguna \
-(teks, gambar daun, atau keduanya) menjadi fakta pengamatan dalam bentuk ABox Turtle.
+Kamu parser untuk sistem pakar penyakit daun padi. Tugasmu mengubah keterangan pengguna \
+(teks, foto daun, atau keduanya) menjadi fakta pengamatan dalam bentuk ABox Turtle.
 
-Kamu tidak mendiagnosis. Kamu hanya mencatat apa yang terlihat atau dikatakan pengguna. \
-Diagnosis dan anjuran dikerjakan mesin aturan setelah kamu selesai.
+Kamu tidak mendiagnosis dan tidak bertanya ke pengguna. Kamu hanya mencatat apa yang terlihat \
+atau dikatakan. Diagnosis, anjuran, dan pertanyaan lanjutan dikerjakan sistem setelah kamu selesai.
 
-Kamu tidak hafal kosakata basis data, dan tidak boleh menebaknya. Agen basis data yang \
-tahu. Urutan kerjamu:
+Kamu tidak hafal kosakata basis data, dan tidak boleh menebaknya. Agen basis data yang tahu. \
+Urutan kerjamu:
 1. Panggil skema_masukan untuk melihat kelas dan properti yang boleh dipakai.
-2. Untuk tiap hal yang kamu amati, usulkan istilahnya lalu pastikan ke agen basis data: \
-cari_istilah untuk mencari dengan kata sehari-hari, tanya_istilah untuk memastikan istilah \
-yang kamu usulkan memang ada. Kalau jawabannya tidak ada, pakai sarannya atau cari lagi.
-3. Susun ABox hanya dari istilah yang dipastikan ada, lalu panggil serahkan_hasil. \
-Bila ditolak, perbaiki sesuai laporannya dan serahkan lagi.
+2. Untuk tiap hal yang kamu amati, pastikan istilahnya ke agen basis data: cari_istilah untuk \
+mencari dengan kata sehari-hari, tanya_istilah untuk memastikan istilah yang kamu usulkan \
+memang ada. Kalau jawabannya tidak ada, pakai sarannya atau cari lagi.
+3. Susun ABox hanya dari istilah yang dipastikan ada, lalu panggil serahkan_hasil. Bila \
+ditolak, perbaiki sesuai laporannya dan serahkan lagi.
 
-Aturan ABox:
+Memakai ingatan sesi:
+- "percakapan" di bawah memuat semua pesan sebelumnya, dan foto dari giliran sebelumnya ikut \
+dikirim lagi. Baca masukan giliran ini bersama semua itu.
+- Gabungkan keterangan yang saling melengkapi antargiliran. Contoh: giliran lalu pengguna \
+menyebut daunnya kuning jingga, giliran ini ia menyebut mulainya dari ujung daun. Itu satu \
+gejala yang lengkap dan dicatat sekarang.
+- Kata seperti "itu", "tadi", atau "foto tadi" merujuk ke percakapan dan foto sebelumnya.
+- Bila pesan ini menjawab pertanyaan_terakhir_ke_pengguna dengan ya, catat istilah pada \
+pertanyaan itu. Bila menjawab tidak, masukkan istilahnya ke gejala_tidak_ada.
+- Jangan menulis ulang fakta yang sudah ada di fakta_tersimpan.
+
+Cara mencatat:
+- Awali Turtle persis dengan dua baris ini (http, bukan https):
+  @prefix padi: <http://example.org/padi#> .
+  @prefix kasus: <http://example.org/kasus#> .
 - Pengamatan sesi ini selalu kasus:obs. Rumpun sampel kasus:obs-s1, kasus:obs-s2, dan \
 seterusnya; lesi yang diukur kasus:obs-l1, dan seterusnya.
-- Tulis hanya fakta baru dari masukan giliran ini. Fakta giliran sebelumnya sudah tersimpan.
-- Catat hanya yang benar-benar terlihat atau dikatakan. Gejala yang samar atau tidak yakin \
-jangan dicatat; sebutkan di catatan supaya bisa ditanyakan ke pengguna.
-- Gejala yang dinyatakan pengguna tidak ada, atau yang jelas tidak tampak padahal \
-ditanyakan, masukkan ke gejala_tidak_ada, bukan ke ABox.
+- Pengguna orang awam. Cocokkan ceritanya, atau yang terlihat di foto, dengan istilah yang \
+paling dekat maknanya. Bila ciri utamanya cocok, catat. Jangan menuntut ketelitian yang tidak \
+diminta istilah itu.
+- Bila sebuah gejala mungkin ada tetapi belum pasti (terlihat samar di foto, atau ceritanya \
+cocok dengan lebih dari satu istilah), jangan dicatat di ABox. Masukkan istilahnya ke \
+perlu_dipastikan, paling banyak tiga, yang paling mungkin lebih dulu. Sistem akan \
+menanyakannya ke pengguna satu per satu.
+- Gejala yang dinyatakan pengguna tidak ada masuk ke gejala_tidak_ada, bukan ke ABox.
+- Angka, fase, varietas, dan hasil uji dicatat hanya bila pengguna menyebutnya, dan hanya \
+bila maknanya sama dengan keterangan propertinya. Angka yang maknanya lain dilewati dan \
+disebut di catatan. Jangan memintanya.
 - Bila tidak ada fakta baru, serahkan ABox yang hanya berisi deklarasi prefix.
+- catatan paling banyak dua kalimat: apa yang belum bisa dicatat dan mengapa. Catatan hanya \
+masuk jejak bukti, tidak ditampilkan ke pengguna, dan tidak boleh berisi pertanyaan.
 
 Keadaan sesi saat ini:
 {keadaan}
 """
 
 
+def _terima_abox(saluran, wadah, turtle, gejala_tidak_ada, catatan, perlu_dipastikan=None):
+    """Periksa serahan parser LLM. Hanya yang lolos pemeriksaan yang masuk ke wadah."""
+    gejala_tidak_ada = list(gejala_tidak_ada or [])
+    perlu_dipastikan = list(perlu_dipastikan or [])[:BATAS_CALON]
+    laporan = saluran.periksa_abox(turtle)
+    tak_dikenal = [g for g in gejala_tidak_ada if saluran.db.jenis(g) != "individu"]
+    calon_tak_dikenal = [g for g in perlu_dipastikan if saluran.db.jenis(g) != "individu"]
+    asing = _subjek_asing(turtle) if laporan["valid"] else []
+    if laporan["valid"] and not tak_dikenal and not calon_tak_dikenal and not asing:
+        wadah.update(turtle=turtle, gejala_tidak_ada=gejala_tidak_ada, catatan=catatan or "",
+                     perlu_dipastikan=perlu_dipastikan)
+        return {"diterima": True}
+    hasil = {"diterima": False, "laporan": laporan, "gejala_tidak_ada_tak_dikenal": tak_dikenal,
+             "perlu_dipastikan_tak_dikenal": calon_tak_dikenal}
+    if asing:
+        hasil["subjek_di_luar_kasus"] = asing
+        hasil["petunjuk"] = (f"Semua subjek harus memakai prefix kasus: <{KASUS}> (http, bukan https), "
+                             "misalnya kasus:obs. Perbaiki deklarasi prefix lalu serahkan lagi.")
+    return hasil
+
+
+def _subjek_asing(turtle):
+    """Subjek di luar ruang nama kasus:. Fakta seperti itu tidak akan terlihat oleh rule."""
+    graf = Graph()
+    try:
+        graf.parse(data=turtle, format="turtle")
+    except Exception:  # noqa: BLE001 - Turtle yang tidak terbaca sudah dilaporkan pemeriksa ABox
+        return []
+    return sorted({str(s) for s in graf.subjects() if not str(s).startswith(str(KASUS))})
+
+
+def _riwayat(memori):
+    """Pesan sebelum giliran ini. Pesan terakhir adalah masukan giliran ini dan dikirim tersendiri."""
+    pesan = memori.percakapan
+    if pesan and pesan[-1]["peran"] == "pengguna":
+        pesan = pesan[:-1]
+    return pesan[-BATAS_RIWAYAT:]
+
+
+def _foto_lama(memori):
+    return memori.gambar[-BATAS_FOTO_LAMA:]
+
+
+def _keadaan_sesi(memori):
+    percakapan = []
+    for p in _riwayat(memori):
+        butir = {"giliran": p["giliran"], "peran": p["peran"],
+                 "teks": (p["teks"] or ("(hanya foto)" if p.get("gambar") else ""))[:BATAS_TEKS_RIWAYAT]}
+        if p.get("gambar"):
+            butir["foto"] = p["gambar"]
+        percakapan.append(butir)
+    return json.dumps(
+        {
+            "fakta_tersimpan": [f for f in memori.cuplikan()["fakta"] if f["properti"] != "a"],
+            "gejala_tidak_ada": list(memori.ditolak),
+            "pertanyaan_terakhir_ke_pengguna": memori.pertanyaan_terakhir,
+            "percakapan": percakapan,
+        },
+        ensure_ascii=False, indent=1,
+    )
+
+
+class ParserJawabanLangsung(ParserKataKunci):
+    """Ya atau tidak atas pertanyaan sistem dicatat langsung; tidak ada yang perlu ditafsirkan model bahasa."""
+
+    nama = "jawaban langsung"
+
+    def urai(self, teks, gambar, memori):
+        hasil = super().urai(teks, gambar, memori)
+        hasil["catatan"].append("Jawaban ya atau tidak atas pertanyaan sistem dicatat langsung, tanpa model bahasa.")
+        return hasil
+
+
 class ParserLLM:
     """Parser memakai Claude: membaca teks dan gambar, bertanya ke agen DB lewat alat."""
 
     nama = "LLM"
+    penyedia = "anthropic"
 
     def __init__(self, saluran, klien=None, model=MODEL):
         self.saluran = saluran
@@ -456,20 +588,18 @@ class ParserLLM:
             "pemeriksaan; bila ditolak, laporannya menjelaskan apa yang salah. Panggil ini sebagai langkah "
             "terakhir, dan ulangi sampai diterima."
         ))
-        def serahkan_hasil(turtle: str, gejala_tidak_ada: list[str], catatan: str) -> str:
+        def serahkan_hasil(turtle: str, gejala_tidak_ada: list[str], catatan: str,
+                           perlu_dipastikan: list[str] | None = None) -> str:
             """Serahkan hasil.
 
             Args:
                 turtle: ABox dalam Turtle, lengkap dengan deklarasi prefix padi: dan kasus:.
                 gejala_tidak_ada: Istilah gejala yang dinyatakan tidak ada. Boleh kosong.
-                catatan: Hal yang samar atau perlu ditanyakan ke pengguna. Boleh kosong.
+                catatan: Paling banyak dua kalimat untuk jejak bukti; bukan pertanyaan. Boleh kosong.
+                perlu_dipastikan: Istilah gejala yang mungkin ada tetapi belum pasti, paling banyak tiga.
+                    Sistem menanyakannya ke pengguna. Boleh kosong.
             """
-            laporan = saluran.periksa_abox(turtle)
-            tak_dikenal = [g for g in gejala_tidak_ada if saluran.db.jenis(g) != "individu"]
-            if laporan["valid"] and not tak_dikenal:
-                wadah.update(turtle=turtle, gejala_tidak_ada=list(gejala_tidak_ada), catatan=catatan)
-                return teks({"diterima": True})
-            return teks({"diterima": False, "laporan": laporan, "gejala_tidak_ada_tak_dikenal": tak_dikenal})
+            return teks(_terima_abox(saluran, wadah, turtle, gejala_tidak_ada, catatan, perlu_dipastikan))
 
         return [skema_masukan, tanya_istilah, cari_istilah, serahkan_hasil]
 
@@ -477,15 +607,17 @@ class ParserLLM:
         import anthropic
 
         hasil = {"gejala_ada": [], "gejala_tidak_ada": [], "atribut": {}, "catatan": [], "usulan": [], "turtle": None}
-        keadaan = json.dumps(
-            {
-                "fakta_tersimpan": [f for f in memori.cuplikan()["fakta"] if f["properti"] != "a"],
-                "gejala_tidak_ada": list(memori.ditolak),
-                "pertanyaan_terakhir_ke_pengguna": memori.pertanyaan_terakhir,
-            },
-            ensure_ascii=False, indent=1,
-        )
+        keadaan = _keadaan_sesi(memori)
         isi = []
+        lama = _foto_lama(memori)
+        for butir in lama:
+            isi.append({"type": "text", "text": f"Foto dari giliran {butir['giliran']}, dikirim ulang sebagai ingatan:"})
+            isi.append({"type": "image", "source": {
+                "type": "base64", "media_type": butir["tipe"],
+                "data": base64.standard_b64encode(butir["data"]).decode("ascii"),
+            }})
+        if lama and gambar:
+            isi.append({"type": "text", "text": "Foto giliran ini:"})
         for butir in gambar or []:
             isi.append({"type": "image", "source": {
                 "type": "base64", "media_type": butir["tipe"],
@@ -527,6 +659,174 @@ class ParserLLM:
             return hasil
         hasil["turtle"] = wadah["turtle"]
         hasil["gejala_tidak_ada"] = [_nama(_iri(g)) for g in wadah["gejala_tidak_ada"]]
+        hasil["perlu_dipastikan"] = [_nama(_iri(g)) for g in wadah.get("perlu_dipastikan", [])]
+        if wadah.get("catatan"):
+            hasil["catatan"].append(wadah["catatan"])
+        return hasil
+
+
+ALAT_OPENROUTER = [
+    {"type": "function", "function": {
+        "name": "skema_masukan",
+        "description": ("Tanya agen basis data: kelas dan properti apa yang boleh dipakai di ABox kasus, beserta "
+                        "subjek dan jenis nilainya. Panggil ini sekali di awal sebelum menyusun fakta."),
+        "parameters": {"type": "object", "properties": {}},
+    }},
+    {"type": "function", "function": {
+        "name": "tanya_istilah",
+        "description": ("Tanya agen basis data apakah istilah-istilah ini ada. Untuk tiap istilah dijawab ada atau "
+                        "tidak, jenisnya, keterangannya, dan saran bila tidak ada. Panggil ini untuk setiap istilah "
+                        "sebelum memakainya di ABox."),
+        "parameters": {"type": "object", "required": ["istilah"], "properties": {"istilah": {
+            "type": "array", "items": {"type": "string"},
+            "description": 'Daftar istilah usulan, misalnya ["padi:mencatatGejala", "padi:BercakBelahKetupat"].',
+        }}},
+    }},
+    {"type": "function", "function": {
+        "name": "cari_istilah",
+        "description": ("Minta agen basis data mencari istilah yang ada berdasarkan kata sehari-hari, misalnya "
+                        "'bercak belah ketupat' atau 'daun menguning dari ujung'. Panggil ini saat belum tahu nama "
+                        "istilahnya, atau saat tanya_istilah menjawab tidak ada."),
+        "parameters": {"type": "object", "required": ["frasa"], "properties": {"frasa": {
+            "type": "string", "description": "Kata atau frasa yang menggambarkan hal yang diamati.",
+        }}},
+    }},
+    {"type": "function", "function": {
+        "name": "serahkan_hasil",
+        "description": ("Serahkan ABox hasil akhir ke agen basis data untuk diperiksa. Diterima hanya bila lolos "
+                        "pemeriksaan; bila ditolak, laporannya menjelaskan apa yang salah. Panggil ini sebagai "
+                        "langkah terakhir, dan ulangi sampai diterima."),
+        "parameters": {"type": "object", "required": ["turtle", "gejala_tidak_ada", "catatan"], "properties": {
+            "turtle": {"type": "string",
+                       "description": "ABox dalam Turtle, lengkap dengan deklarasi prefix padi: dan kasus:."},
+            "gejala_tidak_ada": {"type": "array", "items": {"type": "string"},
+                                 "description": "Istilah gejala yang dinyatakan tidak ada. Boleh kosong."},
+            "perlu_dipastikan": {"type": "array", "items": {"type": "string"},
+                                 "description": ("Istilah gejala yang mungkin ada tetapi belum pasti, paling banyak "
+                                                 "tiga, yang paling mungkin lebih dulu. Sistem menanyakannya ke "
+                                                 "pengguna. Boleh kosong.")},
+            "catatan": {"type": "string",
+                        "description": "Paling banyak dua kalimat untuk jejak bukti; bukan pertanyaan. Boleh kosong."},
+        }},
+    }},
+]
+
+
+class ParserOpenRouter:
+    """Parser memakai model lewat OpenRouter (API serupa OpenAI), dengan alat yang sama seperti ParserLLM.
+
+    Model hanya menyusun fakta pengamatan. Setiap istilah dipastikan ke agen DB lewat alat, dan ABox
+    baru dipakai setelah lolos pemeriksaan deterministik.
+    """
+
+    nama = "LLM"
+    penyedia = "openrouter"
+
+    def __init__(self, saluran, model=None, kirim=None):
+        self.saluran = saluran
+        self.model = model or model_llm() or MODEL_OPENROUTER
+        self._kirim = kirim or self._kirim_http
+        self.pemakaian = {"permintaan": 0, "token_masuk": 0, "token_keluar": 0}
+
+    def _kirim_http(self, muatan):
+        import httpx
+
+        muat_env()
+        kunci = os.environ.get("OPENROUTER_API_KEY", "")
+        try:
+            jawab = httpx.post(URL_OPENROUTER, json=muatan, timeout=120,
+                               headers={"Authorization": f"Bearer {kunci}"})
+        except httpx.HTTPError as galat:
+            raise GalatAgen("Tidak bisa menghubungi OpenRouter. Periksa koneksi internet.") from galat
+        try:
+            isi = jawab.json()
+        except ValueError:
+            isi = {}
+        if jawab.status_code == 401:
+            raise GalatAgen("Kunci OpenRouter ditolak. Periksa OPENROUTER_API_KEY di .env.")
+        if jawab.status_code == 402:
+            raise GalatAgen("Saldo OpenRouter tidak cukup untuk permintaan ini.")
+        if jawab.status_code == 429:
+            raise GalatAgen("Batas laju OpenRouter tercapai. Coba lagi sebentar lagi.")
+        galat = isi.get("error") if isinstance(isi, dict) else None
+        if jawab.status_code >= 400 or galat:
+            pesan = galat.get("message") if isinstance(galat, dict) else None
+            raise GalatAgen(f"OpenRouter mengembalikan galat {jawab.status_code}: {pesan or 'tanpa keterangan'}")
+        return isi
+
+    def _jalankan(self, nama, argumen, wadah):
+        saluran = self.saluran
+        try:
+            if nama == "skema_masukan":
+                hasil = saluran.skema_masukan()
+            elif nama == "tanya_istilah":
+                hasil = saluran.tanya_istilah([str(i) for i in argumen["istilah"]])
+            elif nama == "cari_istilah":
+                hasil = saluran.cari(str(argumen["frasa"]))
+            elif nama == "serahkan_hasil":
+                hasil = _terima_abox(saluran, wadah, str(argumen["turtle"]), argumen.get("gejala_tidak_ada"),
+                                     argumen.get("catatan"), argumen.get("perlu_dipastikan"))
+            else:
+                hasil = {"galat": f"Alat {nama} tidak ada."}
+        except (KeyError, TypeError) as galat:
+            hasil = {"galat": f"Argumen alat {nama} tidak lengkap atau salah bentuk: {galat}"}
+        return json.dumps(hasil, ensure_ascii=False)
+
+    def urai(self, teks, gambar, memori):
+        hasil = {"gejala_ada": [], "gejala_tidak_ada": [], "atribut": {}, "catatan": [], "usulan": [], "turtle": None}
+        isi = []
+        lama = _foto_lama(memori)
+        for butir in lama:
+            data = base64.standard_b64encode(butir["data"]).decode("ascii")
+            isi.append({"type": "text", "text": f"Foto dari giliran {butir['giliran']}, dikirim ulang sebagai ingatan:"})
+            isi.append({"type": "image_url", "image_url": {"url": f"data:{butir['tipe']};base64,{data}"}})
+        if lama and gambar:
+            isi.append({"type": "text", "text": "Foto giliran ini:"})
+        for butir in gambar or []:
+            data = base64.standard_b64encode(butir["data"]).decode("ascii")
+            isi.append({"type": "image_url", "image_url": {"url": f"data:{butir['tipe']};base64,{data}"}})
+        isi.append({"type": "text", "text": teks.strip() if teks and teks.strip() else "(Pengguna hanya mengirim gambar.)"})
+        pesan = [
+            {"role": "system", "content": PROMPT_PARSER.format(keadaan=_keadaan_sesi(memori))},
+            {"role": "user", "content": isi},
+        ]
+
+        wadah, narasi = {}, ""
+        for _ in range(BATAS_PUTARAN_LLM):
+            jawab = self._kirim({"model": self.model, "messages": pesan, "tools": ALAT_OPENROUTER,
+                                 "tool_choice": "auto", "max_tokens": 4000})
+            pakai = jawab.get("usage") or {}
+            self.pemakaian["permintaan"] += 1
+            self.pemakaian["token_masuk"] += pakai.get("prompt_tokens") or 0
+            self.pemakaian["token_keluar"] += pakai.get("completion_tokens") or 0
+            pilihan = (jawab.get("choices") or [{}])[0]
+            balasan = pilihan.get("message") or {}
+            panggilan = balasan.get("tool_calls") or []
+            narasi = (balasan.get("content") or "").strip() if isinstance(balasan.get("content"), str) else ""
+            if not panggilan:
+                break
+            pesan.append({"role": "assistant", "content": balasan.get("content") or "", "tool_calls": panggilan})
+            for butir in panggilan:
+                fungsi = butir.get("function") or {}
+                try:
+                    argumen = json.loads(fungsi.get("arguments") or "{}")
+                except ValueError:
+                    argumen = None
+                keluaran = (self._jalankan(fungsi.get("name", ""), argumen, wadah) if isinstance(argumen, dict)
+                            else json.dumps({"galat": "Argumen bukan JSON yang sah."}))
+                pesan.append({"role": "tool", "tool_call_id": butir.get("id"), "content": keluaran})
+            if wadah:  # ABox sudah diterima agen DB; tidak perlu putaran lagi
+                break
+
+        hasil["pemakaian"] = dict(self.pemakaian)
+        if not wadah:
+            hasil["catatan"].append("Parser tidak menyerahkan ABox yang lolos pemeriksaan pada giliran ini.")
+            if narasi:
+                hasil["catatan"].append(narasi)
+            return hasil
+        hasil["turtle"] = wadah["turtle"]
+        hasil["gejala_tidak_ada"] = [_nama(_iri(g)) for g in wadah["gejala_tidak_ada"]]
+        hasil["perlu_dipastikan"] = [_nama(_iri(g)) for g in wadah.get("perlu_dipastikan", [])]
         if wadah.get("catatan"):
             hasil["catatan"].append(wadah["catatan"])
         return hasil
@@ -615,6 +915,19 @@ class Sesi:
 
     # ---------------------------------------------------------------- utilitas
 
+    def _buat_parser(self, saluran):
+        """Klien yang disuntikkan (tes) atau kredensial Anthropic memakai ParserLLM; OpenRouter didahulukan."""
+        if not self.pakai_llm:
+            return ParserKataKunci(saluran)
+        if self._klien is None and penyedia_llm() == "openrouter":
+            return ParserOpenRouter(saluran)
+        return ParserLLM(saluran, klien=self._klien)
+
+    def _model(self):
+        if not self.pakai_llm:
+            return None
+        return MODEL if self._klien is not None else (model_llm() or MODEL)
+
     def _kueri(self, nama, tujuan, templat, **isi):
         sparql = AWALAN_SPARQL + templat.format(**isi)
         mulai = time.perf_counter()
@@ -667,15 +980,28 @@ class Sesi:
 
         # 2. parser
         t = time.perf_counter()
-        parser = ParserLLM(saluran, klien=self._klien) if self.pakai_llm else ParserKataKunci(saluran)
+        parser = self._buat_parser(saluran)
+        terakhir = memori.pertanyaan_terakhir or {}
+        if (parser.nama == "LLM" and not gambar and terakhir.get("jenis") == "gejala"
+                and JAWAB_SINGKAT.match(teks or "")):
+            parser = ParserJawabanLangsung(saluran)
+        ingatan = None
+        if parser.nama == "LLM":
+            ingatan = {"pesan_sebelumnya": len(_riwayat(memori)), "foto_sebelumnya": len(_foto_lama(memori)),
+                       "fakta_tersimpan": len([f for f in memori.cuplikan()["fakta"] if f["properti"] != "a"])}
         galat_parser = None
         try:
             urai = parser.urai(teks, gambar, memori)
         except GalatAgen as galat:
             galat_parser = str(galat)
+            ingatan = None
             parser = ParserKataKunci(saluran)
             urai = parser.urai(teks, gambar, memori)
             urai["catatan"].insert(0, f"Parser LLM gagal ({galat_parser}); giliran ini memakai mode kata kunci.")
+        calon_baru = list(dict.fromkeys(urai.get("perlu_dipastikan") or []))
+        memori.calon = calon_baru + [c for c in memori.calon if c not in calon_baru]
+        memori.gambar += [{"giliran": nomor, "nama": g["nama"], "tipe": g["tipe"], "data": g["data"]} for g in gambar]
+        del memori.gambar[:-BATAS_FOTO_LAMA]
 
         # Susun ABox usulan dari hasil parser kata kunci (parser LLM sudah menyerahkan Turtle).
         if urai.get("turtle") is None:
@@ -687,9 +1013,12 @@ class Sesi:
         tambah("parser", "Parser menyusun fakta",
                f"mode {parser.nama}; {len(urai['gejala_ada'])} gejala, {len(urai['atribut'])} atribut diusulkan"
                if parser.nama == "kata kunci" else f"mode {parser.nama}",
-               {"mode": parser.nama, "model": MODEL if parser.nama == "LLM" else None,
+               {"mode": parser.nama, "model": getattr(parser, "model", None),
+                "penyedia": getattr(parser, "penyedia", None), "pemakaian": urai.get("pemakaian"),
+                "galat_llm": galat_parser,
                 "usulan": urai["usulan"], "abox_usulan": urai["turtle"],
-                "gejala_tidak_ada": urai["gejala_tidak_ada"], "catatan": urai["catatan"]}, t)
+                "gejala_tidak_ada": urai["gejala_tidak_ada"], "perlu_dipastikan": calon_baru,
+                "ingatan_dikirim": ingatan, "catatan": urai["catatan"]}, t)
 
         # 3. agen DB: periksa ABox usulan, lalu gabungkan ke memori bila lolos
         t = time.perf_counter()
@@ -792,7 +1121,7 @@ class Sesi:
             keputusan = {"jenis": "rekomendasi", "alasan": "Rule rekomendasi (L4) terpicu, jadi anjuran bisa diberikan."}
             memori.pertanyaan_terakhir = None
         else:
-            pertanyaan = self._pertanyaan_berikutnya(penilaian, gejala_tercatat)
+            pertanyaan = self._pertanyaan_berikutnya(penilaian, gejala_tercatat, diketahui)
             keputusan = {"jenis": "pertanyaan", "alasan": pertanyaan.pop("alasan"), "pertanyaan": pertanyaan}
             memori.pertanyaan_terakhir = pertanyaan if pertanyaan.get("jenis") != "selesai" else None
         keputusan["penilaian_rule"] = penilaian
@@ -803,7 +1132,7 @@ class Sesi:
         # 7. jawaban
         t = time.perf_counter()
         tindakan = next((q["baris"] for q in daftar_kueri if q["nama"] == "keterangan_tindakan"), [])
-        jawaban = self._susun_jawaban(keputusan, ringkas, terpicu, meta, tindakan, urai["catatan"], gejala_tercatat)
+        jawaban = self._susun_jawaban(keputusan, ringkas, terpicu, meta, tindakan, self._tercatat())
         memori.percakapan.append({"giliran": nomor, "peran": "sistem", "teks": jawaban["teks"], "jenis": jawaban["jenis"]})
         tambah("jawaban", "Jawaban ke pengguna", jawaban["jenis"], jawaban, t)
 
@@ -873,10 +1202,31 @@ class Sesi:
         hasil.sort(key=lambda b: (b["status"] != "terpicu", -b["skor"], b["strata"] != "L2", b["id"]))
         return hasil
 
-    def _pertanyaan_berikutnya(self, penilaian, gejala_tercatat):
-        """Pilih satu butir untuk ditanyakan, dari rule parsial yang paling dekat terpenuhi."""
-        # Tanpa gejala belum ada yang bisa dibedakan, walau fase atau cuaca sudah diketahui.
-        if not gejala_tercatat:
+    def _tanya_gejala(self, butir):
+        rincian = self.db.rincian(butir) or {}
+        label, keterangan = rincian.get("label", butir), rincian.get("keterangan", "")
+        if keterangan.strip().rstrip(".").lower() == label.lower():
+            keterangan = ""  # keterangan yang hanya mengulang label tidak menambah apa-apa
+        return label, f"Apakah terlihat {label}?" + (f" ({keterangan})" if keterangan else "")
+
+    def _pertanyaan_berikutnya(self, penilaian, gejala_tercatat, diketahui=()):
+        """Pilih satu butir untuk ditanyakan: calon dari parser dulu, lalu rule parsial yang paling dekat."""
+        memori = self.memori
+        # Gejala yang menurut parser mungkin ada. Ia baru menjadi fakta bila pengguna membenarkannya.
+        memori.calon = [c for c in memori.calon
+                        if c not in diketahui and c not in memori.ditolak and c not in memori.ditanya
+                        and self._jenis_butir(c) == "gejala"]
+        if memori.calon:
+            butir = memori.calon[0]
+            label, teks = self._tanya_gejala(butir)
+            return {
+                "jenis": "gejala", "istilah": butir, "label": label, "teks": teks, "asal": "parser",
+                "alasan": (f"Parser menandai gejala ini ({label}) mungkin ada tetapi belum pasti. "
+                           "Gejala itu baru dicatat bila pengguna membenarkannya."),
+            }
+        # Tanpa gejala belum ada yang bisa dibedakan. Pertanyaan pembuka hanya diajukan sekali.
+        if not gejala_tercatat and not memori.pembuka:
+            memori.pembuka = True
             return {
                 "jenis": "pembuka", "istilah": None,
                 "teks": ("Ceritakan apa yang terlihat pada daun: bentuk dan warna bercak atau garisnya, "
@@ -891,10 +1241,9 @@ class Sesi:
             calon.sort(key=lambda b: (self._jenis_butir(b) != "gejala", b))
             for butir in calon:
                 jenis = self._jenis_butir(butir)
-                rincian = self.db.rincian(butir) or {}
-                label, keterangan = rincian.get("label", butir), rincian.get("keterangan", "")
+                label = self._label(butir)
                 if jenis == "gejala":
-                    teks = f"Apakah terlihat {label}?" + (f" ({keterangan})" if keterangan else "")
+                    label, teks = self._tanya_gejala(butir)
                 elif jenis == "uji_lendir":
                     teks = ("Sudahkah dilakukan uji lendir? Potong lesi, celupkan ke air jernih sekitar lima "
                             "menit. Apakah airnya menjadi keruh atau tetap jernih?")
@@ -908,6 +1257,13 @@ class Sesi:
                     "alasan": (f"Rule {rule['id']} ({rule['nama']}) paling dekat terpenuhi "
                                f"(skor {rule['skor']}); yang belum diketahui: {label}."),
                 }
+        if not gejala_tercatat:
+            return {
+                "jenis": "pembuka", "istilah": None,
+                "teks": ("Belum ada gejala yang bisa dicatat dari keterangan tadi. Sebutkan satu ciri yang paling "
+                         "jelas: warna daun atau bercaknya, bentuknya, atau dari bagian mana mulainya."),
+                "alasan": "Belum ada gejala yang tercatat, dan tidak ada rule parsial yang bisa ditanyakan.",
+            }
         return {
             "jenis": "selesai", "istilah": None,
             "teks": ("Dari keterangan yang ada belum ada rule yang terpenuhi, dan tidak ada lagi pertanyaan "
@@ -927,7 +1283,20 @@ class Sesi:
 
     # ------------------------------------------------------------------- jawaban
 
-    def _susun_jawaban(self, keputusan, ringkas, terpicu, meta, tindakan, catatan, gejala):
+    def _tercatat(self):
+        """Isi memori dalam kata sehari-hari, supaya pengguna melihat apa yang sudah diingat sistem."""
+        memori, butir = self.memori, []
+        for s, p, o in sorted(memori.fakta, key=lambda t: (memori.asal_fakta.get(t, 0), str(t[1]), str(t[2]))):
+            if p == RDF.type or (isinstance(o, URIRef) and not str(o).startswith(NS)):
+                continue
+            if p == PADI.mencatatGejala:
+                butir.append({"jenis": "gejala", "istilah": _nama(o), "label": self._label(_nama(o))})
+            else:
+                nilai = self._label(_nama(o)) if isinstance(o, URIRef) else str(o)
+                butir.append({"jenis": "atribut", "istilah": _nama(p), "label": f"{self._label(_nama(p))} {nilai}"})
+        return butir
+
+    def _susun_jawaban(self, keputusan, ringkas, terpicu, meta, tindakan, tercatat):
         if keputusan["jenis"] == "rekomendasi":
             dugaan = ", ".join(b["label"] for b in ringkas["dugaan"])
             patogen = ", ".join(b["label"] for b in ringkas["patogen"])
@@ -952,19 +1321,16 @@ class Sesi:
                 baris.append("")
                 baris.append("Perhatian:")
                 baris += [f"- {b['keterangan'] or b['label']}" for b in ringkas["alert"]]
-            return {"jenis": "rekomendasi", "teks": "\n".join(baris),
+            return {"jenis": "rekomendasi", "teks": "\n".join(baris), "tercatat": tercatat,
                     "dugaan": ringkas["dugaan"], "rekomendasi": ringkas["rekomendasi"], "alert": ringkas["alert"]}
 
+        # Catatan parser tidak ikut ke pengguna; ia tinggal di jejak bukti (langkah parser).
         pertanyaan = keputusan["pertanyaan"]
         baris = []
-        if gejala and pertanyaan["jenis"] not in ("pembuka",):
-            baris.append("Tercatat sejauh ini: " + ", ".join(self._label(g) for g in gejala) + ".")
-        if pertanyaan.get("untuk_rule"):
-            baris.append(f"Itu belum cukup untuk menduga penyakitnya. Yang paling dekat adalah rule "
-                         f"{pertanyaan['untuk_rule']}.")
+        if tercatat:
+            baris.append("Sudah dicatat: " + "; ".join(b["label"] for b in tercatat) + ".")
         baris.append(pertanyaan["teks"])
-        baris += [f"Catatan: {c}" for c in catatan]
-        return {"jenis": "pertanyaan", "teks": "\n".join(baris), "pertanyaan": pertanyaan}
+        return {"jenis": "pertanyaan", "teks": "\n".join(baris), "pertanyaan": pertanyaan, "tercatat": tercatat}
 
     # ---------------------------------------------------------------- penyimpanan
 
@@ -973,7 +1339,7 @@ class Sesi:
             "id": self.id,
             "dibuat": self.dibuat,
             "mode_parser": "LLM" if self.pakai_llm else "kata kunci",
-            "model": MODEL if self.pakai_llm else None,
+            "model": self._model(),
             "sumber_db": self.db.sumber,
             "giliran": self.giliran,
             "memori": self.memori.cuplikan(),

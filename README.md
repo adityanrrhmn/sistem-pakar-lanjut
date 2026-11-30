@@ -6,7 +6,7 @@ Repo kelompok untuk project akhir mata kuliah Sistem Pakar Lanjut. Sistem yang d
 
 Domain yang diusulkan adalah diagnosis hama dan penyakit padi beserta rekomendasi pengendaliannya, tapi belum diputuskan kelompok. Pekerjaan sejauh ini dipersempit ke penyakit daun padi.
 
-Yang sudah ada: ringkasan pengetahuan, tabel rules v1 beserta padanan SPARQL-nya, TBox v0, basis pengetahuan, pemeriksa ABox, engine inferensi dengan pohon alasan, 33 skenario uji, dan kueri untuk semua 15 competency questions. Agen basis data, alur konsultasi per giliran, dan API-nya juga sudah ada. Yang belum ada: antarmuka web (menunggu desain di Figma), validasi pakar, SHACL, dan penjelasan WHY NOT. Parser LLM sudah ditulis tetapi belum pernah dijalankan terhadap model sungguhan.
+Yang sudah ada: ringkasan pengetahuan, tabel rules v1 beserta padanan SPARQL-nya, TBox v0, basis pengetahuan, pemeriksa ABox, engine inferensi dengan pohon alasan, 33 skenario uji, dan kueri untuk semua 15 competency questions. Agen basis data, alur konsultasi per giliran, API-nya, dan antarmuka web juga sudah ada. Parser LLM berjalan lewat OpenRouter dan sudah diuji terhadap model sungguhan dengan teks dan gambar. Yang belum ada: validasi pakar, SHACL, dan penjelasan WHY NOT.
 
 ## Isi saat ini
 
@@ -21,7 +21,7 @@ Yang sudah ada: ringkasan pengetahuan, tabel rules v1 beserta padanan SPARQL-nya
 | `data/rules.ttl` | 40 rule sebagai individu `padi:Rule` yang bisa ditanyakan lewat SPARQL; dibangun `data/bangun_rules.py` |
 | `data/cases/` | contoh ABox kasus |
 | `engine/` | `cek_abox.py` (pemeriksa ABox, alat untuk agen DB), `reasoner.py` (closure OWL RL, rules sampai fixpoint, pohon alasan), `graphdb.py` (penghubung ke GraphDB) |
-| `app/` | `agen_db.py` (agen basis data), `alur.py` (alur konsultasi per giliran dengan jejak tiap langkah), `server.py` (API) |
+| `app/` | `agen_db.py` (agen basis data), `alur.py` (alur konsultasi per giliran dengan jejak tiap langkah), `server.py` (API dan penyaji antarmuka), `web/` (antarmuka: HTML, CSS, dan JavaScript polos) |
 | `queries/` | kueri SPARQL untuk 15 competency questions |
 | `tests/` | tes ontologi, pemeriksa ABox, engine, kueri, agen basis data, GraphDB, dan 33 skenario uji di `tests/skenario/` |
 | `data/sumber/` | sumber mentah: literatur, data terstruktur, statistik Kementan, dataset gambar (lihat README di dalamnya) |
@@ -85,18 +85,44 @@ Bagian percakapan memakai Claude (`claude-opus-5-5`) dan butuh kunci API. Salin 
 
     python app/server.py        # http://127.0.0.1:8000, dokumentasi interaktif di /docs
 
+Buka `http://127.0.0.1:8000` di browser. Kiri adalah lembar konsultasi: tulis gejala atau lampirkan foto daun. Kanan adalah jejak bukti giliran yang dipilih, delapan langkah beserta buktinya. Di ponsel keduanya menjadi dua tampilan yang bisa dialihkan.
+
+Untuk membukanya dari perangkat lain, jalankan ngrok di terminal kedua selagi server hidup:
+
+    ngrok http 8000             # tautan https sementara muncul di baris Forwarding
+
+- Tautan berubah setiap kali ngrok dijalankan ulang. Siapa pun yang memegang tautan bisa memakai aplikasi dan menghabiskan saldo OpenRouter, jadi bagikan seperlunya dan matikan ngrok setelah selesai.
+- Akun ngrok gratis menolak agen yang terlalu lama (`ERR_NGROK_121`). Perbarui dengan `ngrok update` dari terminal administrator.
+
+Alternatif tanpa akun adalah trycloudflare:
+
+    cloudflared tunnel --config kosong.yml --url http://127.0.0.1:8000 --protocol http2
+
+- `kosong.yml` adalah berkas kosong mana pun. Tanpa `--config`, cloudflared membaca `~/.cloudflared/config.yml` bila ada, dan aturan ingress di dalamnya membuat tautan menjawab 404.
+- `--protocol http2` dipakai karena sambungan QUIC bawaannya bisa putus-putus di sebagian jaringan.
+- Tautan bergantung pada internet komputer server. Bila internetnya putus sebentar, tautan menjawab galat 530 lalu pulih sendiri; antarmuka mengirim ulang giliran itu sampai tiga kali. Bila putusnya lama, tunnel perlu dijalankan ulang dan alamatnya berganti.
+
 | Endpoint | Guna |
 |---|---|
+| `GET /` | antarmuka web (berkasnya di `app/web/`, disajikan di `/web/`) |
 | `GET /api/status` | keadaan basis data, mode parser, jumlah rule |
 | `POST /api/sesi` | buat sesi baru |
 | `POST /api/sesi/{id}/pesan` | kirim teks dan/atau gambar; menjalankan satu giliran dan mengembalikan jejak lengkapnya |
 | `GET /api/sesi/{id}` | seluruh sesi: semua giliran dan isi memori |
 | `GET /api/sesi/{id}/gambar/{nama}` | gambar yang diunggah |
 
-- Bila rule rekomendasi terpicu, jawabannya berupa anjuran. Bila belum, sistem memilih rule yang paling dekat terpenuhi dan menanyakan satu syaratnya yang belum diketahui.
-- Rule dan syaratnya diambil lewat SPARQL dari basis data (`data/rules.ttl`), jadi pertanyaan lanjutan berasal dari rule, bukan dari model.
-- Ada dua parser. Dengan `ANTHROPIC_API_KEY` di `.env`, parser LLM membaca teks dan gambar dan memastikan tiap istilah ke agen DB. Tanpa kunci, parser kata kunci dipakai: hanya teks, mencocokkan kata dengan label dan sinonim di basis data.
-- Sesi dan gambar unggahan disimpan di `data/sesi/` (tidak ikut Git). Server hanya mendengarkan di komputer ini.
+- Bila rule rekomendasi terpicu, jawabannya berupa anjuran. Bila belum, sistem menanyakan satu hal per giliran, dan pertanyaan pembuka hanya diajukan sekali.
+- Urutan pertanyaan: lebih dulu gejala yang menurut parser mungkin ada tetapi belum pasti (paling banyak tiga per giliran), lalu satu syarat yang belum diketahui dari rule yang paling dekat terpenuhi. Rule dan syaratnya diambil lewat SPARQL dari basis data (`data/rules.ttl`).
+- Teks pertanyaan selalu disusun dari label di basis data, bukan ditulis model. Gejala yang ditandai parser baru menjadi fakta setelah pengguna membenarkannya.
+- Jawaban ya atau tidak atas pertanyaan sistem dicatat langsung tanpa memanggil model, jadi giliran itu selesai sekitar satu detik.
+- Parser LLM menerima ingatan sesi pada tiap giliran: seluruh percakapan sebelumnya, fakta yang sudah tersimpan, dan dua foto terakhir dari giliran sebelumnya. Jumlahnya tercatat di langkah parser.
+- Catatan parser hanya tampil di jejak bukti (langkah parser), tidak di jawaban ke pengguna.
+- Parser LLM membaca teks dan gambar dan memastikan tiap istilah ke agen DB. Dengan `OPENROUTER_API_KEY` di `.env` ia memanggil model lewat OpenRouter (bawaan `anthropic/claude-sonnet-5.5`, bisa diganti dengan `OPENROUTER_MODEL`). Bila hanya ada `ANTHROPIC_API_KEY`, ia memakai API Anthropic. Tanpa kunci, parser kata kunci dipakai: hanya teks, mencocokkan kata dengan label dan sinonim di basis data.
+- Model bahasa hanya menyusun fakta pengamatan. Dugaan, anjuran, dan teks jawaban disusun dari hasil rule dan keluaran kueri.
+- Satu giliran dengan parser LLM memakan sekitar 10 sampai 40 detik dan 7 sampai 20 ribu token masukan.
+- Antarmuka mengecilkan foto ke sisi terpanjang 1568 piksel sebelum mengunggahnya, jadi foto kamera ponsel yang besar tetap bisa dikirim.
+- Tiap kiriman membawa `kunci`. Kiriman ulang dengan kunci yang sama mengembalikan giliran yang sudah ada dan tidak menjalankannya lagi.
+- Sesi dan gambar unggahan disimpan di `data/sesi/` (tidak ikut Git). Server hanya mendengarkan di komputer ini; ngrok menyambung ke alamat itu.
 
 Rencana pembagian tugas membagi pekerjaan ke tiga peran: Knowledge Engineer, Ontology & KG Engineer, dan Reasoning & Application Engineer. Dokumen itu juga memuat usulan arsitektur, format tabel rules, format skenario uji, struktur repo, dan jadwal empat minggu.
 
@@ -106,7 +132,7 @@ Rencana pembagian tugas membagi pekerjaan ke tiga peran: Knowledge Engineer, Ont
 - SPARQL 1.1, rules ditulis sebagai `INSERT ... WHERE` dan dijalankan sampai fixpoint
 - pySHACL untuk validasi input
 - Protégé untuk menyusun ontologi
-- Streamlit untuk antarmuka
+- FastAPI dengan HTML, CSS, dan JavaScript polos untuk antarmuka; OpenRouter untuk parser LLM
 
 ## Yang dikumpulkan
 
