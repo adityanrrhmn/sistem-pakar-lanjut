@@ -175,6 +175,16 @@ def muat_graf(iri_graf, berkas):
         raise GalatGraphDB(f"Gagal memuat {berkas.name} (HTTP {kode}): {isi[:500]}")
 
 
+def aktifkan_autocomplete():
+    """Nyalakan indeks autocomplete repositori, supaya editor SPARQL dan pencarian Workbench
+    menyarankan nama istilah. Dilakukan dari sini karena tautan publik GraphDB hanya-baca."""
+    kepala = {"X-GraphDB-Repository": REPO}
+    kode, isi = _minta("POST", "/rest/autocomplete/enabled?enabled=true", data=b"", kepala=kepala)
+    if kode != 200:
+        raise GalatGraphDB(f"Autocomplete gagal dinyalakan (HTTP {kode}): {isi[:300]}")
+    return _minta("GET", "/rest/autocomplete/status", kepala=kepala)[1].strip().strip('"')
+
+
 def kueri(sparql, turunan=True):
     """Jalankan SELECT atau ASK. Kembalikan JSON hasil SPARQL.
 
@@ -268,6 +278,7 @@ def perintah_siapkan():
     eksplisit = baris(kueri("SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }", turunan=False))[0]["n"]
     semua = baris(kueri("SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }"))[0]["n"]
     print(f"Isi        : {eksplisit} triple eksplisit, {semua} termasuk hasil inferensi")
+    print(f"Autocomplete: aktif, indeks {aktifkan_autocomplete().lower()}")
 
     gagal = 0
     for nama, ask in UJI:
