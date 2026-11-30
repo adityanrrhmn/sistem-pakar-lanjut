@@ -152,7 +152,7 @@ body.halaman .pita { background: oklch(99% 0.003 250 / 0.92); backdrop-filter: b
 .sembulan-judul h2 { font: 600 var(--t-6)/1.25 var(--huruf-baca); }
 .sembulan-tutup { width: 2.5rem; height: 2.5rem; border-radius: 50%; flex: none; display: grid; place-items: center; border: 1px solid var(--garis); background: var(--kertas); }
 .sembulan-isi { padding: 1.25rem; overflow: auto; }
-.sembulan .indeks { border: 0; box-shadow: none; padding: 0; }
+.sembulan .kartu-indeks { border: 0; box-shadow: none; padding: 0; }
 
 /* ------------------------------------------------------------ kendali segmen */
 
@@ -205,13 +205,13 @@ body.halaman .pita { background: oklch(99% 0.003 250 / 0.92); backdrop-filter: b
 
 /* -------------------------------------------------------- kartu indeks rule */
 
-.indeks {
+.kartu-indeks {
   background: var(--kertas) var(--garis-buku); background-position: 0 2.6rem;
   border: 1px solid var(--garis); border-radius: 8px; padding: 1rem 1.125rem; display: grid; gap: 0.75rem; min-width: 0;
   box-shadow: var(--bayang); position: relative;
 }
-.indeks::before { content: ""; position: absolute; left: 2.6rem; top: 0; bottom: 0; width: 1px; background: oklch(80% 0.08 27 / 0.45); }
-.indeks > * { position: relative; }
+.kartu-indeks::before { content: ""; position: absolute; left: 2.6rem; top: 0; bottom: 0; width: 1px; background: oklch(80% 0.08 27 / 0.45); }
+.kartu-indeks > * { position: relative; }
 .indeks-kepala { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.875rem; align-items: center; }
 .indeks-strata { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--tinta); color: var(--stabilo); font: 700 var(--t-2)/1 var(--huruf-kode); margin-left: -0.375rem; }
 .indeks-id { font: 600 var(--t-2)/1.2 var(--huruf-kode); color: var(--tinta-3); }

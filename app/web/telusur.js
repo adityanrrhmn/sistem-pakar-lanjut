@@ -273,7 +273,7 @@
   /* --------------------------------------------------------------- kartu rule */
 
   function kartuRule(r) {
-    return el("article", { class: "indeks" },
+    return el("article", { class: "kartu-indeks" },
       el("header", { class: "indeks-kepala" },
         el("span", { class: "indeks-strata" }, r.strata),
         el("div", null, el("div", { class: "indeks-id" }, r.id, r.putaran ? el("small", null, ` putaran ${r.putaran}`) : null),
